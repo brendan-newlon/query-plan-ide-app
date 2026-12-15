@@ -733,15 +733,23 @@
     .se-edit-wrap { position:relative; display:inline-flex; }
     .se-edit-btn { display:inline-flex; align-items:center; gap:6px; }
     .se-edit-btn svg { display:block; }
-    .se-edit-btn.is-live { color:#f0b25a; border-color:rgba(213,139,49,0.6); }
-    .se-edit-btn.is-clones { color:var(--accent); border-color:rgba(55,198,163,0.5); }
-    .se-edit-label { font-size:0.78rem; white-space:nowrap; }
-    .se-edit-label:empty { display:none; }
+    /* One button, two outline icons: a red lock while the app is read-only, a green pencil while editing is on. */
+    #seEditBtn.se-edit-btn { color:var(--danger); border-color:rgba(216,94,111,0.5); }
+    #seEditBtn.se-edit-btn:hover { border-color:rgba(216,94,111,0.85); }
+    #seEditBtn .se-ico-pencil { display:none; }
+    #seEditBtn.is-live, #seEditBtn.is-clones { color:var(--accent); border-color:rgba(55,198,163,0.5); }
+    #seEditBtn.is-live:hover, #seEditBtn.is-clones:hover { border-color:rgba(55,198,163,0.85); }
+    #seEditBtn.is-live .se-ico-lock, #seEditBtn.is-clones .se-ico-lock { display:none; }
+    #seEditBtn.is-live .se-ico-pencil, #seEditBtn.is-clones .se-ico-pencil { display:block; }
+    .se-need-db { font-size:0.76rem; line-height:1.35; margin:4px 0 2px; }
     .showplan-menu.se-edit-menu { right:0; left:auto; min-width:260px; }
-    .se-edit-menu .se-menu-head { font-size:0.76rem; color:var(--muted); padding:6px 8px 4px; line-height:1.35; }
+    .se-edit-menu .se-menu-head { font-size:0.76rem; color:var(--muted); padding:6px 8px 4px; line-height:1.35; white-space:normal; max-width:300px; }
     .se-edit-menu .se-menu-head strong { color:var(--ink); }
     .se-edit-menu button { display:block; width:100%; text-align:left; }
     .se-edit-menu .se-menu-sep { border-top:1px solid var(--border); margin:4px 0; }
+    .se-edit-menu .se-menu-main { display:block; }
+    .se-edit-menu .se-menu-sub { display:block; font-size:0.72rem; color:var(--muted); margin-top:1px; font-weight:400; }
+    .se-edit-menu .se-menu-start .se-menu-main { color:var(--accent); font-weight:600; }
     .se-flash { outline:2px solid var(--warn) !important; outline-offset:-2px; background:rgba(213,139,49,0.25) !important; }
     .se-flash-fade { outline:2px solid transparent; transition:outline-color 1.2s ease, background-color 1.2s ease; }
     .se-save-btn { position:relative; }
@@ -923,19 +931,20 @@
     .se-modal-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; padding:10px 16px 14px; }
     .se-modal-foot-note { padding:0 16px 12px; margin-top:-6px; font-size:0.74rem; text-align:right; }
     .se-modal input[type="radio"], .se-modal input[type="checkbox"] { width:auto; min-width:0; flex:0 0 auto; margin:3px 0 0; padding:0; }
-    .se-mode-switch { display:flex; align-items:center; gap:10px; margin:8px 0 4px; }
-    .se-mode-side { color:var(--muted); cursor:pointer; user-select:none; }
-    .se-mode-side.is-on { color:var(--ink); font-weight:600; }
+    /* Where edits go: two named choices side by side (a segmented control made of radio buttons), not an on/off switch. */
+    .se-seg { display:flex; gap:0; margin:8px 0 6px; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+    .se-seg-opt { flex:1 1 0; position:relative; display:flex; align-items:center; justify-content:center; gap:4px; padding:8px 10px; color:var(--muted); cursor:pointer; user-select:none; text-align:center; background:rgba(255,255,255,0.02); }
+    .se-seg-opt + .se-seg-opt { border-left:1px solid var(--border); }
+    .se-seg-opt:hover { color:var(--ink); background:rgba(255,255,255,0.05); }
+    .se-seg-opt input[type="radio"] { position:absolute; opacity:0; pointer-events:none; margin:0; }
+    .se-seg-opt:has(input:checked) { color:var(--ink); font-weight:600; background:var(--accent-soft); box-shadow:inset 0 -2px 0 var(--accent); }
+    .se-seg-opt:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:-2px; }
     .se-mode-note { margin-bottom:10px; min-height:2.6em; }
     .se-opts { border-top:1px solid var(--border); padding-top:6px; }
     .se-opts.hidden { display:none; }
-    .se-switch { position:relative; display:inline-block; width:38px; height:22px; flex:0 0 auto; }
-    .se-modal .se-switch input[type="checkbox"] { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; z-index:1; }
-    .se-switch-track { position:absolute; inset:0; border-radius:999px; background:#2b3645; transition:background 0.15s; }
-    .se-switch-track::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#cfd8e6; transition:transform 0.15s; }
-    .se-switch input:checked + .se-switch-track { background:var(--accent); }
-    .se-switch input:checked + .se-switch-track::after { transform:translateX(16px); }
-    .se-switch input:focus-visible + .se-switch-track { outline:2px solid var(--accent); outline-offset:2px; }
+    .se-hist { display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--border); margin-top:8px; padding-top:10px; }
+    .se-hist-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .se-hist-name strong { color:var(--ink); font-weight:600; }
     .se-info { position:relative; display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; margin-left:2px; border:1px solid var(--muted); border-radius:50%; color:var(--muted); font-size:0.66rem; line-height:1; cursor:help; flex:0 0 auto; align-self:center; }
     .se-info:hover, .se-info:focus { color:var(--ink); border-color:var(--ink); outline:none; }
     .se-info::after { content:attr(data-tip); display:none; position:absolute; left:-8px; bottom:calc(100% + 6px); width:min(300px, 70vw); padding:7px 9px; background:#0d1219; border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow); color:var(--ink); font-size:0.76rem; line-height:1.4; white-space:normal; text-align:left; z-index:10; }
@@ -1752,6 +1761,17 @@
       border-color:rgba(159,177,204,0.12);
       background:rgba(255,255,255,0.04);
     }
+    /* The stored-query field sits in the wrapping left half of the hero bar. Its hover buttons (copy, clear) used to
+       add their width to the field's row; at a narrow left column that pushed the row onto a second line, which made
+       the bar taller, moved the field out from under the pointer, un-hovered it, and so on without end. The group now
+       has one fixed width whatever the buttons do, and the buttons take their room from the field itself. Its row
+       keeps a fixed starting size (so whether the row wraps never depends on hover) and, on hover, grows into
+       whatever room the line has left, so the field only gives up width when there is none to spare. */
+    .hover-copy-group.hover-copy-fixed { width:223px; flex:0 1 auto; }
+    .hover-copy-group.hover-copy-fixed > .selector-wrap { flex:1 1 0; min-width:0; }
+    .compact-row:has(> .hover-copy-fixed):not(:has(> #projectSelectorWrap:not(.hidden))) { flex:0 1 223px; min-width:150px; max-width:223px; transition:max-width 140ms ease; }
+    .compact-row:has(> .hover-copy-fixed):not(:has(> #projectSelectorWrap:not(.hidden))) > .hover-copy-fixed { width:100%; }
+    .compact-row:has(> .hover-copy-fixed):not(:has(> #projectSelectorWrap:not(.hidden))):is(:has(> .hover-copy-fixed:hover), :has(> .hover-copy-fixed.copy-feedback-active)) { flex-grow:1; max-width:291px; }
     .copy-icon-btn { position:relative; color:rgba(223,232,248,0.78); }
     .copy-icon-btn::before,
     .copy-icon-btn::after {
@@ -1902,6 +1922,14 @@
     }
     .artifact-pane-header-main .selector-wrap.compact-dynamic { transition: width 0.15s ease, min-width 0.15s ease; }
     .artifact-pane-header-main.model-squeeze .selector-wrap.compact-dynamic { width:72px; min-width:72px; }
+    /* Same rule as the stored-query field in the hero bar: a field with hover buttons keeps one layout width, and the
+       buttons take their room from the field, so hovering never decides whether the header wraps onto a second line. */
+    .artifact-pane-header-main .hover-copy-group:has(> .selector-wrap.compact-dynamic) { width:var(--selector-dynamic-width, 260px); max-width:260px; flex:0 1 auto; }
+    .artifact-pane-header-main .hover-copy-group > .selector-wrap.compact-dynamic { flex:1 1 0; width:auto; min-width:0; transition:none; }
+    .artifact-pane-header-main.model-squeeze .hover-copy-group:has(> .selector-wrap.compact-dynamic) { width:72px; }
+    /* A data source button is sized by its label, so its hover buttons give back room by letting the button shrink (its label ellipsizes) instead of pushing past the header's edge. */
+    .artifact-pane-header-main .hover-copy-group > .dropdown { flex:0 1 auto; min-width:0; }
+    .artifact-pane-header-main .hover-copy-group > .dropdown > .ds-select-btn { max-width:100%; min-width:48px; }
     .artifact-pane-header-main .artifact-pane-label { flex: 0 0 auto; }
     .artifact-pane-header > .eye-toggle-btn { flex: 0 0 auto; }
     .artifact-pane-label { color: var(--muted); }
@@ -3049,7 +3077,7 @@
             <button id="toggleSnapshotBtn" class="secondary icon-btn svg-icon-btn snapshot-icon" title="Snapshot" aria-label="Snapshot"></button>
           </div>
           <div class="compact-row">
-            <div class="hover-copy-group">
+            <div class="hover-copy-group hover-copy-fixed">
               <div class="selector-wrap">
                 <input id="storedQuerySelect" class="compact-select" type="text" placeholder="Select stored query" disabled autocomplete="off">
                 <div id="storedQueryMenu" class="selector-menu hidden"></div>
@@ -3098,7 +3126,7 @@
               </div>
             </div>
             <div class="se-edit-wrap" id="seEditWrap">
-              <button id="seEditBtn" class="secondary se-edit-btn" type="button" aria-haspopup="menu" title="Read-only: this app isn't writing to Stardog. Click to turn on editing."><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M11 2.5l2.5 2.5L6 12.5H3.5V10z"/><path d="M9.5 4l2.5 2.5"/></svg><span class="se-edit-label" id="seEditLabel"></span></button>
+              <button id="seEditBtn" class="secondary se-edit-btn" type="button" aria-haspopup="menu" aria-label="Read-only" title="Read-only: this app isn't writing to Stardog. Click to start editing or to set editing options."><svg class="se-ico se-ico-lock" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><svg class="se-ico se-ico-pencil" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 2.5l2.5 2.5L6 12.5H3.5V10z"/><path d="M9.5 4l2.5 2.5"/></svg></button>
               <div id="seEditMenu" class="showplan-menu se-edit-menu hidden" role="menu"></div>
             </div>
             <button id="aboutAnalysisHelpBtn" class="secondary hero-help-btn" type="button" title="Open the About app docs" aria-label="About app">?</button>
@@ -27196,6 +27224,8 @@ ORDER BY ?table ?ordinal`;
           const textWidth = Math.ceil(context.measureText(text || "").width);
           const nextWidth = Math.max(124, Math.min(260, textWidth + 52));
           wrap.style.setProperty("--selector-dynamic-width", `${nextWidth}px`);
+          const copyGroup = wrap.parentElement;
+          if (copyGroup instanceof HTMLElement && copyGroup.classList.contains("hover-copy-group")) copyGroup.style.setProperty("--selector-dynamic-width", `${nextWidth}px`);
         });
         const contextsBtn = $("queryContextsBtn");
         if (contextsBtn instanceof HTMLButtonElement) {
@@ -31949,8 +31979,12 @@ ORDER BY ?table ?ordinal`;
       // "+<branch-id>" (e.g. "1.27.0+about-app"); the bump happens when the branch merges.
       // RELEASE_NOTES: newest first, a few plain lines per significant version, written for a reader new to the app, about what it can do or what changed.
       // An entry with pending:true belongs to a branch that has not merged; it is listed only while APP_VERSION carries a "+".
-      const APP_VERSION = "1.66.0";
+      const APP_VERSION = "1.67.0";
       const RELEASE_NOTES = [
+        { version: "1.67.0", date: "2026-12-15", title: "Start editing from the lock button", items: [
+          "The app opens read-only, shown by a red lock beside the {*?*} button. Click it and choose {*Start editing*} to turn [[editing|aa-tool-editing]] on at once; the lock becomes a green pencil for as long as editing is on.",
+          "{*Configure editing options…*} opens one panel to choose between {*Edit the live server*} and {*Test on clones*}, to set what happens when editing starts, and to pick the history database."
+        ] },
         { version: "1.66.0", date: "2026-12-14", title: "Open queries, storing queries, curl and graph aliases", items: [
           "The {*+*} button beside the query pane's refresh button opens [[Open queries|aa-tool-openqueries]]: the query in the pane and a list of query tabs, kept until the page closes. Choosing one loads it with its artifacts; {*+ Add query*} starts an empty one. A stored query you edit gets a time-stamped edited version beneath it, and hovering adds a note.",
           "{*Store query…*} in the query pane's ☰ menu opens [[Store query|aa-tool-storequery]]: name, a folder tree (add folders at any depth), database, private, reasoning with the database's schemas, tags, Voicebox questions and a trigger. It also renames or moves a stored query, and asks before saving replaces its text with a different query from the pane. Nothing changes until you confirm.",
@@ -32121,10 +32155,10 @@ ORDER BY ?table ?ordinal`;
         { version: "1.34.0", date: "2026-10-26", title: "Track changes without a history database", items: [
           "When no history database is available to you (none chosen, the question declined, or your Stardog permissions allow writing to no database), each tracked save is still recorded, in the app, and the timeline reads from that record. It lasts until the page closes.",
           "As the record grows you are warned, and past a safe share of the page's memory you are offered {*Save text to a file*}: the text of every step goes to a versioned file, and only timings and row counts stay in the timeline. {*Open a saved file…*} brings the text back, also after a restart.",
-          "{*History database…*} is greyed, with the reason in its tooltip, when your permissions allow writing to no database on the server."] },
+          "{*Change…*} beside the history database in the editing options is greyed, with the reason in its tooltip, when your permissions allow writing to no database on the server."] },
         { version: "1.33.0", date: "2026-10-23", title: "You choose and approve the history database", items: [
           "The change history and test copies live in a database whose name you choose. The first save or Publish on a server asks which one; nothing is created until you click {*Create database*}.",
-          "{*History database…*} in the pencil menu changes the choice at any time. The choice is remembered per server in this browser, and asked again if that database is gone.",
+          "{*Change…*} beside the history database in the editing options changes the choice at any time. The choice is remembered per server in this browser, and asked again if that database is gone.",
           "{*Never let this app create a database*} suits servers where an administrator creates databases or names must follow a standard: the app then only uses a database that already exists."] },
         { version: "1.32.0", date: "2026-10-23", title: "Resolve and clear recorded changes, fold compared panes", items: [
           "The timeline names the fastest step that returned the same number of rows and how much faster it is than the first timed step.",
@@ -32164,7 +32198,7 @@ ORDER BY ?table ?ordinal`;
           "Functional Dependency Sets (Stardog 12.2 and later) are a third kind of key set, beside unique keys and foreign keys. The app checks them, suggests one when a table is joined to itself, and tests each against the data.",
           "[[Key sets as tabs|aa-tool-keysets-tabs]]: the three key set panes can be combined into one tabbed pane to save screen height."] },
         { version: "1.24.0", date: "2026-10-07", title: "Editing on Stardog", items: [
-          "The app opens read-only. A pencil button turns on [[editing|aa-tool-editing]], and the model, rules, mappings, key sets and query can then be saved back to the server one section at a time.",
+          "The app opens read-only. The lock button turns on [[editing|aa-tool-editing]], and the model, rules, mappings, key sets and query can then be saved back to the server one section at a time.",
           "Before writing, the app re-reads the resource to catch changes someone else made.",
           "Snapshots of the server's current versions can be downloaded and restored.",
           "A comparison bar along the bottom of the screen shows how each pane differs from the server, from a saved base or from a snapshot."] },
@@ -32468,7 +32502,7 @@ ORDER BY ?table ?ordinal`;
             <p><strong>Load data</strong> adds a file to the database: pick a file (Turtle, TriG, N-Triples, N-Quads, RDF/XML or JSON-LD), then choose the default graph, an existing named graph, or a new named graph to load it into. TriG and N-Quads files carry their own graphs, so the target is not used for them. The load runs as a single transaction and is rolled back if the server refuses any part of it.</p>
             <p><strong>Namespaces</strong> lists the prefixes stored in the database. Click a prefix or its namespace to edit it; the &times; on that row becomes <strong>Save</strong>, and nothing reaches the database until you press it. The bottom row adds a new namespace.</p>
             <p><strong>Options</strong> lists the database's options with a filter box. Yes/no options are toggles, options with a fixed set of answers are dropdowns, and lists show one entry per line. Options that cannot change after the database is created are shown but locked. Options marked <em>offline only</em> unlock after you press <strong>Take offline&hellip;</strong>; the panel confirms the database is offline, you change and save them, then press <strong>Bring online</strong> and it confirms the database is back. The option names and which ones can change come from the Stardog documentation; options the documentation does not list are shown but not editable.</p>
-            <p>Looking is always allowed. Anything that changes the database needs editing turned on with the pencil button, and asks you to confirm first.</p>`
+            <p>Looking is always allowed. Anything that changes the database needs editing turned on with the lock button, and asks you to confirm first.</p>`
         },
         {
           id: "aa-tool-remoteexplain", group: "workbench",
@@ -32648,12 +32682,12 @@ ORDER BY ?table ?ordinal`;
         {
           id: "aa-tool-editing", group: "workbench",
           label: "Editing on Stardog",
-          where: `The pencil button (top right, left of <strong>?</strong>).`,
-          loc: { kind: "hero", highlight: "menu", caption: "The pencil button, top right" },
+          where: `The lock or pencil button (top right, left of <strong>?</strong>).`,
+          loc: { kind: "hero", highlight: "menu", caption: "The lock button, top right" },
           source: null,
-          body: `<p>The app is read-only every time it opens. The pencil button (top right) opens the editing menu; while editing is on it shows which mode is active and holds Save all, the timeline, snapshots, and <em>Stop editing Stardog</em>. <em>Enable editing on Stardog…</em> opens a small dialog with one switch, set to <em>Edit live server</em> by default; a click moves it to <em>Test on clones</em>, and a line under the switch says what the chosen mode does:</p>
+          body: `<p>The app is read-only every time it opens, and the button shows it: a red lock. Click it and choose <em>Start editing</em> to turn editing on at once, on the live server unless you have set clones in the options; the lock becomes a green pencil. <em>Configure editing options…</em> (<em>Editing options…</em> once editing is on) opens a panel with two named choices, <em>Edit the live server</em> and <em>Test on clones</em> (beta), a line saying what the chosen one does, and the history database with a <em>Change…</em> button. Applying it starts editing in that way. While editing is on, the pencil's menu holds Save all, the timeline, snapshots, the options and <em>Stop editing Stardog</em>, and the button's label says which mode is active. The two choices work like this:</p>
             <ul>
-              <li><strong>Edit live server</strong>: each pane gets a small <strong>Save</strong> button that overwrites the real resource on this server. Two checkboxes, both on by default, can be cleared, and their <em>?</em> marks explain them: <em>Download a snapshot first</em> saves a .zip of the server's current versions before editing starts, and <em>Track changes</em> records each save with its effect on the plan. The record goes to the history database; when none is available to you (you decline to choose one, or your permissions allow writing to no database), it is kept in the app instead and is lost when the page closes. The app warns as that record grows, and offers to save the steps as a zip of real files (one folder per step, with its note and a list of what changed), keeping only timings, row counts, a hash and short notes in the timeline. <em>Load snapshot file…</em> on a step brings its files back after checking them against that hash. The pencil button in the compare bar writes a note for the version you are working on; it is recorded with the next change and can be read from the timeline.</li>
+              <li><strong>Edit live server</strong>: each pane gets a small <strong>Save</strong> button that overwrites the real resource on this server. Two checkboxes in the options panel, whose <em>?</em> marks explain them: <em>Download a snapshot first</em> (on by default) saves a .zip of the server's current versions before editing starts, and <em>Track changes</em> (off by default) records each save with its effect on the plan in the history database. Ticking <em>Track changes</em> asks you to choose that database, and the options cannot be applied until one is chosen; the same goes for testing on clones. Without a database, editing the live server still works and nothing is recorded. The app warns as that record grows, and offers to save the steps as a zip of real files (one folder per step, with its note and a list of what changed), keeping only timings, row counts, a hash and short notes in the timeline. <em>Load snapshot file…</em> on a step brings its files back after checking them against that hash. The pencil button in the compare bar writes a note for the version you are working on; it is recorded with the next change and can be read from the timeline.</li>
               <li><strong>Test on clones</strong> (beta): Publish writes copies of your virtual graph and schema into a separate test database (QPIDE_TEST_DB), so the originals stay untouched. Key-set changes need a test data source you created yourself, because Stardog never returns a data source's password and so a data source can't be copied. Each publish is recorded so you can compare and restore steps.</li>
             </ul>
             <p><strong>Editing the panes.</strong> Every pane except the plan can be edited: click in it and type. The mappings and rules panes show their content folded and annotated; clicking a line opens the text for editing with the cursor on that spot, and the folding returns when you click elsewhere. When the rules pane shows the rules rewritten with the query's variable names, clicking switches it to the rules as written, since those are what get saved.</p>
@@ -32662,7 +32696,7 @@ ORDER BY ?table ?ordinal`;
             <p><strong>Snapshots.</strong> Turning on live editing can first download a .zip of the server's current versions, read fresh from Stardog rather than from the panes. Its manifest records which virtual graph, data source, graph and stored query each file belongs to. <strong>Restore snapshot…</strong> loads a .zip, or individual .sms, .ttl, key-set .txt or .rq files, into the panes as unsaved changes. You can point each file at a different target, including a different database that reaches the same data sources, after a clear warning.</p>
             <p><strong>Compare drawer.</strong> While editing is on and a pane differs, a bar appears along the bottom of the screen. <em>Compared with</em> chooses the version: the <em>Server</em>, a <em>Saved version</em> you keep with <em>Save as version</em> (it stays in the app; nothing is written to Stardog), or any snapshot loaded this session (<em>↻</em> reads the server again; saving a version never changes what is compared). In each pane's line-number margin, a thin strip at the right edge marks the differences: <strong>green</strong> for added lines, <strong>blue</strong> for changed lines, and a <strong>red wedge</strong> where lines were removed. Click <em>Compare</em> to list only the panes that differ, each as a small diff: removed lines in red with <strong>−</strong>, added lines in green with <strong>+</strong>, the pane's own line numbers on the left, the changed part of a line highlighted. Long runs of untouched lines are folded; <em>show</em> opens one and <em>Hide</em> folds it again (reading the server again also folds them all). <em>Go to</em> finds a change in the pane (opening a folded mapping first) and <em>Revert</em> puts the compared version's lines back. <em>Revert pane to …</em> replaces the whole pane, and the arrow beside it offers every other stored version (Server, Saved version, snapshots). Drag a pane's title bar to move it: up or down to change the order, to the left or right half to show it in one of two side-by-side columns, or to the top or bottom edge to give it the full width again. Any pane can go anywhere from wherever it is, and the line between the two columns moves when you drag it (double-click it for an even split). The <em>timeline</em> button beside <em>Save as version</em> shows every recorded change as a point on a line whose height is the query time at that step; the colour tells whether the number of result rows matched the step before, and a click on a point says what changed, how the plan was affected, and whether the results stayed the same. <em>Load into panes</em> puts that step's text back in the panes as unsaved changes. Points appear for saves made with <em>Track changes</em> on and for clone Publishes; row counts and times come from running the query with Profile. The drawer is as tall as its content needs, never more than 40% of the window, until you drag its top edge to another height (double-click the edge to go back to automatic). Ctrl+Z in a pane undoes a revert. The drawer itself can't be edited.</p>
             <p><strong>Comparing versions without editing.</strong> The compare bar does not need editing turned on. With editing off, every time you run Profile the app keeps that version of the query (and the other panes) with its query time and row count, and the <em>Compare</em> bar appears at the bottom. Edit the query and run Profile again to add another version; running the same text again adds a run to the same version. The panes are compared with the version last profiled, so you can see what you changed since. The timeline there lists every version in a table (time, how much faster or slower than the version before, rows, joins, which panes changed); select a version to see its changed lines in full. <em>Compare profiled versions</em> in the pencil menu opens it. These versions stay in the app until the page closes; <em>Save text to a file</em> in the timeline keeps them, and <em>Clear these versions</em> forgets them.</p>
-            <p><strong>Write queries.</strong> With live editing on, the query pane can run INSERT, DELETE, LOAD, CLEAR and other SPARQL Update requests after a confirmation. With editing off, running one opens the pencil menu instead.</p>
+            <p><strong>Write queries.</strong> With live editing on, the query pane can run INSERT, DELETE, LOAD, CLEAR and other SPARQL Update requests after a confirmation. With editing off, running one opens the lock button's menu instead.</p>
             <p><strong>Plan changed, nothing else did.</strong> If you refresh the plan and it differs from the last plan for exactly the same query and panes, the app offers to check the server for changes made outside the app, and lets you take or keep each changed item.</p>`
         },
         {
@@ -47186,7 +47220,7 @@ acme:temperature rdfs:range xsd:string .`
 
       // ── DB Controls panel (gear on each database in the database dropdown) ───────────
       // Load data into a database, edit its namespace prefixes, and view or edit its options.
-      // Everything that writes needs editing turned on (pencil button) and is confirmed first,
+      // Everything that writes needs editing turned on (lock button) and is confirmed first,
       // the same as a SPARQL write query. The panel works on the database whose gear was
       // clicked, which need not be the one selected for querying.
       const DBC_FORMATS = [
@@ -47523,8 +47557,8 @@ voicebox.schema.size.limit|1000000
         const mode = state.ui.stardogEdit?.mode || "off";
         if (mode === "live") return true;
         const how = mode === "clones"
-          ? `${what} changes the live ${noun}, and editing is set to test on clones. Click the pencil button (top right) and choose “Edit live server”, then try again.`
-          : `${what} changes the ${noun}, and editing is turned off. Click the pencil button (top right) and choose “Edit live server”, then try again.`;
+          ? `${what} changes the live ${noun}, and editing is set to test on clones. Click the pencil button (top right), choose Editing options, pick Edit the live server, then try again.`
+          : `${what} changes the ${noun}, and editing is turned off. Click the lock button (top right), choose Start editing, then try again.`;
         pointToEditingMenuItem(how);
         setMessage(how, "warn");
         return false;
@@ -47708,7 +47742,7 @@ voicebox.schema.size.limit|1000000
             const changed = dbcPendingNames().length;
             const offlineBar = _dbc.online === false
               ? `<div class="dbc-msg dbc-warn"><strong>${esc(db)} is offline.</strong> Nothing can query it until it is back online. Change the options marked “offline only”, save, then bring the database back online.<div class="dbc-row" style="margin-top:6px"><button type="button" id="dbcOnlineBtn"${dis}>Bring online</button></div></div>`
-              : `<div class="dbc-row"><span class="dbc-note">${_dbc.online === true ? "The database is online." : "Online state unknown."} Options marked “offline only” can be edited once it is offline.</span><button type="button" class="secondary" id="dbcOfflineBtn"${dis} title="${(state.ui.stardogEdit?.mode || "off") === "live" ? "Take this database offline so its offline-only options can be changed" : "Needs editing turned on: click the pencil button (top right) and choose Edit live server"}">Take offline…</button>${_dbc.online == null ? `<button type="button" class="secondary" id="dbcOnlineBtn"${dis}>Bring online</button>` : ""}</div>`;
+              : `<div class="dbc-row"><span class="dbc-note">${_dbc.online === true ? "The database is online." : "Online state unknown."} Options marked “offline only” can be edited once it is offline.</span><button type="button" class="secondary" id="dbcOfflineBtn"${dis} title="${(state.ui.stardogEdit?.mode || "off") === "live" ? "Take this database offline so its offline-only options can be changed" : "Needs editing turned on: click the lock button (top right) and choose Start editing"}">Take offline…</button>${_dbc.online == null ? `<button type="button" class="secondary" id="dbcOnlineBtn"${dis}>Bring online</button>` : ""}</div>`;
             html = `
               ${offlineBar}
               <div class="dbc-row"><input type="text" id="dbcOptFilter" placeholder="Filter options" value="${esc(_dbc.optionFilter)}" style="flex:1"><button type="button" id="dbcOptSaveBtn"${changed && !_dbc.busy ? "" : " disabled"}>Save ${changed || ""} change${changed === 1 ? "" : "s"}</button></div>
@@ -50670,7 +50704,7 @@ functional.dependency.sets|m|none|||Functional dependencies between columns (Sta
         seNotePlanForDrift(serverText);
       }
 
-      // Opens the editing (pencil) menu and flashes its button — used when an action needs editing.
+      // Opens the editing (lock or pencil) menu and flashes its button — used when an action needs editing.
       function pointToEditingMenuItem(message) {
         showStatusToast(message, "warn", 6000);
         // Deferred: when triggered by a click, the document-level outside-click handler would
@@ -50686,8 +50720,8 @@ functional.dependency.sets|m|none|||Functional dependencies between columns (Sta
         const mode = state.ui.stardogEdit?.mode || "off";
         if (mode !== "live") {
           pointToEditingMenuItem(mode === "clones"
-            ? "Write queries change the live database. Switch editing to “Edit live server” (pencil button, top right) to run them."
-            : "This is a write query (INSERT, DELETE, LOAD, …). Turn on editing with the pencil button (top right) to run it.");
+            ? "Write queries change the live database. Switch editing to “Edit the live server” (pencil button, top right, then Editing options) to run them."
+            : "This is a write query (INSERT, DELETE, LOAD, …). Turn on editing with the lock button (top right) to run it.");
           return;
         }
         const db = selectedDatabase();
@@ -60810,13 +60844,9 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
         }
       }
 
-      function enableEditModeFromMenu() {
-        // Opens the mode chooser (Read-only / Test on clones / Edit live server). See seOpenModeChooser.
-        seOpenModeChooser().catch(handleError);
-      }
-
       // ── Editing on Stardog (@feature: stardog-editing) ────────────────────────────────
-      // Three modes, chosen in one dialog from the hamburger item "Enable editing on Stardog…":
+      // Three modes. The lock/pencil button (top right) shows which is active. Its menu starts editing in one
+      // click ("Start editing", using the saved options) or opens the editing options panel (seOpenEditingOptions):
       //   off    — read-only (default on every load; never persisted)
       //   clones — the older Publish flow: writes go to copies in QPIDE_TEST_DB (beta)
       //   live   — per-pane Save buttons overwrite the real resources on this server
@@ -60859,7 +60889,7 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
       function seState() {
         if (!state.ui.stardogEdit) {
           state.ui.stardogEdit = {
-            mode: "off", track: true, db: "", server: null, perms: null, base: null, snapshots: [], stepSource: null, beforeLoad: null,
+            mode: "off", track: false, pref: { target: "live", snapshot: true }, db: "", server: null, perms: null, base: null, snapshots: [], stepSource: null, beforeLoad: null,
             drawer: { size: "collapsed", source: "server", changedOnly: true, queryRaw: false, view: "changes", split: null },
             timeline: null, timelineSteps: false,
             localHistory: { steps: [], seq: 0, files: 0, warned: false, noticed: false, askedAt: 0 },
@@ -62059,7 +62089,7 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
           buttons: [{ label: "Cancel", value: false }, { label: "Continue", value: true }],
         });
         if (!ok) return;
-        await seOpenModeChooser({ preselect: "live", thenSaveAll: true });
+        await seOpenEditingOptions({ preselect: "live", thenSaveAll: true });
       }
 
       // ── Snapshot (server versions → zip with manifest) ──────────────────────────
@@ -63211,11 +63241,11 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
           if (!list.ok) { tl.error = `Couldn't look for recorded steps: the server answered ${list.status} ${list.statusText || ""}`.trim(); return; }
           let names = []; try { const j = JSON.parse(list.text); names = j.databases || j || []; } catch (e) { /* treated as no registry */ }
           const noSteps = st.mode === "live" && !st.track
-            ? "Nothing has been recorded, because Track changes is off. Turn it on with Change editing mode… in the pencil menu."
+            ? "Nothing has been recorded, because Track changes is off. Turn it on under Editing options in the pencil menu."
             : "Nothing has been recorded for this query yet. Each save to the live server (with Track changes on) and each clone Publish adds a point.";
           const knownDb = qpideDbKnown();
-          if (!knownDb) { tl.empty = noSteps + " No history database has been chosen for this server yet; the first save or Publish asks which one to use, or choose it now with History database… in the pencil menu. Until one is chosen, saves are kept in this app only."; return; }
-          if (!(Array.isArray(names) && names.map(String).includes(knownDb.name))) { tl.empty = noSteps + ` The history database “${knownDb.name}” is not on this server. Choose another with History database… in the pencil menu.`; return; }
+          if (!knownDb) { tl.empty = noSteps + " No history database has been chosen for this server yet; the first save or Publish asks which one to use, or choose it now under Configure editing options in the lock menu. Until one is chosen, saves are kept in this app only."; return; }
+          if (!(Array.isArray(names) && names.map(String).includes(knownDb.name))) { tl.empty = noSteps + ` The history database “${knownDb.name}” is not on this server. Choose another under Editing options in the menu of the lock or pencil button.`; return; }
           const G = _iri(QPIDE_REG), P = _iri(QPIDE_NS + "project/" + pid);
           // Other records that look finished (a quiet hint, never a prompt).
           try { tl.cleanable = seRegistryCleanable(await seRegistryProjects(), state.connection.username || "anonymous", pid, Date.now()).length; } catch (e) { tl.cleanable = 0; }
@@ -63643,51 +63673,97 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
         _seAfterTimer = setTimeout(seAfterChange, 350);
       }
 
-      // ── Mode chooser and switching ─────────────────────────────────────────────
-      async function seOpenModeChooser(opts = {}) {
+      // ── Mode switching ─────────────────────────────────────────────────────────
+      // ── Starting editing and the editing options panel ──────────────────────────
+      // The reason editing cannot save anything for this user (no write permission on the server), or "".
+      async function seNoWriteText() {
+        return (await seEditAccess()) === "none"
+          ? `${state.connection.username} has no permission to write to any database, virtual graph or data source on this server, so editing has nothing it could save. Connect as a user who has write permission.` : "";
+      }
+
+      // One click from the lock: start editing with the saved options (the live server unless they say otherwise).
+      async function seStartEditing() {
         closeDropdownMenus(); $("hamburgerDropdown")?.classList.add("hidden"); $("seEditMenu")?.classList.add("hidden");
         const st = seState();
-        // Live editing is the default; the switch moves to clones with one click. Turning editing off
-        // lives in the pencil menu ("Stop editing Stardog"), so there is no read-only choice here.
-        const cur = (opts.preselect || st.mode) === "clones" ? "clones" : "live";
+        if (st.mode !== "off") return;
+        const noWrite = await seNoWriteText();
+        if (noWrite) { showStatusToast(noWrite, "warn", 8000); return; }
+        const target = st.pref.target === "clones" ? "clones" : "live";
+        // Clones and tracking both keep their records in the history database: without one chosen, the panel asks.
+        if ((target === "clones" || st.track) && !qpideDbKnown()) { await seOpenEditingOptions({ preselect: target }); return; }
+        await seSetMode(target, { snapshot: st.pref.snapshot, track: st.track });
+        if (st.mode === target) showStatusToast(target === "live" ? `Editing the live server (${st.db}). Each pane has a Save button.` : "Testing on clones (beta). Publish writes copies to the test database.", "success", 4500);
+      }
+
+      // The editing options panel: where edits go (the live server or clones), what happens when editing starts, and
+      // the history database. Applying starts editing (or switches it) in the same step.
+      async function seOpenEditingOptions(opts = {}) {
+        closeDropdownMenus(); $("hamburgerDropdown")?.classList.add("hidden"); $("seEditMenu")?.classList.add("hidden");
+        const st = seState();
+        let target = (opts.preselect || (st.mode !== "off" ? st.mode : st.pref.target)) === "clones" ? "clones" : "live";
+        let snapshot = st.pref.snapshot, track = st.track;
         const NOTES = {
           live: "Each pane gets a Save button that writes straight to this server, so others using it see the change.",
           clones: "Publishing writes copies to a separate test database. Your virtual graphs, schema and stored query stay untouched.",
         };
         const info = (text) => `<span class="se-info" tabindex="0" role="img" aria-label="${esc(text)}" data-tip="${esc(text)}">?</span>`;
-        const noWrite = (await seEditAccess()) === "none"
-          ? `${state.connection.username} has no permission to write to any database, virtual graph or data source on this server, so editing has nothing it could save. Connect as a user who has write permission.` : "";
-        const picked = await seModal({
-          footNote: noWrite,
-          title: "Editing on Stardog",
-          bodyHtml: `
-            <div class="se-mode-switch">
-              <span class="se-mode-side" data-se-side="clones">Test on clones <span class="se-beta">beta</span></span>
-              <label class="se-switch" title="Switch between editing the live server and testing on clones"><input type="checkbox" data-se-live aria-label="Edit live server" ${cur === "live" ? "checked" : ""}><span class="se-switch-track"></span></label>
-              <span class="se-mode-side" data-se-side="live">Edit live server</span>
-            </div>
-            <div class="se-muted se-mode-note" data-se-note></div>
-            <div class="se-opts" data-se-live-opts>
-              <label class="se-check"><input type="checkbox" data-se-snap checked><span>Download a snapshot first</span>${info("Downloads a .zip of the server's current versions to your computer before editing starts. It is read fresh from Stardog, not from the panes. Load it later with “Restore snapshot…” in the pencil menu to put everything back.")}</label>
-              <label class="se-check"><input type="checkbox" data-se-track ${st.track ? "checked" : ""}><span>Track changes</span>${info("Each save also records what changed, plus the plan metrics and findings before and after, in the history database you choose on this server (first use asks, and nothing is created without your approval). That history lets the app show which changes made a difference. Turn it off if nothing beyond the artifacts you save should be written.")}</label>
-            </div>`,
-          buttons: [{ label: "Cancel", value: null }, { label: "Enable editing", disabled: Boolean(noWrite), title: noWrite, value: (root) => ({ mode: root.querySelector("[data-se-live]")?.checked ? "live" : "clones", snapshot: Boolean(root.querySelector("[data-se-snap]")?.checked), track: Boolean(root.querySelector("[data-se-track]")?.checked) }) }],
-          onMount: (root) => {
-            const sw = root.querySelector("[data-se-live]");
-            const sync = () => {
-              const live = sw.checked;
-              root.querySelectorAll("[data-se-side]").forEach((s) => s.classList.toggle("is-on", (s.getAttribute("data-se-side") === "live") === live));
-              root.querySelector("[data-se-note]").textContent = NOTES[live ? "live" : "clones"];
-              root.querySelector("[data-se-live-opts]").classList.toggle("hidden", !live);
-            };
-            root.querySelectorAll("[data-se-side]").forEach((s) => s.addEventListener("click", () => { sw.checked = s.getAttribute("data-se-side") === "live"; sync(); }));
-            sw.addEventListener("change", sync);
-            sync();
-          },
-        });
-        if (!picked) return;
-        await seSetMode(picked.mode, picked);
-        if (opts.thenSaveAll && picked.mode === "live") await seSaveAll();
+        const noWrite = await seNoWriteText();
+        for (;;) {
+          const noDb = qpideAccess().state === "none";
+          const known = qpideDbKnown();
+          const on = st.mode !== "off";
+          const needDbText = noDb ? QPIDE_NO_ACCESS_TEXT : "Choose a history database first. Tracking changes and testing on clones both keep their records there.";
+          const collect = (root) => ({ mode: root.querySelector("[data-se-target]:checked")?.value === "clones" ? "clones" : "live", snapshot: Boolean(root.querySelector("[data-se-snap]")?.checked), track: Boolean(root.querySelector("[data-se-track]")?.checked) });
+          const picked = await seModal({
+            footNote: noWrite,
+            title: "Editing options",
+            bodyHtml: `
+              <div class="se-seg" role="radiogroup" aria-label="Where edits go">
+                <label class="se-seg-opt"><input type="radio" name="se-target" value="live" data-se-target${target === "live" ? " checked" : ""}><span>Edit the live server</span></label>
+                <label class="se-seg-opt"><input type="radio" name="se-target" value="clones" data-se-target${target === "clones" ? " checked" : ""}><span>Test on clones</span><span class="se-beta">beta</span></label>
+              </div>
+              <div class="se-muted se-mode-note" data-se-note></div>
+              <div class="se-opts" data-se-live-opts>
+                <label class="se-check"><input type="checkbox" data-se-snap${snapshot ? " checked" : ""}><span>Download a snapshot first</span>${info("Downloads a .zip of the server's current versions to your computer before editing starts. It is read fresh from Stardog, not from the panes. Load it later with “Restore snapshot…” in the editing menu to put everything back.")}</label>
+                <label class="se-check"><input type="checkbox" data-se-track${track && !noDb ? " checked" : ""}${noDb ? " disabled" : ""}><span>Track changes</span>${info("Each save also records what changed, plus the plan metrics and findings before and after, in the history database below. Ticking this asks you to choose that database (nothing is created without your approval), and the options cannot be applied until one is chosen. That history lets the app show which changes made a difference.")}</label>
+              </div>
+              <div class="se-muted se-need-db hidden" data-se-need-db>${esc(needDbText)}</div>
+              <div class="se-hist">
+                <span class="se-hist-name">History database ${info("Where the app keeps the recorded changes, and the test copies when testing on clones. Pick a database on this server; naming one that does not exist yet creates it, after you approve.")} · ${known ? `<strong>${esc(known.name)}</strong>` : `<span class="se-muted">none chosen yet</span>`}</span>
+                <button type="button" class="secondary" data-se-hist${noDb ? " disabled" : ""} title="${esc(noDb ? QPIDE_NO_ACCESS_TEXT : "Choose which database holds the change history and test copies on this server")}">Change&hellip;</button>
+              </div>`,
+            buttons: [{ label: "Cancel", value: null }, { label: on ? "Apply" : "Start editing", disabled: Boolean(noWrite), title: noWrite, value: collect }],
+            onMount: (root, finish) => {
+              const sync = () => {
+                const c = collect(root), live = c.mode === "live";
+                root.querySelector("[data-se-note]").textContent = NOTES[live ? "live" : "clones"];
+                root.querySelector("[data-se-live-opts]").classList.toggle("hidden", !live);
+                // Applying is refused while a choice that stores records has no history database to store them in.
+                const blocked = !known && (!live || c.track) && !noWrite;
+                const apply = root.querySelector('[data-se-btn="1"]');
+                root.querySelector("[data-se-need-db]").classList.toggle("hidden", !blocked);
+                if (apply && !noWrite) { apply.disabled = blocked; apply.title = blocked ? needDbText : ""; }
+              };
+              root.querySelectorAll("[data-se-target]").forEach((r) => r.addEventListener("change", sync));
+              // Ticking Track changes with no history database yet goes straight to choosing one.
+              root.querySelector("[data-se-track]")?.addEventListener("change", (e) => { if (e.target.checked && !known) finish({ action: "historydb", askedByTrack: true, ...collect(root) }); });
+              root.querySelector("[data-se-hist]")?.addEventListener("click", () => finish({ action: "historydb", ...collect(root) }));
+              sync();
+            },
+          });
+          if (!picked) return;
+          if (picked.action === "historydb") {
+            target = picked.mode; snapshot = picked.snapshot; track = picked.track;
+            await seChooseHistoryDb();
+            if (picked.askedByTrack && !qpideDbKnown()) track = false;   // no database chosen: tracking stays off
+            continue;
+          }
+          st.pref.target = picked.mode; st.pref.snapshot = picked.snapshot;
+          if (st.mode === picked.mode) { st.track = picked.track; seUpdateEditButton(); showStatusToast("Editing options saved.", "success", 2500); return; }
+          await seSetMode(picked.mode, picked);
+          if (opts.thenSaveAll && picked.mode === "live") await seSaveAll();
+          return;
+        }
       }
 
       // Whether the signed-in user may write anything editing saves: superuser, or write/create on a database,
@@ -63852,32 +63928,33 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
       }
 
 
-      // ── Editing button (pencil, left of "?") and its menu ───────────────────────
+      // ── Editing button (lock or pencil, left of "?") and its menu ───────────────
       function seUpdateEditButton() {
         const st = seState();
-        const btn = $("seEditBtn"), label = $("seEditLabel");
+        const btn = $("seEditBtn");
         if (!btn) return;
         btn.classList.toggle("is-live", st.mode === "live");
         btn.classList.toggle("is-clones", st.mode === "clones");
-        if (label) label.textContent = st.mode === "live" ? `Editing live: ${st.db || selectedDatabase()}` : st.mode === "clones" ? "Testing on clones (beta)" : "";
+        btn.dataset.editMode = st.mode;
+        btn.setAttribute("aria-label", st.mode === "live" ? "Editing the live server" : st.mode === "clones" ? "Testing on clones" : "Read-only");
         btn.title = st.mode === "live"
-          ? `Editing the live server (${st.db || selectedDatabase()}): each pane's Save button overwrites that resource on Stardog. Click for Save all, snapshots, or to stop editing.`
+          ? `Editing the live server (${st.db || selectedDatabase()}): each pane's Save button overwrites that resource on Stardog. Click for Save all, snapshots and the other editing choices. To test on clones instead, or to change the editing options, use Editing options… in that menu.`
           : st.mode === "clones"
-            ? "Testing on clones (beta): Publish writes copies to a test database. Click to promote to live, change mode, or stop editing."
-            : "Read-only: this app isn't writing to Stardog. Click to turn on editing.";
+            ? "Testing on clones (beta): Publish writes copies to a test database. Click to promote to live, to change the editing options (including back to editing the live server), or to stop editing."
+            : "Read-only: this app isn't writing to Stardog. Click to start editing or to set editing options.";
       }
       function seRenderEditMenu() {
         const st = seState();
         const menu = $("seEditMenu");
         if (!menu) return;
         const item = (attr, label, title, off) => `<button type="button" class="secondary dropdown-action" ${attr} title="${esc(title)}"${off ? " disabled" : ""}>${label}</button>`;
-        const noDb = qpideAccess().state === "none";
-        const dbTitle = noDb ? QPIDE_NO_ACCESS_TEXT : "Choose which database holds the change history and test copies on this server";
         if (st.mode === "off") {
-          menu.innerHTML = `<div class="se-menu-head"><strong>Read-only.</strong> Nothing is written to Stardog.</div>`
-            + item("data-se-menu=\"timeline\"", "Compare profiled versions", "Each Profile run is kept in this app with the query it ran. See their times side by side and what changed between them.")
-            + item("data-se-menu=\"choose\"", "Enable editing on Stardog&hellip;", "Choose: test on clones, or edit the live server")
-            + item("data-se-menu=\"historydb\"", "History database&hellip;", dbTitle, noDb);
+          const where = st.pref.target === "clones" ? "Test on clones (beta)" : "Edit the live server";
+          menu.innerHTML = `<div class="se-menu-head"><strong>Read-only.</strong> Nothing is written to Stardog. Turn editing on to save changes to the server.</div>`
+            + `<button type="button" class="secondary dropdown-action se-menu-start" data-se-menu="start" title="Turn editing on now, with the options set under Configure editing options"><span class="se-menu-main">Start editing</span><span class="se-menu-sub">${where}</span></button>`
+            + item("data-se-menu=\"options\"", "Configure editing options&hellip;", "Choose between editing the live server and testing on clones, what happens when editing starts, and the history database")
+            + `<div class="se-menu-sep"></div>`
+            + item("data-se-menu=\"timeline\"", "Compare profiled versions", "Each Profile run is kept in this app with the query it ran. See their times side by side and what changed between them.");
           return;
         }
         const n = st.mode === "live" ? seAllTargets().filter((t) => t.dirty).length : 0;
@@ -63890,8 +63967,7 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
           + item("data-se-menu=\"restore\"", "Restore snapshot&hellip;", "Load a snapshot .zip or individual files into the panes as unsaved changes")
           + item("data-se-menu=\"snapshot\"", "Download server snapshot", "Save the server's current versions of everything in scope as a .zip")
           + `<div class="se-menu-sep"></div>`
-          + item("data-se-menu=\"historydb\"", "History database&hellip;", dbTitle, noDb)
-          + item("data-se-menu=\"choose\"", "Change editing mode&hellip;", "Switch between read-only, test on clones, and live editing")
+          + item("data-se-menu=\"options\"", "Editing options&hellip;", "Switch between editing the live server and testing on clones, and choose the history database")
           + item("data-se-menu=\"stop\"", "Stop editing Stardog", "Back to read-only. Unsaved edits stay in the panes.");
       }
       function seToggleEditMenu(forceOpen) {
@@ -63928,8 +64004,8 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
       }
       async function seEditMenuAction(action) {
         seToggleEditMenu(false);
-        if (action === "choose") return seOpenModeChooser();
-        if (action === "historydb") return seChooseHistoryDb();
+        if (action === "start") return seStartEditing();
+        if (action === "options") return seOpenEditingOptions();
         if (action === "saveall" || action === "promote") return seSaveAll();
         if (action === "timeline") { seState().drawer.view = "changes"; return seToggleTimeline(); }
         if (action === "restore") return seOpenRestore();
@@ -74661,7 +74737,7 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
           detectDisconnectedPatterns, // GRAPH ?g alone is not a disconnected variable
           detectUnboundSelectVars, detectInvalidDatatypeOperations, // computed SELECT columns: inputs must be bound and numeric
           attributePlanElement, queryTextForActiveScope, noteArtifactsQuery, updateArtifactsQueryLabel, relevantVgsForOtherActiveQuery, effectiveRelevantMappingVgs, renderContextMenu, availableContextOptions, extractActiveFromStatements, refetchPlanForRefresh, testConnection, updateConnectionUi, detectPushdownMisses, parseOntologyForGraph, _qsmParsePlan, _qsmBuildNativeScene, buildQuerySourceMap, snapshotPlanKind, buildSnapshotEntries, qfKeepCaretOutOfFolds, qfWordAt, qfDrawCaret, qfRemapFolds, setGutterShrinkHoldMs: (ms) => { GUTTER_SHRINK_HOLD_MS = ms; }, _qsmRenderNative, _qsmServiceInfo, _qsmDataSourceFor, associatedVirtualGraphsForQuery, planReadsVgWithoutSql, // Why? on stored-data plans, refresh refetches, connect feedback, mixed-source map
-          seState, seSetMode, qpideAccess, qpideLocalLevel, qpideKeepLocalStep, qpideSaveLocalSnapshot, qpideLoadSnapshotBlob, qpideContentHash, qpideFillLocalTimeline, seOpenNotePanel, seSetStepNote, seStepNoteInfo, seDraftNote, keySetsFitForSpace, readZipEntries, createZipBlob, qpideLocalBytes, qpideLocalSteps, seRenderEditMenu, seTimelineHtml, seAfterChange, seOpenDrawer, sePaneFormOfQuery, seTargetsFor, seGoToLine, seMoveDrawerPane, sePaneLineLabels, seOpenModeChooser, seTimelineVerdicts, seTimelineMissingText, seTimelineBest, seRegistryCleanable, seDefaultDrawerSides, seToggleTimeline, qpideKeepLocalStep, seCompareOn, seStepDiffHtml, fetchProfile, evaluateProfileFindings, ensureAppDb, qpideDbKnown, qpideDbForget, qpideNeverCreate, qpideSetNeverCreate, getQpideDb: () => QPIDE_DB, // history database approval gate; mode state (off-by-default check, manual smoke tests), compare drawer jump / reorder / numbering
+          seState, seSetMode, qpideDbKnown, qpideDbRemember, qpideDbForget, qpideAccess, qpideLocalLevel, qpideKeepLocalStep, qpideSaveLocalSnapshot, qpideLoadSnapshotBlob, qpideContentHash, qpideFillLocalTimeline, seOpenNotePanel, seSetStepNote, seStepNoteInfo, seDraftNote, keySetsFitForSpace, readZipEntries, createZipBlob, qpideLocalBytes, qpideLocalSteps, seRenderEditMenu, seTimelineHtml, seAfterChange, seOpenDrawer, sePaneFormOfQuery, seTargetsFor, seGoToLine, seMoveDrawerPane, sePaneLineLabels, seOpenEditingOptions, seStartEditing, seEditMenuAction, seUpdateEditButton, seRenderEditMenu, seTimelineVerdicts, seTimelineMissingText, seTimelineBest, seRegistryCleanable, seDefaultDrawerSides, seToggleTimeline, qpideKeepLocalStep, seCompareOn, seStepDiffHtml, fetchProfile, evaluateProfileFindings, ensureAppDb, qpideDbKnown, qpideDbForget, qpideNeverCreate, qpideSetNeverCreate, getQpideDb: () => QPIDE_DB, // history database approval gate; mode state (off-by-default check, manual smoke tests), compare drawer jump / reorder / numbering
           runSqlQuery, stopSqlQuery, // SQL Query panel: Run turns into Stop while running
           renderArtifactFlowView, renderQueryFlowView, resyncGutterRowHeights, expandArtifactPane, gutterNeededWidth, seProgressBanner, // gutter rebuild race / hidden-pane re-level / margin width / popup checks
           splitGraphSections, matchGraphBannerLine, graphSectionLineLabels, buildSectionedModelRules, parseSchemaGraphLists, parseOntologyForGraph, // multi-graph model: banners, numbering, union parse, schema option parse
