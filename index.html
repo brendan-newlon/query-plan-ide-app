@@ -604,6 +604,83 @@
     .se-tl-notetext { white-space: pre-wrap; word-break: break-word; font-size: 0.82rem; }
     .restore-body { overflow: auto; max-height: min(70vh, 640px); padding: 2px 2px 4px; }
     .restore-empty { color: var(--muted, #8b9bb4); font-size: 0.82rem; padding: 14px 8px; }
+    /* Open queries panel */
+    #openQueriesPanel { width: min(420px, 94vw); z-index: 940; }
+    .oq-body { overflow: auto; max-height: min(70vh, 640px); padding: 4px 10px 10px; display: grid; gap: 4px; font-size: 0.82rem; align-content: start; }
+    .oq-head { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 6px; }
+    .oq-head-tabs { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .oq-head-tabs button { padding: 3px 9px; text-transform: none; letter-spacing: 0; }
+    .oq-list { display: grid; gap: 2px; }
+    .oq-item { display: grid; }
+    .oq-child { margin-left: 18px; border-left: 2px solid var(--border); padding-left: 6px; }
+    .oq-row { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
+    .oq-row:hover, .oq-row:focus-visible { background: rgba(127,230,205,0.08); border-color: rgba(127,230,205,0.25); outline: none; }
+    .oq-row.is-open { background: rgba(127,230,205,0.05); }
+    .oq-top .oq-row { border-color: var(--border); background: rgba(255,255,255,0.03); }
+    .oq-main { flex: 1 1 auto; min-width: 0; }
+    .oq-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+    .oq-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .oq-notetext { font-size: 0.72rem; color: #cfe0c8; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .oq-badge { margin-left: 6px; font-size: 0.64rem; padding: 0 5px; border-radius: 8px; border: 1px solid var(--border); color: var(--muted); }
+    .oq-badge.oq-now { color: var(--accent); border-color: var(--accent); }
+    .oq-notebtn, .oq-x { opacity: 0; flex: 0 0 auto; min-width: 24px; padding: 2px 5px; line-height: 1; }
+    .oq-notebtn.is-on { opacity: 1; color: var(--accent); border-color: var(--accent); }
+    .oq-row:hover .oq-notebtn, .oq-row:hover .oq-x, .oq-row:focus-within .oq-notebtn, .oq-row:focus-within .oq-x { opacity: 1; }
+    .oq-x { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; }
+    .oq-x:hover { color: var(--danger); }
+    .oq-noteedit { padding: 4px 6px 6px; display: grid; gap: 5px; }
+    .oq-noteedit textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.8rem; padding: 6px 8px; color: var(--ink); background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 6px; resize: vertical; }
+    .oq-noteedit textarea:focus { outline: none; border-color: var(--accent); }
+    .oq-noteactions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+    .oq-hint { margin-right: auto; font-size: 0.7rem; color: var(--muted); }
+    .oq-empty { color: var(--muted); font-size: 0.78rem; padding: 6px 4px; }
+    /* Store query panel */
+    #storeQueryPanel { width: min(520px, 94vw); z-index: 940; }
+    .sqp-body { overflow: auto; max-height: min(66vh, 700px); padding: 6px 10px 10px; display: grid; gap: 9px; font-size: 0.82rem; }
+    .sqp-row { display: grid; gap: 3px; }
+    .sqp-row > label, .sqp-label { font-size: 0.72rem; color: var(--muted); }
+    .sqp-name-wrap { position: relative; }
+    .sqp-name-wrap input { padding-right: 30px !important; }
+    .sqp-name-wrap.is-addr input { color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+    .sqp-addr-btn { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 3px; background: transparent; color: var(--muted); cursor: pointer; opacity: 0; transition: opacity 0.12s; }
+    .sqp-name-wrap:hover .sqp-addr-btn, .sqp-name-wrap:focus-within .sqp-addr-btn, .sqp-name-wrap.is-addr .sqp-addr-btn { opacity: 1; }
+    .sqp-addr-btn:hover { background: rgba(255,255,255,0.08); color: var(--ink); }
+    .sqp-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sqp-body input[type=text], .sqp-body input[type=number], .sqp-body select, .sqp-body textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.82rem; padding: 5px 8px; color: var(--ink); background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 6px; }
+    .sqp-body textarea { resize: vertical; min-height: 44px; line-height: 1.35; }
+    .sqp-body input:focus, .sqp-body select:focus, .sqp-body textarea:focus { outline: none; border-color: var(--accent); }
+    .sqp-body [disabled] { opacity: 0.6; cursor: not-allowed; }
+    .sqp-checks { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .sqp-body label.sqp-check { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 6px; cursor: pointer; font-size: 0.82rem; font-weight: 400; color: var(--ink); width: fit-content; }
+    .sqp-body .sqp-check input[type=checkbox], .sqp-radio input { width: auto; margin: 0; flex: 0 0 auto; }
+    .sqp-body label.sqp-check .sqp-note { color: var(--muted); }
+    .sqp-radio label { display: flex; flex-direction: row; gap: 6px; align-items: flex-start; font-size: 0.8rem; font-weight: 400; color: var(--ink); cursor: pointer; }
+    .sqp-sub { border-left: 2px solid var(--border); margin-left: 4px; padding: 2px 0 2px 10px; display: grid; gap: 6px; }
+    .sqp-q { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: start; }
+    .sqp-q textarea { min-height: 34px; }
+    .sqp-star { min-width: 26px; padding: 3px 6px; line-height: 1; }
+    .sqp-star.is-on { color: #f0c15a; border-color: #f0c15a; }
+    .sqp-body .selector-wrap { min-width: 0; width: 100%; }
+    .sqp-fr { display: flex; align-items: center; gap: 4px; min-width: 100%; }
+    .sqp-fr .sqp-fname { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+    .sqp-caret { flex: 0 0 14px; width: 14px; text-align: center; color: var(--muted); font-size: 0.75rem; cursor: pointer; user-select: none; }
+    .sqp-caret.is-empty { cursor: default; }
+    .sqp-fadd { flex: 0 0 auto; width: 18px; height: 18px; line-height: 16px; text-align: center; border: 1px solid transparent; border-radius: 50%; color: var(--muted); opacity: 0; cursor: pointer; }
+    .sqp-fr:hover .sqp-fadd, .sqp-fadd:focus-visible { opacity: 1; border-color: currentColor; color: #37c6a3; }
+    .sqp-newrow { display: flex; gap: 4px; align-items: center; padding: 3px 8px; }
+    .sqp-newrow .dropdown-search { flex: 1 1 auto; min-width: 90px; }
+    .sqp-msg:empty { display: none; }
+    .sqp-msg { font-size: 0.74rem; color: var(--danger); line-height: 1.35; }
+    .sqp-msg.is-hint { color: var(--muted); }
+    .sqp-path { font-size: 0.74rem; color: var(--muted); word-break: break-all; }
+    .sqp-path strong { color: var(--ink); font-weight: 600; }
+    .sqp-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .sqp-foot .sqp-state { margin-right: auto; font-size: 0.74rem; color: var(--muted); }
+    .sqp-note { font-size: 0.74rem; color: var(--muted); line-height: 1.4; }
+    .sqp-note.is-lock { color: #f0b25a; }
+    .sqp-note.is-err { color: var(--danger); white-space: pre-wrap; }
+    .sqp-radio { display: grid; gap: 4px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; }
+    .sqp-link { background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; font: inherit; font-size: 0.74rem; text-decoration: underline; }
     .restore-list { display: grid; gap: 6px; }
     .restore-item { border: 1px solid rgba(159,177,204,0.16); border-radius: 6px; background: rgba(255,255,255,0.02); overflow: hidden; }
     .restore-item.is-initial { border-color: rgba(127,230,205,0.28); }
@@ -1627,6 +1704,18 @@
     .dropdown-item.context-from-locked { opacity: 0.8; }
     .dropdown-item.context-from-locked input[type=checkbox] { opacity: 0.55; cursor: default; accent-color: rgba(140,160,190,0.7); }
     .context-from-locked-hint { font-size: 0.72rem; color: rgba(120,140,170,0.65); margin-left: 4px; }
+    .context-alias-note { display: block; width: 100%; font-size: 0.68rem; color: rgba(120,140,170,0.8); margin: 1px 0 0 22px; white-space: normal; }
+    .dropdown-item:has(.context-alias-note) { flex-wrap: wrap; }
+    .api-curl-menu { min-width: 280px; max-width: 420px; }
+    .api-curl-menu .api-curl-head { font-size: 0.7rem; color: var(--muted, #8a97aa); padding: 6px 8px 2px; text-transform: none; }
+    .api-curl-menu button { display: block; width: 100%; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .api-curl-menu .api-curl-time { color: var(--muted, #8a97aa); font-size: 0.7rem; margin-right: 6px; }
+    .api-curl-menu .api-curl-empty { padding: 4px 8px 8px; font-size: 0.75rem; }
+    .context-filter-row { position: relative; display: flex; align-items: center; }
+    .context-filter-row .dropdown-search { padding-right: 28px; }
+    .context-clear-btn { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; padding: 0; line-height: 1; border: none; border-radius: 3px; background: transparent; color: var(--muted, #8a97aa); font-size: 1rem; cursor: pointer; }
+    .context-clear-btn:hover:not(:disabled) { background: rgba(140,160,190,0.22); color: var(--text); }
+    .context-clear-btn:disabled { opacity: 0.35; cursor: default; }
     .brand { display:none; }
     .brand-mark { display:none; }
     .topbar-tools { display:flex; gap:6px; align-items:center; justify-content:flex-end; flex-wrap:wrap; }
@@ -2000,6 +2089,21 @@
     .dbc-ns-input { background:transparent; border:1px solid transparent; font-family:var(--mono); font-size:0.76rem; box-sizing:border-box; }
     .dbc-ns-input:hover { border-color:rgba(159,177,204,0.25); }
     .dbc-ns-input:focus { border-color:rgba(55,198,163,0.6); background:var(--bg-elev); }
+    /* Stored query tree: folders open and close in place; a query shows its own name, its folder is the path to it. */
+    .sq-tree-folder, .sq-tree-query { display:flex; align-items:center; gap:5px; }
+    .sq-tree-folder { font-weight:600; }
+    .sq-tree-folder svg { flex:none; color:var(--muted); }
+    .sq-tree-caret { display:inline-block; width:10px; flex:none; font-size:0.68rem; color:var(--muted); }
+    .sq-tree-count { margin-left:auto; padding-left:16px; font-size:0.68rem; font-weight:400; color:var(--muted); }
+    .sq-tree-path { margin-left:12px; font-size:0.7rem; color:var(--muted); }
+    .sq-tree-empty { padding:6px 8px; font-size:0.78rem; color:var(--muted); }
+    .selector-wrap > input.sq-folded { color:transparent; }
+    .sq-input-label { position:absolute; left:0; right:24px; top:0; bottom:0; display:flex; align-items:center; pointer-events:none; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+    .sq-ctx-sep { border:0; border-top:1px solid var(--border); margin:2px 0; width:100%; }
+    #appCtxMenu { color:var(--ink); }
+    .sq-pick { display:grid; gap:8px; }
+    .sq-pick-list { max-height:min(46vh,360px); overflow:auto; border:1px solid var(--border); border-radius:4px; padding:4px; background:rgba(8,12,17,0.78); }
+    .sq-pick-list .selector-option { width:auto; }
     .selector-option.has-row-action { display:flex; align-items:center; justify-content:space-between; gap:14px; }
     .db-row-gear { flex-shrink:0; color:rgba(153,167,188,0.48); font-size:0.85rem; line-height:1; padding:1px 3px; border-radius:3px; transition:color 0.15s; }
     .db-row-gear:hover { color:rgba(153,167,188,0.9); background:rgba(255,255,255,0.06); }
@@ -3002,6 +3106,8 @@
             <div id="hamburgerDropdown" class="hamburger-dropdown hidden">
               <button type="button" class="secondary dropdown-action" id="startTourMenuItem" title="Guided walkthrough of the core workbench tools, using demo data">Start tour</button>
               <button type="button" class="secondary dropdown-action" id="demoModeMenuItem">Load sample queries</button>
+              <button type="button" class="secondary dropdown-action" id="saveSessionMenuItem" title="Save everything open here (the query and its edits, every pane, the Open queries list and its notes) to a file you can load later. Passwords and tokens are not saved.">Save session</button>
+              <button type="button" class="secondary dropdown-action" id="loadSessionMenuItem" title="Load a saved session file: it puts back the query, the panes and the Open queries list as they were saved">Load session…</button>
               <button type="button" class="secondary dropdown-action" id="resetLayoutMenuItem">Reset to Default Layout</button>              <div class="analysis-visibility-wrap hamburger-submenu-wrap">
                 <button type="button" class="secondary dropdown-action analysis-visibility-btn" id="analysisVisibilityBtn" title="Choose which analysis categories are visible">Analysis settings <span class="submenu-indicator">‹</span></button>
                 <div id="analysisVisibilityMenu" class="analysis-visibility-menu hidden"></div>
@@ -3221,6 +3327,29 @@
           <div id="versionNoteBody" class="restore-body"></div>
         </section>
 
+        <section class="panel floating-panel hidden" id="openQueriesPanel">
+          <div class="panel-head">
+            <div class="panel-title-copy">
+              <h2>Open queries</h2>
+            </div>
+          </div>
+          <div id="openQueriesBody" class="oq-body">
+            <div class="oq-head">Open in the query pane</div>
+            <div id="oqCurrent"></div>
+            <div class="oq-head oq-head-tabs"><span>Query tabs</span><button type="button" class="secondary" id="oqAddBtn" title="Start a new, empty query. The query in the pane stays in this list, unless it is empty.">+ Add query</button></div>
+            <div id="oqList" class="oq-list"></div>
+          </div>
+        </section>
+
+        <section class="panel floating-panel hidden" id="storeQueryPanel">
+          <div class="panel-head">
+            <div class="panel-title-copy">
+              <h2>Store query</h2>
+            </div>
+          </div>
+          <div id="storeQueryBody" class="sqp-body"></div>
+        </section>
+
         <section class="panel floating-panel hidden" id="debugAnalyticsPanel">
           <div class="panel-head">
             <div class="panel-title-copy">
@@ -3291,6 +3420,11 @@
                 <input id="labCatalogInput" type="text" placeholder="Search all endpoints" autocomplete="off" aria-label="Search all Stardog endpoints" aria-controls="labCatalogList">
               </div>
               <button id="runLabBtn">Run</button>
+              <div class="showplan-wrap api-curl-wrap">
+                <button id="apiCurlBtn" class="secondary split-btn-main" type="button" title="Copy the call set up here as a curl command. Passwords and tokens are never put in it." aria-label="Copy this call as curl">curl</button>
+                <button id="apiCurlMenuBtn" class="secondary split-btn-toggle" type="button" title="Choose the shell, or copy a recent call the app made as curl" aria-label="curl options">&#9662;</button>
+                <div id="apiCurlMenu" class="showplan-menu api-curl-menu hidden"></div>
+              </div>
               <button id="apiEditBtn" class="secondary hidden" type="button" title="Edit" aria-label="Edit what this response shows"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.2l2.3 2.3M1.8 12.2l.5-2.6 7.2-7.4 2.3 2.3-7.4 7.2z"/></svg></button>
             </div>
           </div>
@@ -3919,6 +4053,7 @@
             <div id="artifactEditorHost" class="grid" data-select-scope></div>
             <div class="inline">
               <input id="artifactFileInput" type="file" class="hidden">
+              <input id="sessionFileInput" type="file" accept=".json,application/json" class="hidden">
               <input id="workspaceImportInput" type="file" class="hidden" accept=".json,.rq,.ttl,.sms,.rules,.properties,.txt,.md,.nt,.nq">
             </div>
           </div>
@@ -4026,6 +4161,7 @@
                   <span id="mappingCostDriversHost" class="pill-strip-host"></span>
                 </div>
                 <div class="pane-search-cluster">
+                  <button type="button" class="secondary icon-btn" id="openQueriesBtn" title="Open queries: switch between queries. The one in the pane, its edits and your notes are kept in the list." aria-label="Open queries">+</button>
                   <button type="button" class="secondary icon-btn" id="queryRefreshBtn" title="Refresh: for the query as written, reload the mappings and keys of the virtual graphs it names, get a fresh plan, and run the analysis again" aria-label="Refresh this query">&#x21bb;</button>
                   <button type="button" class="secondary" id="querySourceBtn" title="Find the selected SPARQL text in the input artifacts" disabled>Source</button>
                   <span id="querySourceNavWrap" class="source-nav-wrap hidden">
@@ -4040,6 +4176,7 @@
                       <button id="rewriteAsSelectMenuItem" class="secondary hidden" title="Comment out the INSERT / DELETE part of the query under the caret and select everything from its WHERE part instead, so you can see what it would change. Query contexts still apply. Ctrl+Z undoes it.">Rewrite as SELECT</button>
                       <button id="rewriteAsInsertMenuItem" class="secondary hidden" title="Bring back the commented-out INSERT / DELETE part above the SELECT under the caret, and take out the SELECT.">Rewrite as INSERT</button>
                       <button id="queryPopoutMenuItem" class="secondary" title="Open the SPARQL query editor in a larger floating window">Pop out query editor</button>
+                      <button id="storeQueryMenuItem" class="secondary" title="Store this query on the server, or change how an already stored one is kept: its name, folder, database, privacy, reasoning, Voicebox questions and more. Nothing changes until you save.">Store query…</button>
                     </div>
                   </div>
                   <label class="pane-search-wrap" title="Search SPARQL Query"><input class="pane-search-input" data-pane-search="sparqlQuery" type="text" placeholder="Search"><button type="button" class="pane-search-clear" data-pane-search-clear="sparqlQuery" title="Clear search">&times;</button></label>
@@ -7006,6 +7143,7 @@ return OntologyLayouts;
       state.ui.selectedContexts = [];
       state.ui.fromLockedContexts = [];
       state.ui.availableContexts = [];
+      state.ui.graphAliases = {};
       state.ui.availableDatabases = [];
       state.ui.availableStoredQueries = [];
       state.ui.storedQueryCatalog = {};
@@ -9285,6 +9423,7 @@ return OntologyLayouts;
       }
 
       function updateHoverCopyButtons() {
+        if (typeof syncStoredQueryLabel === "function") syncStoredQueryLabel();
         const pairs = [
           ["copyStoredQueryNameBtn", "storedQuerySelect"],
           ["copyQueryDatabaseBtn", "queryDatabaseSelect"],
@@ -10363,11 +10502,18 @@ return OntologyLayouts;
             const ch = line[j];
             if (inStr) { if (ch === strChar) inStr = false; }
             else if (ch === '"' || ch === "'") { inStr = true; strChar = ch; }
+            else if (ch === "<") {
+              // An IRI such as <http://example.com/ns#graph> may contain "#"; skip over it whole.
+              const iriRef = /^<[^<>\s"{}|^`\\]*>/.exec(line.slice(j));
+              if (iriRef) j += iriRef[0].length - 1;
+            }
             else if (ch === "#") { commentIdx = j; break; }
           }
           const activePart = commentIdx >= 0 ? line.slice(0, commentIdx) : line;
-          const match = activePart.match(/\bFROM(?:\s+NAMED)?\s+(<[^>]+>|[\w][\w.+-]*:[^\s{}<>()\[\]"',;]+)/i);
-          if (match) {
+          // Every FROM / FROM NAMED on the line counts, not only the first.
+          const fromRe = /\bFROM(?:\s+NAMED)?\s+(<[^>]+>|[\w][\w.+-]*:[^\s{}<>()\[\]"',;]+)/gi;
+          let match;
+          while ((match = fromRe.exec(activePart))) {
             let iri = match[1];
             if (iri.startsWith("<") && iri.endsWith(">")) iri = iri.slice(1, -1);
             results.push({ iri, lineIdx: i });
@@ -10586,9 +10732,63 @@ return OntologyLayouts;
             body: { query, database: selectedDatabase() }
           });
           const normalized = normalizeResults(text);
-          state.ui.availableContexts = Array.from(new Set([...special, ...normalized.rows.map((row) => row.g || row.raw).filter(Boolean)]));
+          const aliases = await fetchGraphAliases();
+          state.ui.availableContexts = Array.from(new Set([...special, ...normalized.rows.map((row) => row.g || row.raw).filter(Boolean).filter((g) => g !== GRAPH_ALIASES_GRAPH), ...Object.keys(aliases)]));
           refreshQueryControls();
         } catch {}
+      }
+
+      // Named graph aliases (database option graph.aliases): an alias is an IRI that stands for a list
+      // of graphs wherever FROM / FROM NAMED / USING can name a graph. The definitions are ordinary
+      // triples <alias> <tag:stardog:api:graph:alias> <graph> in the graph below, so they are read
+      // with a query. Only read when the database has the option on; without it Stardog treats the
+      // alias IRI as a plain (empty) graph. Result: { aliasIri: [graph IRIs] } in state.ui.graphAliases.
+      const GRAPH_ALIASES_GRAPH = "tag:stardog:api:graph:aliases";
+      const GRAPH_ALIAS_PREDICATE = "tag:stardog:api:graph:alias";
+      function graphAliasesEnabled() {
+        const v = state.ui.databaseOptions?.["graph.aliases"];
+        return v === true || /^true$/i.test(String(v ?? ""));
+      }
+      async function fetchGraphAliases() {
+        state.ui.graphAliases = {};
+        if (!state.connection.baseUrl || !selectedDatabase()) return state.ui.graphAliases;
+        try {
+          if (state.ui.databaseOptions?.["graph.aliases"] === undefined) await fetchDatabaseOptions();
+          if (!graphAliasesEnabled()) return state.ui.graphAliases;
+          const text = await request({
+            method: "POST",
+            path: state.connection.paths.execute,
+            contentType: "application/x-www-form-urlencoded",
+            accept: "application/sparql-results+json, application/json;q=0.9, text/plain;q=0.8",
+            body: { query: `SELECT ?alias ?graph WHERE { GRAPH <${GRAPH_ALIASES_GRAPH}> { ?alias <${GRAPH_ALIAS_PREDICATE}> ?graph } } LIMIT 5000`, database: selectedDatabase() }
+          });
+          state.ui.graphAliases = parseGraphAliasRows(normalizeResults(text).rows);
+          log("retrieve", "Named graph aliases read.", { database: selectedDatabase(), aliases: Object.keys(state.ui.graphAliases).length });
+        } catch (error) {
+          log("retrieve", "Named graph aliases could not be read.", { database: selectedDatabase(), message: error?.message || String(error) });
+        }
+        return state.ui.graphAliases;
+      }
+      function parseGraphAliasRows(rows) {
+        const out = {};
+        (rows || []).forEach((row) => {
+          const alias = String(row.alias || "").trim(), graph = String(row.graph || "").trim();
+          if (!alias || !graph) return;
+          const list = out[alias] || (out[alias] = []);
+          if (!list.includes(graph)) list.push(graph);
+        });
+        return out;
+      }
+      // Context IRIs that sit in scope only because an alias that is in scope names them:
+      // { graphIri: [alias, ...] }. An alias is in scope when a FROM clause, or the dropdown, names it.
+      // Aliases cannot name other aliases (Stardog rule), so there is no chain to follow.
+      function aliasMembersInScope(inScopeIris) {
+        const aliases = state.ui.graphAliases || {};
+        const out = {};
+        (inScopeIris || []).forEach((iri) => {
+          (aliases[iri] || []).forEach((g) => { (out[g] || (out[g] = [])).push(iri); });
+        });
+        return out;
       }
 
       async function fetchAvailableDatabases(strict = false) {
@@ -10867,6 +11067,119 @@ return OntologyLayouts;
         return `${menuId}Filter`;
       }
 
+      // ── Stored query tree ──────────────────────────────────────────────────────────
+      // A stored query's full name is "folder/subfolder/name". The menus show only the name; the folders are a tree
+      // to open and close. The full name stays the value everywhere else (loading, requests, the Open queries list).
+      const SQ_FOLDER_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`;
+      function sqSplitName(full) {
+        const i = String(full).lastIndexOf("/");
+        return i < 0 ? { folder: "", local: String(full) } : { folder: String(full).slice(0, i), local: String(full).slice(i + 1) };
+      }
+      // The query's address as the SERVICE clause and the stored-query endpoints write it.
+      function sqIri(full) { return `<query://${full}>`; }
+      function sqFolderChain(folder) {
+        const parts = String(folder || "").split("/").filter(Boolean), out = [];
+        parts.forEach((_, i) => out.push(parts.slice(0, i + 1).join("/")));
+        return out;
+      }
+      // Folders to open so that `full` is visible.
+      function sqRevealPaths(full) { return sqFolderChain(sqSplitName(full).folder); }
+      // names -> one HTML string. opts: open (Set of folder paths), current (full name), filter (text; flat list when set),
+      // attrs {query, folder} (the data attributes a click is read from), limit (rows in the flat list).
+      function storedQueryTreeHtml(names, opts) {
+        const { open, current = "", filter = "", attrs, limit = 300 } = opts;
+        const cmp = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+        const queryRow = (full, depth, flat) => {
+          const { folder, local } = sqSplitName(full), isCur = full === current;
+          const pad = flat ? "" : ` style="padding-left:${8 + 15 + depth * 14}px"`;
+          return `<div class="selector-option sq-tree-query${isCur ? " current-selection" : ""}" role="treeitem" ${attrs.query}="${esc(full)}" data-sq-full="${esc(full)}" data-selector-label="${esc(local)}" title="${esc(sqIri(full))}"${pad}>${isCur ? "✓ " : ""}<span class="sq-tree-name">${esc(local)}</span>${flat && folder ? `<span class="sq-tree-path">${esc(folder)}</span>` : ""}</div>`;
+        };
+        if (filter) {
+          const rows = names.slice().sort(cmp).slice(0, limit).map((n) => queryRow(n, 0, true)).join("");
+          return rows || `<div class="sq-tree-empty">No matches</div>`;
+        }
+        const root = { folders: new Map(), queries: [], count: 0 };
+        names.forEach((full) => {
+          let node = root; node.count++;
+          sqFolderChain(sqSplitName(full).folder).forEach((path) => {
+            const seg = path.slice(path.lastIndexOf("/") + 1);
+            if (!node.folders.has(seg)) node.folders.set(seg, { path, folders: new Map(), queries: [], count: 0 });
+            node = node.folders.get(seg); node.count++;
+          });
+          node.queries.push(full);
+        });
+        let html = "";
+        const walk = (node, depth) => {
+          [...node.folders.keys()].sort(cmp).forEach((seg) => {
+            const f = node.folders.get(seg), isOpen = open.has(f.path);
+            html += `<div class="selector-option sq-tree-folder" role="treeitem" aria-expanded="${isOpen}" ${attrs.folder}="${esc(f.path)}" title="${esc(f.path)}" style="padding-left:${8 + depth * 14}px"><span class="sq-tree-caret">${isOpen ? "▾" : "▸"}</span>${SQ_FOLDER_SVG}<span class="sq-tree-name">${esc(seg)}</span><span class="sq-tree-count">${f.count}</span></div>`;
+            if (isOpen) walk(f, depth + 1);
+          });
+          node.queries.slice().sort((a, b) => cmp(sqSplitName(a).local, sqSplitName(b).local)).forEach((full) => { html += queryRow(full, depth, false); });
+        };
+        walk(root, 0);
+        return html || `<div class="sq-tree-empty">No matches</div>`;
+      }
+      // The hero field keeps the full name as its value (everything reads it); what the eye sees is the name alone.
+      function syncStoredQueryLabel() {
+        const input = $("storedQuerySelect");
+        if (!input || !input.parentElement) return;
+        const full = String(input.value || "").trim();
+        let label = $("storedQueryLabel");
+        if (!full.includes("/")) { label?.remove(); input.classList.remove("sq-folded"); input.removeAttribute("title"); return; }
+        input.classList.remove("sq-folded");
+        const cs = getComputedStyle(input);
+        if (!label) { label = document.createElement("span"); label.id = "storedQueryLabel"; label.className = "sq-input-label"; input.parentElement.appendChild(label); }
+        label.style.font = cs.font; label.style.color = cs.color; label.style.paddingLeft = cs.paddingLeft;
+        label.textContent = sqSplitName(full).local;
+        input.title = sqIri(full);
+        input.classList.add("sq-folded");
+      }
+      // One small right-click menu for the app: items [{label, title, disabled, run}]. It is shown in the top layer so
+      // it sits in front of an open dropdown.
+      function closeAppCtxMenu() { const m = document.getElementById("appCtxMenu"); if (m) { try { m.hidePopover?.(); } catch {} m.remove(); } }
+      function openAppCtxMenu(ev, items, hint = "") {
+        closeAppCtxMenu();
+        const menu = document.createElement("div");
+        menu.id = "appCtxMenu";
+        menu.className = "showplan-menu plan-sql-ctx-menu";
+        menu.innerHTML = items.map((it, i) => it.sep ? `<hr class="sq-ctx-sep">` : `<button type="button" class="secondary" data-ctx-i="${i}"${it.disabled ? " disabled" : ""}${it.title ? ` title="${esc(it.title)}"` : ""}>${esc(it.label)}</button>`).join("") + (hint ? `<div class="sq-tree-empty">${esc(hint)}</div>` : "");
+        menu.addEventListener("click", (e) => {
+          const b = e.target instanceof Element ? e.target.closest("[data-ctx-i]") : null;
+          if (!b || b.disabled) return;
+          e.stopPropagation();
+          const it = items[Number(b.getAttribute("data-ctx-i"))];
+          closeAppCtxMenu();
+          Promise.resolve().then(() => it.run()).catch(handleError);
+        });
+        document.body.appendChild(menu);
+        if (menu.showPopover) { menu.setAttribute("popover", "manual"); Object.assign(menu.style, { inset: "auto", margin: "0" }); try { menu.showPopover(); } catch {} }
+        const rect = menu.getBoundingClientRect();
+        menu.style.left = `${Math.max(4, Math.min(ev.clientX, window.innerWidth - rect.width - 4))}px`;
+        menu.style.top = `${Math.max(4, Math.min(ev.clientY, window.innerHeight - rect.height - 4))}px`;
+        return menu;
+      }
+      document.addEventListener("mousedown", (ev) => { if (!(ev.target instanceof Element && ev.target.closest("#appCtxMenu"))) closeAppCtxMenu(); }, true);
+      document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeAppCtxMenu(); });
+      document.addEventListener("scroll", (ev) => { if (!(ev.target instanceof Element && ev.target.closest("#appCtxMenu"))) closeAppCtxMenu(); }, true);
+      window.addEventListener("blur", closeAppCtxMenu);
+      async function copyTextWithToast(text, okMessage) {
+        let ok = false;
+        try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+        if (!ok) ok = _clipboardFallback(text);
+        showStatusToast(ok ? okMessage : "Could not copy to the clipboard.", ok ? "success" : "error", ok ? 2200 : 3000);
+      }
+      // Right-click on a query in a stored query list: copy its address.
+      document.addEventListener("contextmenu", (ev) => {
+        if (ev.shiftKey) return;
+        const row = ev.target instanceof Element ? ev.target.closest("[data-sq-full]") : null;
+        if (!row) return;
+        const full = row.getAttribute("data-sq-full") || "";
+        if (!full) return;
+        ev.preventDefault();
+        openAppCtxMenu(ev, [{ label: "Copy query IRI", title: `Copy ${sqIri(full)}, the address a SERVICE clause or another tool uses for this stored query`, run: () => copyTextWithToast(sqIri(full), "Query IRI copied.") }]);
+      }, true);
+
       function renderStoredQueryMenu() {
         const menu = document.getElementById("storedQueryMenu");
         if (!menu) return;
@@ -10926,10 +11239,8 @@ return OntologyLayouts;
         })();
 
         const menuFilterId = typeof selectorMenuFilterId === "function" ? selectorMenuFilterId("storedQueryMenu") : "storedQueryMenu_filter";
-        const items = filtered.slice(0, 300).map((name) => {
-          const isCur = name === currentValue;
-          return `<div class="selector-option${isCur ? " current-selection" : ""}" data-selector-value="${esc(name)}" data-selector-label="${esc(name)}" title="${esc(name)}">${isCur ? "✓ " : ""}${esc(name)}</div>`;
-        }).join("");
+        if (!(state.ui.sqTreeOpen instanceof Set)) state.ui.sqTreeOpen = new Set();
+        const items = storedQueryTreeHtml(filtered, { open: state.ui.sqTreeOpen, current: currentValue, filter: nameFilter, attrs: { query: "data-selector-value", folder: "data-sq-folder" } });
 
         menu.innerHTML = `
           <div class="sq-filter-input-wrap">
@@ -10938,7 +11249,7 @@ return OntologyLayouts;
             <button class="sq-funnel-btn" data-sq-reload="1" type="button" title="${currentValue ? `Reload the stored-query list, and restore '${esc(currentValue)}' as stored with its mappings and keys` : "Reload the stored-query list from the server"}" aria-label="Reload stored queries">&#x21bb;</button>
             <button class="sq-funnel-btn${(hasActive || panelOpen) ? " active" : ""}" data-sqfilter-funnel="1" type="button" title="${panelOpen ? "Hide filters" : "Show filters"}" aria-label="Toggle filter panel">${funnelSvg}</button>${hasActive ? `<button class="sq-clear-btn" data-sqfilter-clear="1" type="button" title="Clear all filters" aria-label="Clear all filters">&#xd7;</button>` : ""}
           </div>
-          ${items || `<div class="muted">No matches</div>`}
+          ${items}
         `;
 
         renderSqFilterStrip();
@@ -11140,9 +11451,17 @@ return OntologyLayouts;
       }
 
       function extractVirtualGraphsFromText(text) {
-        return Array.from(new Set(Array.from(String(text || "").matchAll(/virtual:\/\/([^>\s)'"`]+)|\bvirtual:\/{2}([^\s>)]*)/gi))
+        const src = String(text || "");
+        const found = Array.from(src.matchAll(/virtual:\/\/([^>\s)'"`]+)|\bvirtual:\/{2}([^\s>)]*)/gi))
           .map((match) => normalizeVirtualGraphName(match[1] || match[2] || ""))
-          .filter(Boolean)));
+          .filter(Boolean);
+        // A named graph alias in FROM stands for its graphs, which may include virtual graphs.
+        const aliases = state.ui?.graphAliases || {};
+        for (const alias of Object.keys(aliases)) {
+          if (!src.includes("<" + alias + ">")) continue;
+          aliases[alias].forEach((g) => { if (/^virtual:\/\//i.test(g)) found.push(normalizeVirtualGraphName(g)); });
+        }
+        return Array.from(new Set(found));
       }
 
       // The text everything that reads "the query" should see. A pane holding several queries runs the
@@ -12141,7 +12460,12 @@ return OntologyLayouts;
         // Ensure FROM-locked IRIs and implicit default are in the list even if not in the passed contexts array
         const extraLocked = lockedByFrom.map((f) => f.iri).filter((iri) => !contexts.includes(iri));
         const extraImplicit = implicitDefault && !contexts.includes(DEFAULT_CTX) ? [DEFAULT_CTX] : [];
-        const allContexts = [...new Set([...extraImplicit, ...extraLocked, ...contexts])];
+        // Named graph aliases: every graph inside an alias that is in scope (named in a FROM clause or
+        // ticked here) is in scope too. Those rows are shown ticked and greyed out, naming the alias.
+        const aliasMap = state.ui.graphAliases || {};
+        const aliasMembers = aliasMembersInScope([...new Set([...lockedIriSet, ...realSelected])]);
+        const extraAliasMembers = Object.keys(aliasMembers).filter((iri) => !contexts.includes(iri));
+        const allContexts = [...new Set([...extraImplicit, ...extraLocked, ...contexts, ...extraAliasMembers])];
         const filtered = allContexts.filter((item) => !filter || item.toLowerCase().includes(filter));
         // context:local is the default graph plus every named graph; context:named is the named graphs
         // only (the default graph is not part of it). Choosing local covers those two, so they show as
@@ -12150,22 +12474,41 @@ return OntologyLayouts;
         const localOn = lockedIriSet.has(LOCAL_CTX) || realSelected.includes(LOCAL_CTX);
         const coveredByLocal = (item) => localOn && (item === DEFAULT_CTX || item === "tag:stardog:api:context:named");
         menu.innerHTML = `
-          <input id="queryContextsFilter" class="dropdown-search" type="text" placeholder="Filter contexts" value="${esc(state.ui.contextFilter || "")}">
+          <div class="context-filter-row">
+            <input id="queryContextsFilter" class="dropdown-search" type="text" placeholder="Filter contexts" value="${esc(state.ui.contextFilter || "")}">
+            <button type="button" class="context-clear-btn" data-context-clear-all title="Clear all selections. Contexts written in the query (FROM) stay." aria-label="Clear all selections" ${realSelected.length ? "" : "disabled"}>&times;</button>
+          </div>
           ${filtered.map((item) => {
             const isFromLocked = lockedIriSet.has(item);
             const isImplicitDefault = implicitDefault && item === DEFAULT_CTX;
-            const isCovered = !isFromLocked && !isImplicitDefault && coveredByLocal(item);
-            const isLocked = isFromLocked || isImplicitDefault || isCovered;
+            const viaAliases = aliasMembers[item] || [];
+            const isViaAlias = viaAliases.length > 0 && !isFromLocked;
+            const isCovered = !isFromLocked && !isImplicitDefault && !isViaAlias && coveredByLocal(item);
+            const isLocked = isFromLocked || isImplicitDefault || isCovered || isViaAlias;
             const isChecked = isLocked || state.ui.selectedContexts.includes(item);
             const lineNum = lockedLineMap[item];
-            const tooltip = isFromLocked
-              ? `title="FROM on line ${lineNum} — comment it out to disable this context"`
+            const aliasWays = viaAliases.map((a) => lockedIriSet.has(a) ? `remove the FROM clause for <${a}> (line ${lockedLineMap[a]})` : `untick <${a}> in this list`);
+            const aliasTip = isViaAlias
+              ? `In scope through the named graph alias${viaAliases.length > 1 ? "es" : ""} ${viaAliases.map((a) => "<" + a + ">").join(", ")}. To take it out of scope, ${aliasWays.join(" and ")}.`
+              : "";
+            const ownMembers = aliasMap[item];
+            const aliasSelfTip = ownMembers && ownMembers.length ? `Named graph alias for ${ownMembers.length} graph${ownMembers.length > 1 ? "s" : ""}: ${ownMembers.join(", ")}` : "";
+            const tooltip = isViaAlias
+              ? `title="${esc(aliasTip)}"`
+              : isFromLocked
+              ? `title="${esc(`FROM on line ${lineNum} — comment it out to disable this context${aliasSelfTip ? ". " + aliasSelfTip : ""}`)}"`
+              : aliasSelfTip && !isImplicitDefault
+              ? `title="${esc(aliasSelfTip)}"`
               : isImplicitDefault
               ? `title="Stardog evaluates this query against the default context when no FROM clauses or other contexts are specified"`
               : isCovered
               ? `title="Included in context:local (the default graph plus all named graphs)"`
               : "";
-            const hint = isFromLocked
+            const hint = isViaAlias
+              ? `<span class="context-from-locked-hint">(via alias ${esc(viaAliases.join(", "))})</span><span class="context-alias-note">To deselect, deselect (or take out of the query's FROM) the alias${viaAliases.length > 1 ? "es" : ""}: ${esc(viaAliases.join(", "))}</span>`
+              : ownMembers && ownMembers.length
+              ? `<span class="context-from-locked-hint">${isFromLocked ? `(line ${lineNum}) ` : ""}(alias · ${ownMembers.length} graph${ownMembers.length > 1 ? "s" : ""})</span>`
+              : isFromLocked
               ? `<span class="context-from-locked-hint">(line ${lineNum})</span>`
               : isImplicitDefault
               ? `<span class="context-from-locked-hint">(implicit)</span>`
@@ -13414,24 +13757,7 @@ return OntologyLayouts;
         if (state.connection.authMode === "sso" && !activeSsoBearerToken()) {
           throw new Error(state.connection.ssoSession?.lastError || "SSO sign-in is required before calling Stardog.");
         }
-        const url = new URL(state.connection.baseUrl + pathTemplate(path));
-        // A list value repeats the parameter (input.graphs=a&input.graphs=b), as Stardog expects.
-        if (params) Object.entries(params).forEach(([key, value]) => {
-          if (Array.isArray(value)) value.filter((v) => v != null && v !== "").forEach((v) => url.searchParams.append(key, v));
-          else if (value != null && value !== "") url.searchParams.set(key, value);
-        });
-        const requestHeaders = { Accept: accept, ...authHeaders(), ...headers };
-        let payload = body;
-        if (contentType === "application/x-www-form-urlencoded" && body && typeof body === "object") {
-          payload = new URLSearchParams(Object.entries(body).map(([k, v]) => [k, String(v)])).toString();
-          requestHeaders["Content-Type"] = contentType;
-        } else if (contentType === "application/json" && body && typeof body !== "string") {
-          payload = JSON.stringify(body);
-          requestHeaders["Content-Type"] = contentType;
-        } else if (contentType) {
-          requestHeaders["Content-Type"] = contentType;
-        }
-        if (/^(GET|HEAD)$/i.test(method)) payload = undefined;
+        const { url, requestHeaders, payload } = buildWireRequest({ method, path, params, headers, body, contentType, accept });
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), state.connection.timeoutSeconds * 1000);
         // Wire external abort signal (e.g. user clicking Stop) to the internal controller
@@ -13441,6 +13767,7 @@ return OntologyLayouts;
           _extAbortHandler = () => controller.abort();
           abortSignal.addEventListener("abort", _extAbortHandler, { once: true });
         }
+        recordApiCall(method, url, requestHeaders, payload);
         try {
           const response = await fetch(url.toString(), { method, headers: requestHeaders, body: payload, signal: controller.signal });
           const text = await response.text();
@@ -13471,18 +13798,9 @@ return OntologyLayouts;
         }
       }
 
-      async function requestDetailed({ method = "GET", path = "/", params = null, headers = {}, body = null, contentType = null, accept = "text/plain, application/json;q=0.9, */*;q=0.8", abortSignal = null, noTimeout = false }) {
-        syncConnection();
-        // During a Publish, adopt the publish-wide cancel signal and DROP the preset timeout, so a
-        // legitimately slow server op (e.g. a force DS-options update that reloads bound VGs) waits for
-        // the real done/failed/disconnected outcome instead of a false 60s abort. The user stops waiting
-        // via the Cancel button in the publish console (window.__qpidePublishAbort). Calls that pass their
-        // own abortSignal (e.g. the key-column probe) keep their own behavior.
-        if (!abortSignal && window.__qpidePublishAbort) { abortSignal = window.__qpidePublishAbort.signal; noTimeout = true; }
-        if (!state.connection.baseUrl) throw new Error("Endpoint is required.");
-        if (state.connection.authMode === "sso" && !activeSsoBearerToken()) {
-          throw new Error(state.connection.ssoSession?.lastError || "SSO sign-in is required before calling Stardog.");
-        }
+      // The URL, headers and body a call goes out with. requestDetailed and request build theirs here, and
+      // "Copy as curl" in the API panel shows exactly the same thing.
+      function buildWireRequest({ method = "GET", path = "/", params = null, headers = {}, body = null, contentType = null, accept = "text/plain, application/json;q=0.9, */*;q=0.8" }) {
         const url = new URL(state.connection.baseUrl + pathTemplate(path));
         // A list value repeats the parameter (input.graphs=a&input.graphs=b), as Stardog expects.
         if (params) Object.entries(params).forEach(([key, value]) => {
@@ -13501,6 +13819,22 @@ return OntologyLayouts;
           requestHeaders["Content-Type"] = contentType;
         }
         if (/^(GET|HEAD)$/i.test(method)) payload = undefined;
+        return { url, requestHeaders, payload };
+      }
+
+      async function requestDetailed({ method = "GET", path = "/", params = null, headers = {}, body = null, contentType = null, accept = "text/plain, application/json;q=0.9, */*;q=0.8", abortSignal = null, noTimeout = false }) {
+        syncConnection();
+        // During a Publish, adopt the publish-wide cancel signal and DROP the preset timeout, so a
+        // legitimately slow server op (e.g. a force DS-options update that reloads bound VGs) waits for
+        // the real done/failed/disconnected outcome instead of a false 60s abort. The user stops waiting
+        // via the Cancel button in the publish console (window.__qpidePublishAbort). Calls that pass their
+        // own abortSignal (e.g. the key-column probe) keep their own behavior.
+        if (!abortSignal && window.__qpidePublishAbort) { abortSignal = window.__qpidePublishAbort.signal; noTimeout = true; }
+        if (!state.connection.baseUrl) throw new Error("Endpoint is required.");
+        if (state.connection.authMode === "sso" && !activeSsoBearerToken()) {
+          throw new Error(state.connection.ssoSession?.lastError || "SSO sign-in is required before calling Stardog.");
+        }
+        const { url, requestHeaders, payload } = buildWireRequest({ method, path, params, headers, body, contentType, accept });
         const controller = new AbortController();
         let _extAbortHandler = null;
         if (abortSignal) {
@@ -13509,6 +13843,7 @@ return OntologyLayouts;
           abortSignal.addEventListener("abort", _extAbortHandler, { once: true });
         }
         const timer = noTimeout ? null : setTimeout(() => controller.abort(), state.connection.timeoutSeconds * 1000);
+        recordApiCall(method, url, requestHeaders, payload);
         try {
           const response = await fetch(url.toString(), { method, headers: requestHeaders, body: payload, signal: controller.signal });
           const text = await response.text();
@@ -15406,6 +15741,7 @@ return OntologyLayouts;
         if (/^(GET|HEAD)$/i.test(method)) payload = undefined;
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), state.connection.timeoutSeconds * 1000);
+        recordApiCall(method, url, requestHeaders, payload);
         try {
           const response = await fetch(url.toString(), { method, headers: requestHeaders, body: payload, signal: controller.signal });
           const blob = await response.blob();
@@ -19509,30 +19845,9 @@ return OntologyLayouts;
         renderProvenance();
       }
 
-      function clearStoredQueryAndReset() {
-        state.live.storedQueryName = "";
-        state.ui.lastLoadedSparqlQueryText = null;
-        setValue("storedQuerySelect", "");
-        setValue("queryDatabaseSelect", "");
-        state.ui.selectedContexts = [];
-        state.ui.fromLockedContexts = [];
-        const _ctxLabel = $("queryContextsBtnLabel");
-        if (_ctxLabel) _ctxLabel.textContent = "Contexts";
-        // Clear all pane search state — syncArtifactEditorChrome (via renderEditor below)
-        // will rebuild search inputs empty.
-        Object.keys(state.ui.paneSearch || {}).forEach((key) => { state.ui.paneSearch[key] = ""; state.ui.paneSearchIndex[key] = 0; });
-        state.ui.paneSearchMode = {};
-        state.ui.sourceNav = { matches: [], current: -1 };
-        state.ui.sourceNavFocused = false;
-        // Reset left-panel layout overrides so the cleared workspace fits in the viewport.
-        // leftPanelExtension accumulates as content grows; without resetting it the empty
-        // panes still inherit the previous extended height and sms2Mappings absorbs all slack.
-        state.ui.leftPanelExtension = 0;
-        state.ui.manualPaneHeights = {};
-        const _naturalH = document.documentElement.style.getPropertyValue("--left-panel-natural-h");
-        if (_naturalH) document.documentElement.style.setProperty("--left-panel-h", _naturalH);
-        Object.keys(META).forEach((key) => clearArtifact(key));
-        clearPlanOutput();
+      // Zeroes the analysis findings and every pill's hidden/dismissed state, so nothing from the previous
+      // query's analysis survives into the next one.
+      function resetAnalysisFindingState() {
         // Clear mapping analysis findings — clearArtifact only clears artifact text;
         // findings live in state.ui.mappingAnalysis and are what the pill render
         // functions actually read, so they must be explicitly zeroed here.
@@ -19560,6 +19875,9 @@ return OntologyLayouts;
         state.ui._mappingsManuallyUncollapsed = false;
         state.ui.vgPaneUserOpened = {}; state.ui.emptyPaneAutoFolded = {};
         state.ui.keySetsUserLayout = false;
+      }
+
+      function renderAfterArtifactReset() {
         renderEditor();
         renderMappingCostDriversStrip();
         renderPlanFindingPills();
@@ -19572,6 +19890,52 @@ return OntologyLayouts;
         updateInferenceRulesBadge();
         setStoredQueryAttention(true);
         updateHoverCopyButtons();
+      }
+
+      // A different query is going into the pane: everything derived from the previous one (plan, profile,
+      // mappings, key sets, model, rules, findings, selected contexts) goes, so nothing of the old query is
+      // shown beside the new one. The query text itself is left for the caller to replace.
+      function clearDerivedArtifacts({ keepContexts = false } = {}) {
+        Object.keys(META).forEach((key) => { if (key !== "sparqlQuery") clearArtifact(key); });
+        clearPlanOutput();
+        state.ui.mappingTextsByVg = {};
+        state.ui.selectedMappingVgs = [];
+        if (!keepContexts) {
+          state.ui.selectedContexts = [];
+          state.ui.fromLockedContexts = [];
+          const ctxLabel = $("queryContextsBtnLabel");
+          if (ctxLabel) ctxLabel.textContent = "Contexts";
+        }
+        resetAnalysisFindingState();
+        renderAfterArtifactReset();
+      }
+
+      function clearStoredQueryAndReset() {
+        state.live.storedQueryName = "";
+        state.ui.lastLoadedSparqlQueryText = null;
+        setValue("storedQuerySelect", "");
+        setValue("queryDatabaseSelect", "");
+        state.ui.selectedContexts = [];
+        state.ui.fromLockedContexts = [];
+        const _ctxLabel = $("queryContextsBtnLabel");
+        if (_ctxLabel) _ctxLabel.textContent = "Contexts";
+        // Clear all pane search state — syncArtifactEditorChrome (via renderEditor below)
+        // will rebuild search inputs empty.
+        Object.keys(state.ui.paneSearch || {}).forEach((key) => { state.ui.paneSearch[key] = ""; state.ui.paneSearchIndex[key] = 0; });
+        state.ui.paneSearchMode = {};
+        state.ui.sourceNav = { matches: [], current: -1 };
+        state.ui.sourceNavFocused = false;
+        // Reset left-panel layout overrides so the cleared workspace fits in the viewport.
+        // leftPanelExtension accumulates as content grows; without resetting it the empty
+        // panes still inherit the previous extended height and sms2Mappings absorbs all slack.
+        state.ui.leftPanelExtension = 0;
+        state.ui.manualPaneHeights = {};
+        const _naturalH = document.documentElement.style.getPropertyValue("--left-panel-natural-h");
+        if (_naturalH) document.documentElement.style.setProperty("--left-panel-h", _naturalH);
+        Object.keys(META).forEach((key) => clearArtifact(key));
+        clearPlanOutput();
+        resetAnalysisFindingState();
+        renderAfterArtifactReset();
       }
 
       function setPlanLoading(active, detail = "") {
@@ -31585,8 +31949,16 @@ ORDER BY ?table ?ordinal`;
       // "+<branch-id>" (e.g. "1.27.0+about-app"); the bump happens when the branch merges.
       // RELEASE_NOTES: newest first, a few plain lines per significant version, written for a reader new to the app, about what it can do or what changed.
       // An entry with pending:true belongs to a branch that has not merged; it is listed only while APP_VERSION carries a "+".
-      const APP_VERSION = "1.65.1";
+      const APP_VERSION = "1.66.0";
       const RELEASE_NOTES = [
+        { version: "1.66.0", date: "2026-12-14", title: "Open queries, storing queries, curl and graph aliases", items: [
+          "The {*+*} button beside the query pane's refresh button opens [[Open queries|aa-tool-openqueries]]: the query in the pane and a list of query tabs, kept until the page closes. Choosing one loads it with its artifacts; {*+ Add query*} starts an empty one. A stored query you edit gets a time-stamped edited version beneath it, and hovering adds a note.",
+          "{*Store query…*} in the query pane's ☰ menu opens [[Store query|aa-tool-storequery]]: name, a folder tree (add folders at any depth), database, private, reasoning with the database's schemas, tags, Voicebox questions and a trigger. It also renames or moves a stored query, and asks before saving replaces its text with a different query from the pane. Nothing changes until you confirm.",
+          "The {*curl*} button in the [[API panel|aa-tool-api]] copies the call as a curl command for bash or PowerShell, or any recent call the app made. It carries your login, as the page sends it, unless {*Include my login*} is turned off in its menu.",
+          "In the {*Contexts*} list, a named graph alias brings the graphs it names into scope, shown ticked and greyed out with the alias named. Ticking a context adds it to the others, and {*×*} clears the ones chosen there.",
+          "The stored query list is a folder tree that shows each query by its name; right-click one to copy its IRI. Right-click the query pane to {*Insert Stored Query Service call…*}, filled in with the query's variables, or to {*Make OPTIONAL*} the selected triple patterns. [[Details|aa-tool-querymenu]]",
+          "{*Save session*} and {*Load session…*} in the ☰ menu write everything open here to a file and put it back later: the query with its edits, every pane, and the Open queries list with its notes. [[Details|aa-tool-session]]",
+        ] },
         { version: "1.65.0", date: "2026-11-27", title: "Failed key tests become findings", items: [
           "A unique key, foreign key or functional dependency that fails its {*Test*} in the ER Diagram becomes a finding, in the ER Diagram header and in the header of its key set pane, until a later test passes or the entry is removed."
         ] },
@@ -32009,9 +32381,61 @@ ORDER BY ?table ?ordinal`;
           body: `<p>A request builder for the Stardog HTTP API. Pick a preset operation from the dropdown, or craft a custom request (method, path, headers, body). Responses come back with search, copy, and download, and can be loaded straight into an artifact editor.</p>
             <p>Use it to inspect what the server exposes — which virtual graphs and data sources exist, what a mapping or stored query actually contains — without leaving the workbench.</p>
             <p>Related calls share one entry in the dropdown. Choosing such an entry (for example <em>Running Queries</em> or <em>VG Info</em>) fills in its first call and shows a second list beside the dropdown with the rest of the group. Every other operation in Stardog's HTTP API is under <em>All Stardog endpoints…</em> at the bottom: type a few words of a name or path, pick the operation, and the method, path, parameters and content types are filled in for you. Where Stardog's command-line tools send parameters or body fields that the HTTP API reference does not list (for example the external compute source for imports and caches, or the graphs a data model is built from), the line above the request names them with the command-line option each matches, and writes such as imports start with a body to fill in. Rows marked <em>CLI</em> are calls the command-line tools make that have no row of their own in the reference: explaining a GraphQL query, getting a token that another app can use to connect, loading a file that is already on the server, and exporting to a file on the server. In <em>Query Params JSON</em>, a list sends the parameter once for each value. Calls that change something on the server (stop a query, delete, write) show a warning above the request and ask you to confirm before they run.</p>
+            <p>The <strong>curl</strong> button beside <em>Run</em> copies the request as set up in the panel as a curl command; its arrow chooses bash or PowerShell, or a recent call the app made. By default the command carries your login, the same one the page sends, so it runs as it is; keep it out of tickets and chats. The arrow's menu has an <em>Include my login</em> switch: turned off, a password is left for curl to ask for, a token is replaced by a variable you set, and secret values in a body are replaced with REDACTED.</p>
             <p>When the response is about something that can be edited (a database's options or namespaces, a virtual graph's options, a data source's options), a <strong>pencil</strong> button appears next to <em>Run</em> and opens an editor for it. The editor gives each option a control that fits it: a switch for yes/no values, a list for values from a fixed set, a text box for anything else, with the documented default shown beside it. The same editor opens from the <strong>gear</strong> on a row of the database, virtual graph and data source lists. Saving needs editing turned on for the live server, asks you to confirm, and reads the values back from the server afterwards. Credentials are shown as the server returns them.</p>
             <p>To create something, type a name into the filter of a database, virtual graph or data source list: a <strong>+ Create</strong> row appears when no entry has that name. A database needs only a name (full-text search is optional) and DB Controls opens next to load data. A virtual graph asks which data source it reads from and which database may query it, and its mappings are generated from the data source's tables. A data source opens the options editor on its connection type, and Stardog refuses it if it cannot reach the source. To remove one, use <strong>Delete database…</strong> in DB Controls, or <strong>Delete virtual graph…</strong> / <strong>Delete data source…</strong> in the options editor. Each asks you to type the name, and a data source that a virtual graph still uses is not removed.</p>
             ${buildApiCommandDocsHtml()}`
+        },
+        {
+          id: "aa-tool-openqueries", group: "workbench",
+          label: "Open queries",
+          where: `The <strong>+</strong> button at the right of the query pane header, just left of its refresh button.`,
+          loc: null,
+          source: null,
+          body: `<p>A list of the queries you are working on, so you can switch between them without losing anything. The query currently in the pane is at the top. Below it are <em>query tabs</em>, which work like vertical browser tabs: <em>+ Add query</em> starts a new empty one.</p>
+            <p>Choosing a query loads it into the query pane, loads its artifacts, refreshes the analysis as usual and closes the list. Whatever was in the pane, including edits you had not saved anywhere, becomes a time-stamped entry that you can reload at any time.</p>
+            <p>A stored query is listed by name. A version you edited in the app, one that differs from what was loaded from the server, is listed beneath it with the time you last changed it. You can open the stored query (read again from the server) or any edited version, and the edited versions stay in the list either way. Editing a stored query saves both the stored entry and the edited version.</p>
+            <p>Hover over any query to show a <em>note</em> button on its right. A note can be a short nickname or a longer reminder of what you are testing in that version. It is shared with the Compare bar: the note on the query that is open is the <em>Note for this version</em> there, and a note written for a step in the Compare bar appears on the matching query here.</p>
+            <p>The list is kept in memory only. It is gone when the page is closed or reloaded.</p>`
+        },
+        {
+          id: "aa-tool-storequery", group: "workbench",
+          label: "Store query",
+          where: `<strong>Store query…</strong> in the <strong>☰</strong> menu of the query pane header.`,
+          loc: null,
+          source: null,
+          body: `<p>Sets how the query in the pane is stored on the server, or how an already stored query is kept. For a stored query every field starts with its current value.</p>
+            <ul>
+              <li><strong>Name</strong>: letters, numbers, <code>_</code> and <code>-</code>, as Stardog allows. Hover over the field and click the <code>&lt;/&gt;</code> icon to see the query's full address, such as <code>&lt;query://reports/2026/orders&gt;</code>, and again to go back to the name alone. <strong>Folder</strong>: opens a tree of every folder on the server. Click a folder to use it, the arrow to open or close it, and the <strong>+</strong> beside a folder (or <em>New top-level folder</em>) to make one inside it; type in the filter to search or to write a whole path. Folders can go as deep as you need (Stardog accepted 200 levels, the panel allows 50). A folder exists only while a query is stored in it, so a new one is made when you store the query.</li>
+              <li><strong>Database</strong>: one database, or all of them.</li>
+              <li><strong>Private</strong> and <strong>Reasoning</strong>, with a list of the reasoning schemas the chosen database defines (no free typing), a <strong>description</strong> and <strong>tags</strong>.</li>
+              <li><strong>Voicebox</strong>: needs a database. A list of questions, each with a Spotlight mark.</li>
+              <li><strong>Trigger</strong>: needs a database. Limit, schedule and timeout.</li>
+              <li>Saving stores the query that is in the pane. When a stored query's text on the server differs from the pane, you are asked whether to replace that text, or to save only the settings and keep the stored text.</li>
+            </ul>
+            <p>Nothing changes on the server until you press <em>Save</em> and confirm. If you change the name or folder, choose between storing a new query and renaming the stored one. A rename in the same folder is a plain rename. Moving to another folder stores a copy there and then deletes the original, and asks you first.</p>
+            <p>When your user may not change the stored query, the fields are inactive and a note at the bottom says so, naming who stored it. <em>Who can change it?</em> looks through the users and roles of the server, one request at a time, and lists those with the permission. Where your permissions cannot be read, the fields stay editable and the server decides.</p>`
+        },
+        {
+          id: "aa-tool-querymenu", group: "workbench",
+          label: "Stored query tree and the query pane's right-click menu",
+          where: `The stored query list at the top, and a right-click in the query pane.`,
+          loc: null,
+          source: null,
+          body: `<p><strong>The stored query list</strong> shows the folders of the server as a tree. Click a folder to open or close it. A query appears under its folders by its own name, so <code>reports/2026/orders</code> is <em>orders</em> inside <em>2026</em> inside <em>reports</em>, and the field shows <em>orders</em> once it is chosen. Typing in the filter searches the full names and lists the matches flat, with each one's folder beside it. Right-click a query and choose <em>Copy query IRI</em> to copy its address, <code>&lt;query://reports/2026/orders&gt;</code>.</p>
+            <p><strong>Insert Stored Query Service call…</strong> (right-click in the query pane, inside the <code>WHERE { }</code> block) asks which stored query, then inserts a <code>SERVICE &lt;query://…&gt;</code> call there. <code>sqs:inputs</code> lists every variable the stored query uses and <code>sqs:vars</code> every variable it returns, with a comment that says what to trim: remove from <code>sqs:vars</code> any variable that is also an input, and delete the <code>sqs:inputs</code> part to run the stored query once rather than as a correlated subquery. The <code>sqs:</code> prefix is added at the top of the query.</p>
+            <p><strong>Make OPTIONAL</strong> (right-click on selected text) wraps the triple patterns the selection touches, fully or partly, in <code>OPTIONAL { }</code>. Patterns separated by a <code>FILTER</code>, <code>BIND</code> or another group are wrapped in separate blocks, so nothing else moves. It is offered only when the selection touches a triple pattern, never inside a <code>CONSTRUCT</code> template or a <code>VALUES</code> block.</p>
+            <p>Shift + right-click opens the browser's own menu instead.</p>`
+        },
+        {
+          id: "aa-tool-session", group: "workbench",
+          label: "Save and load a session",
+          where: `<strong>Save session</strong> and <strong>Load session…</strong> in the <strong>☰</strong> menu (top-right).`,
+          loc: { kind: "hero", highlight: "menu", caption: "In the ☰ menu (top-right)" },
+          source: null,
+          body: `<p><em>Save session</em> writes what is open here to a file: the query in the pane with the edits you have made, every pane (mappings, key sets, rules, model, plan and profile), the database, contexts and reasoning settings, the query's stored name, and the Open queries list with its notes. <em>Load session…</em> puts it all back, so you can carry on editing later or on another computer.</p>
+            <p>A password or token is never written to the file. The server's address and your user name are, so loading offers to continue where you left off: connect, and the saved plans and analysis are already on screen until you refresh them. Loading replaces what is open now, and asks first when something is.</p>
+            <p>The Compare bar's history of versions is not part of a session file.</p>`
         },
         {
           id: "aa-tool-parselogs", group: "workbench",
@@ -36957,7 +37381,14 @@ ORDER BY ?table ?ordinal`;
             const idMatch = block.match(/system:Query-([A-Za-z0-9._~!$&'()*+,;=:@%-]+)/i);
             if (!idMatch) continue;
             const id = decodeURIComponent(idMatch[1]).trim();
-            const display = block.match(/(?:system:queryName|stardog:name|rdfs:label|:name)\s+"([^"]+)"/i)?.[1] || id;
+            const localDisplay = block.match(/(?:system:queryName|stardog:name|rdfs:label|:name)\s+"([^"]+)"/i)?.[1] || id;
+            // A stored query in a folder has its folder in system:queryPath; the name shown and used in
+            // requests is the folder, a slash and the name (the server rejects the bare name for these).
+            const folder = (block.match(/system:queryPath\s+"([^"]*)"/i)?.[1] || "").replace(/^\/+|\/+$/g, "");
+            const display = folder ? `${folder}/${localDisplay}` : localDisplay;
+            const descriptionMatch = block.match(/system:queryDescription\s+("""[\s\S]*?"""|"(?:[^"\\]|\\.)*")/i);
+            const description = descriptionMatch ? unescapeTurtleLiteral(descriptionMatch[1].startsWith("\"\"\"") ? descriptionMatch[1].slice(3, -3) : descriptionMatch[1].slice(1, -1)) : "";
+            const isShared = /^\S+\s+a\s+[^;]*system:SharedQuery/im.test(block.slice(0, 400));
             const queryMatch = block.match(/(?:system:queryString|stardog:query|:query)\s+("""[\s\S]*?"""|"[\s\S]*?")/i);
             const databaseMatch = block.match(/(?:system:queryDatabase|stardog:database|:database)\s+"([^"]+)"/i);
             const reasoningMatch = block.match(/(?:stardog:reasoning|:reasoning)\s+"?([^" ;.]+)"?/i);
@@ -36981,6 +37412,10 @@ ORDER BY ?table ?ordinal`;
             entries.push({
               id,
               name: display,
+              localName: localDisplay,
+              folder,
+              shared: isShared,
+              description,
               queryText,
               database,
               reasoning,
@@ -37133,6 +37568,1085 @@ ORDER BY ?table ?ordinal`;
         updateConnectionUi();
         log("retrieve", "Stored query list loaded.", { count: normalized.length, sample: normalized.slice(0, 10), path: winningPath, rawSample: lastSample });
         return normalized;
+      }
+
+      // ── Store query panel ──────────────────────────────────────────────────
+      // Opens from the query pane's ☰ menu. Shows how a stored query is kept (name, folder, database, privacy,
+      // reasoning, description, tags, Voicebox questions, trigger) and writes it back only on Save. Records are
+      // read and written as JSON-LD, the format that carries every field; an update starts from the record the
+      // server holds and changes only what the panel models, so fields it does not show survive.
+      const SQP_NS = "http://system.stardog.com/";
+      const SQP_TAG = "tag:stardog:explorer:storedQuery:queryTag";
+      const _SQP = { wired: false, seq: 0, loading: false, busy: false, existing: "", rec: null, orig: null, m: null, creator: "", pane: "", storedText: "", choice: "new", perm: { state: "unknown", needText: "" }, error: "", folderOpen: false, who: null, touched: {}, extraFolders: new Set(), fOpen: new Set(), fFilter: "", folderAdd: null, schemas: {}, addrView: false };
+
+      function sqpBlank() {
+        return { name: "", folder: "", db: selectedDatabase() || "", priv: true, reasoning: Boolean($("reasoningToggle")?.checked), schema: String($("reasoningSchemaSelect")?.value || ""), description: "", tags: "", vbOn: false, questions: [], trigOn: false, trigLimit: 100, trigSchedule: 3600, trigTimeout: 60 };
+      }
+      const sqpVals = (v) => (Array.isArray(v) ? v : v == null ? [] : [v]).map((x) => (x && typeof x === "object" ? (x["@value"] ?? x["@id"]) : x)).filter((x) => x != null);
+      const sqpGet = (node, name) => sqpVals(node["system:" + name] ?? node[SQP_NS + name]);
+      const sqpTagList = (s) => Array.from(new Set(String(s || "").split(/[,\n]/).map((t) => t.trim()).filter(Boolean)));
+      const sqpFolderNorm = (f) => String(f || "").replace(/\\/g, "/").split("/").map((p) => p.trim()).filter(Boolean).join("/");
+      const sqpFull = (m) => { const f = sqpFolderNorm(m.folder), n = String(m.name || "").trim(); return f ? `${f}/${n}` : n; };
+      const sqpNl = (s) => String(s || "").replace(/\r\n?/g, "\n").trim();
+      // What Stardog accepts (tried against a 12.2 server): a stored query's own name is letters, digits, "_" and "-"
+      // up to 200 characters; a folder path took 200 levels, with almost any characters in a level. The panel is
+      // stricter on folders (no characters that mean something in an address) and stops at 50 levels.
+      const SQP_NAME_RE = /^[A-Za-z0-9_-]+$/;
+      const SQP_SEG_RE = /^[\p{L}\p{N}][\p{L}\p{N} _.()&+-]*$/u;
+      const SQP_MAX_NAME = 200, SQP_MAX_SEG = 100, SQP_MAX_DEPTH = 50;
+      function sqpFolderProblem(folder) {
+        const segs = String(folder || "").replace(/\\/g, "/").split("/").map((x) => x.trim()).filter(Boolean);
+        if (segs.length > SQP_MAX_DEPTH) return `A folder can be at most ${SQP_MAX_DEPTH} levels deep.`;
+        for (const seg of segs) {
+          if (seg.length > SQP_MAX_SEG) return `A folder name can be at most ${SQP_MAX_SEG} characters.`;
+          if (!SQP_SEG_RE.test(seg)) return `“${seg}” is not a valid folder name. Use letters, numbers, spaces and _ - . ( ) & + , starting with a letter or number.`;
+        }
+        return "";
+      }
+      // Everything that would stop the query being stored, with where to show it. `show` false = not yet worth
+      // pointing out (a field the user has not reached), though it still blocks Save.
+      function sqpProblems(m, touched = {}) {
+        const out = [];
+        const add = (field, msg, show = true) => out.push({ field, msg, show });
+        const name = String(m.name || "").trim();
+        // A name or folder the server already holds is not second-guessed: a query stored by an older server, or in a
+        // folder with an unusual name, can still have its other settings changed.
+        const o = _SQP.orig;
+        const nameAsStored = Boolean(o && _SQP.existing && String(o.name || "").trim() === name);
+        if (!name) add("name", "Give the query a name.", Boolean(touched.name));
+        else if (nameAsStored) { /* unchanged */ }
+        else if (name.length > SQP_MAX_NAME) add("name", `A name can be at most ${SQP_MAX_NAME} characters.`);
+        else if (!SQP_NAME_RE.test(name)) add("name", /[\\/]/.test(name) ? "A name can't contain “/”. Choose the folder in the Folder field." : "Use letters, numbers, “_” and “-” only. Spaces, dots and other symbols are not accepted.");
+        const fp = sqpFolderProblem(m.folder);
+        if (fp && !sqpAllFolders().includes(sqpFolderNorm(m.folder))) add("folder", fp);
+        if ((m.vbOn || m.trigOn) && !m.db) add("db", "Voicebox and trigger settings need one specific database. Choose it under “Allow execution against”.");
+        const names = m.reasoning && m.db ? _SQP.schemas[m.db] : null;
+        if (m.reasoning && m.schema && names && !names.includes(m.schema)) add("schema", `The schema “${m.schema}” is not defined on ${m.db}. Choose one that is, or the default.`);
+        if (m.vbOn && !m.questions.some((q) => String(q.text).trim())) add("questions", "Add at least one question, or turn Voicebox off.", Boolean(touched.questions));
+        if (m.trigOn) [["trigLimit", "result limit"], ["trigSchedule", "interval"], ["trigTimeout", "time limit"]].forEach(([k, label]) => { const v = Number(m[k]); if (!Number.isInteger(v) || v < 1) add(k, `The ${label} must be a whole number, at least 1.`); });
+        return out;
+      }
+      // Reasoning schemas defined on the chosen database: the selected one is already known; another is read once.
+      function sqpSchemaNames(db) { return db ? (_SQP.schemas[db] || null) : null; }
+      async function sqpEnsureSchemas(db) {
+        const S = _SQP;
+        if (!db || S.schemas[db]) return;
+        if (db === selectedDatabase() && state.ui.databaseOptions && "reasoning.schemas" in state.ui.databaseOptions) { S.schemas[db] = Object.keys(state.ui.reasoningSchemas || {}); return; }
+        try {
+          const text = await request({ method: "GET", path: `/admin/databases/${encodeURIComponent(db)}/options`, accept: "application/json, text/plain;q=0.9, */*;q=0.8" });
+          S.schemas[db] = Object.keys(parseSchemaMap(parseDbOptionsPayload(text)["reasoning.schemas"]) || {});
+        } catch (e) {
+          S.schemas[db] = [];
+          log("retrieve", "Store query: the reasoning schemas of the database could not be read.", { database: db, message: String(e?.message || e) });
+        }
+      }
+      function sqpSchemaLabel(m) {
+        const names = sqpSchemaNames(m.db);
+        if (!m.schema) return m.db && !names ? "Loading…" : "Default schema";
+        return names && !names.includes(m.schema) ? `${m.schema} (not defined on this database)` : m.schema;
+      }
+      function sqpSchemaOptions() {
+        const m = _SQP.m, names = sqpSchemaNames(m.db) || [];
+        const opts = [{ value: "__default__", label: "Default schema" }, ...names.map((n) => ({ value: n, label: n }))];
+        if (m.schema && !names.includes(m.schema)) opts.push({ value: m.schema, label: `${m.schema} (not defined on this database)` });
+        return opts;
+      }
+      function sqpPickSchema(value) {
+        const S = _SQP;
+        S.m.schema = value === "__default__" ? "" : value;
+        $("sqpSchemaMenu")?.classList.add("hidden");
+        const input = $("sqpSchema");
+        if (input) input.value = sqpSchemaLabel(S.m);
+        sqpRenderDerived();
+      }
+      function sqpModelFromNode(node) {
+        const g = (n) => sqpGet(node, n);
+        const types = sqpVals(node["@type"]).map((t) => String(t).replace(SQP_NS, "system:"));
+        const questions = g("voiceboxQuestion").map(String);
+        const spot = new Set(g("spotlightQuestion").map(String));
+        const num = (n, d) => { const v = Number(g(n)[0]); return g(n).length && Number.isFinite(v) ? v : d; };
+        const db = String(g("queryDatabase")[0] ?? "");
+        return {
+          name: String(g("queryName")[0] ?? ""), folder: sqpFolderNorm(g("queryPath")[0] ?? ""), db: db === "*" ? "" : db,
+          priv: !types.includes("system:SharedQuery"), reasoning: types.includes("system:ReasoningQuery"), schema: String(g("querySchema")[0] ?? ""),
+          description: String(g("queryDescription")[0] ?? ""), tags: sqpVals(node[SQP_TAG]).map(String).sort().join(", "),
+          vbOn: questions.length > 0, questions: questions.map((t) => ({ text: t, spot: spot.has(t) })),
+          trigOn: g("triggerSchedule").length > 0 || g("triggerLimit").length > 0, trigLimit: num("triggerLimit", 100), trigSchedule: num("triggerSchedule", 3600), trigTimeout: num("triggerTimeout", 60)
+        };
+      }
+      // Writes the panel's fields onto a record node. `pfx` is "system:" for a record read from the server (its
+      // @context resolves it) and the full namespace for a new one.
+      function sqpApplyModel(node, m, pfx, text, creator) {
+        const k = (n) => pfx + n;
+        const set = (n, v) => { if (v === "" || v == null) delete node[k(n)]; else node[k(n)] = { "@value": v }; };
+        const arr = (a) => a.map((v) => ({ "@value": v }));
+        const other = sqpVals(node["@type"]).map(String).filter((t) => !/(^|[:/])(StoredQuery|SharedQuery|ReasoningQuery)$/.test(t));
+        node["@type"] = [k("StoredQuery"), ...(m.priv ? [] : [k("SharedQuery")]), ...(m.reasoning ? [k("ReasoningQuery")] : []), ...other];
+        set("queryName", String(m.name).trim());
+        set("queryPath", sqpFolderNorm(m.folder));
+        set("queryString", text);
+        set("queryDatabase", m.db || "*");
+        set("queryDescription", String(m.description || "").trim());
+        set("querySchema", m.reasoning ? String(m.schema || "").trim() : "");
+        if (creator && !node[k("queryCreator")]) node[k("queryCreator")] = { "@value": creator };
+        const qs = m.vbOn ? m.questions.map((q) => q.text.trim()).filter(Boolean) : [];
+        const sp = m.vbOn ? m.questions.filter((q) => q.spot).map((q) => q.text.trim()).filter(Boolean) : [];
+        if (qs.length) node[k("voiceboxQuestion")] = arr(qs); else delete node[k("voiceboxQuestion")];
+        if (sp.length) node[k("spotlightQuestion")] = arr(sp); else delete node[k("spotlightQuestion")];
+        const tags = sqpTagList(m.tags);
+        if (tags.length) node[SQP_TAG] = arr(tags); else delete node[SQP_TAG];
+        if (m.trigOn) {
+          node[k("triggerLimit")] = { "@value": Number(m.trigLimit) };
+          node[k("triggerSchedule")] = { "@value": Number(m.trigSchedule) };
+          node[k("triggerTimeout")] = { "@value": Number(m.trigTimeout) };
+        } else ["triggerLimit", "triggerSchedule", "triggerTimeout", "triggerPayloadType"].forEach((n) => { delete node[k(n)]; });
+        // Set by the server, and refused when sent back.
+        ["queryId", "triggerLastChange", "triggerLastRun", "triggerNextRun"].forEach((n) => { delete node[k(n)]; delete node[SQP_NS + n]; });
+        return node;
+      }
+      function sqpSnap(m) {
+        return JSON.stringify({
+          n: String(m.name || "").trim(), f: sqpFolderNorm(m.folder), db: m.db || "", p: !!m.priv, r: !!m.reasoning, s: m.reasoning ? String(m.schema || "").trim() : "",
+          d: String(m.description || "").trim(), t: sqpTagList(m.tags).sort(), v: m.vbOn ? m.questions.map((q) => [q.text.trim(), !!q.spot]).filter((q) => q[0]) : [],
+          g: m.trigOn ? [Number(m.trigLimit), Number(m.trigSchedule), Number(m.trigTimeout)] : null
+        });
+      }
+      function sqpChangedLabels(a, b) {
+        const x = JSON.parse(sqpSnap(a)), y = JSON.parse(sqpSnap(b)), out = [];
+        const lab = { n: "name", f: "folder", db: "database", p: "private", r: "reasoning", s: "reasoning schema", d: "description", t: "tags", v: "Voicebox questions", g: "trigger" };
+        Object.keys(lab).forEach((key) => { if (JSON.stringify(x[key]) !== JSON.stringify(y[key])) out.push(lab[key]); });
+        return out;
+      }
+      function sqpFolders() {
+        const set = new Set();
+        Object.values(state.ui.storedQueryCatalog || {}).forEach((e) => {
+          const parts = String(e?.folder || "").split("/").filter(Boolean);
+          for (let i = 1; i <= parts.length; i++) set.add(parts.slice(0, i).join("/"));
+        });
+        return Array.from(set).sort((a, b) => a.localeCompare(b));
+      }
+      // Does this permission row let its holder do `action` to the stored query `full`? Folders cascade.
+      function sqpRowAllows(r, action, full) {
+        const type = String(r.resource_type || "");
+        const act = String(r.action || "").toUpperCase();
+        if (type !== "*" && type !== "stored-query") return false;
+        if (act !== "ALL" && act !== action) return false;
+        if (type === "*") return true;
+        return (r.resource || []).some((res) => res === "*" || res === full || (res.endsWith("*") && full.startsWith(res.slice(0, -1))) || full.startsWith(String(res).replace(/\/+$/, "") + "/"));
+      }
+      function sqpPermission(full, creator, isNew) {
+        const p = seState().perms, user = state.connection.username || "";
+        const needText = isNew ? "permission to create stored queries" : `write permission on the stored query “${full}”`;
+        if (!p || p.status !== "ok" || (p.server != null && p.server !== state.connection.baseUrl)) return { state: "unknown", needText };
+        if (p.superuser) return { state: "ok", needText };
+        if (!isNew && creator && user && creator === user) return { state: "ok", needText };
+        const rows = p.rows || [];
+        const ok = isNew ? rows.some((r) => String(r.resource_type) === "*" || (String(r.resource_type) === "stored-query" && ["CREATE", "ALL"].includes(String(r.action).toUpperCase()))) : rows.some((r) => sqpRowAllows(r, "WRITE", full));
+        return { state: ok ? "ok" : "locked", needText };
+      }
+      // The text of the query pane as it should be stored: as loaded when not edited since (the pane shows tidied
+      // variable names), otherwise as written.
+      function sqpPaneQuery() {
+        const ed = document.querySelector('[data-artifact-editor="sparqlQuery"]');
+        if (ed && state.artifacts.sparqlQuery) state.artifacts.sparqlQuery.working = ed.value;
+        const working = state.artifacts.sparqlQuery?.working || "";
+        const unedited = state.ui.lastLoadedSparqlQueryText != null && working === state.ui.lastLoadedSparqlQueryText && typeof state.ui.lastLoadedSparqlQueryRaw === "string";
+        return unedited ? state.ui.lastLoadedSparqlQueryRaw : working;
+      }
+      async function sqpFetchRecord(full) {
+        const r = await requestDetailed({ method: "GET", path: storedQueryPaths(full)[0], accept: "application/ld+json" });
+        if (!r.ok) throw new Error(stardogErrorText(r));
+        const doc = JSON.parse(r.text);
+        const node = (doc["@graph"] || [doc]).find((n) => sqpVals(n["@type"]).some((t) => /StoredQuery$/.test(String(t))));
+        if (!node) throw new Error("The server did not return that stored query.");
+        return { doc, node };
+      }
+      async function toggleStoreQueryPanel(forceOpen) {
+        const panel = $("storeQueryPanel");
+        if (!panel) return;
+        const opening = forceOpen === true ? true : panel.classList.contains("hidden");
+        if (!opening) { panel.classList.add("hidden"); return; }
+        panel.classList.remove("hidden");
+        const placed = applyStoredPanelPosition("storeQueryPanel");
+        if (!placed) requestAnimationFrame(() => centerFloatingPanelInWindow("storeQueryPanel"));
+        await sqpLoad();
+        // The panel is taller once the record has been read: center it again, unless the user has placed it.
+        if (!placed) requestAnimationFrame(() => centerFloatingPanelInWindow("storeQueryPanel"));
+      }
+      async function sqpLoad() {
+        const S = _SQP, seq = ++S.seq;
+        Object.assign(S, { error: "", who: null, busy: false, folderOpen: false,  choice: "new", touched: {}, extraFolders: new Set(), fOpen: new Set(), fFilter: "", folderAdd: null, schemas: {}, addrView: false });
+        S.pane = sqpPaneQuery();
+        if (!state.connection.baseUrl) { S.m = sqpBlank(); S.orig = null; S.existing = ""; S.rec = null; S.perm = { state: "unknown", needText: "" }; S.error = "Connect to Stardog first."; sqpRender(); return; }
+        const cur = String($("storedQuerySelect")?.value || state.live.storedQueryName || "").trim();
+        const entry = cur ? (state.ui.storedQueryCatalog || {})[cur] : null;
+        if (entry && !entry._demo) {
+          S.existing = cur; S.loading = true; sqpRender();
+          try {
+            const [rec] = await Promise.all([sqpFetchRecord(cur), qpideEnsureAccess().catch(() => null)]);
+            if (seq !== S.seq) return;
+            S.rec = rec; S.m = sqpModelFromNode(rec.node); S.orig = JSON.parse(JSON.stringify(S.m));
+            S.creator = String(sqpGet(rec.node, "queryCreator")[0] ?? ""); S.storedText = String(sqpGet(rec.node, "queryString")[0] ?? "");
+            S.perm = sqpPermission(cur, S.creator, false);
+          } catch (e) {
+            if (seq !== S.seq) return;
+            S.rec = null; S.orig = null; S.existing = ""; S.m = sqpBlank(); S.error = `The stored query “${cur}” could not be read: ${String(e?.message || e)}`;
+            S.perm = { state: "unknown", needText: "" };
+          }
+          S.loading = false;
+        } else {
+          S.existing = ""; S.rec = null; S.orig = null; S.m = sqpBlank(); S.creator = ""; S.storedText = "";
+          await qpideEnsureAccess().catch(() => null);
+          if (seq !== S.seq) return;
+          S.perm = sqpPermission("", "", true);
+        }
+        if (S.m.reasoning && S.m.db) { await sqpEnsureSchemas(S.m.db); if (seq !== S.seq) return; }
+        sqpRender();
+      }
+      function sqpDirty() {
+        const S = _SQP;
+        if (!S.m) return false;
+        if (!S.orig) return true;
+        return sqpSnap(S.m) !== sqpSnap(S.orig) || (sqpNl(S.pane) !== sqpNl(S.storedText));
+      }
+      function sqpRenamed() {
+        const S = _SQP;
+        return Boolean(S.existing) && Boolean(S.m) && sqpFull(S.m) !== S.existing;
+      }
+      function sqpRender() {
+        const body = $("storeQueryBody");
+        if (!body) return;
+        const S = _SQP, m = S.m;
+        if (S.loading || !m) { body.innerHTML = `<div class="sqp-note${S.error ? " is-err" : ""}">${esc(S.error || "Reading the stored query…")}</div>`; return; }
+        const lock = S.perm.state === "locked" ? " disabled" : "";
+        const dbs = Array.from(new Set([...(state.ui.availableDatabases || []), m.db].filter(Boolean)));
+        const noDb = !m.db;
+        const dbTip = noDb ? ` title="Choose a specific database first"` : "";
+        const qRows = m.questions.map((q, i) => `<div class="sqp-q"><textarea data-sqp-q="${i}" rows="2" placeholder="A question this query answers"${lock}>${esc(q.text)}</textarea><button type="button" class="secondary sqp-star${q.spot ? " is-on" : ""}" data-sqp-star="${i}" title="${q.spot ? "Shown as a Voicebox Spotlight question. Click to turn off." : "Show this as a Voicebox Spotlight question"}" aria-pressed="${q.spot ? "true" : "false"}"${lock}>${q.spot ? "★" : "☆"}</button><button type="button" class="secondary icon-btn" data-sqp-qdel="${i}" title="Remove this question"${lock}>×</button></div>`).join("");
+        body.innerHTML = `
+          <div class="sqp-row"><label for="sqpName">Name</label><div class="sqp-name-wrap${S.addrView ? " is-addr" : ""}">${S.addrView
+            ? `<input id="sqpName" type="text" value="${esc(sqpAddress(m))}" readonly spellcheck="false" title="The query's full address. It changes when the name or folder does.">`
+            : `<input id="sqpName" type="text" data-sqp="name" value="${esc(m.name)}" placeholder="optimized_customer_orders" maxlength="${SQP_MAX_NAME}" autocomplete="off" spellcheck="false"${lock}>`}<button type="button" class="sqp-addr-btn" data-sqp-addr aria-pressed="${S.addrView ? "true" : "false"}" title="${S.addrView ? "Show the name alone" : "Show the full address, with its folders"}" aria-label="${S.addrView ? "Show the name alone" : "Show the full address"}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg></button></div><div class="sqp-msg" id="sqpMsg_name"></div></div>
+          <div class="sqp-row"><label for="sqpFolder">Folder</label>
+            <div class="selector-wrap"><input id="sqpFolder" type="text" data-sqp="folder" value="${esc(m.folder)}" placeholder="(no folder)" autocomplete="off" spellcheck="false"${lock}><div class="selector-menu hidden" id="sqpFolderMenu"></div></div>
+            <div class="sqp-msg" id="sqpMsg_folder"></div>
+            <div class="sqp-path" id="sqpPath"></div></div>
+          <div id="sqpChoice"></div>
+          <div class="sqp-grid2">
+            <div class="sqp-row"><label for="sqpDb">Allow execution against</label><select id="sqpDb" data-sqp="db"${lock}><option value="">All databases</option>${dbs.map((d) => `<option value="${esc(d)}"${d === m.db ? " selected" : ""}>${esc(d)}</option>`).join("")}</select><div class="sqp-msg" id="sqpMsg_db"></div></div>
+            <div class="sqp-row"><span class="sqp-label">Access</span><div class="sqp-checks">
+              <label class="sqp-check" title="Only you (and administrators) can see and run it"><input type="checkbox" data-sqp-check="priv"${m.priv ? " checked" : ""}${lock}> Private</label>
+              <label class="sqp-check" title="Run the query with reasoning on"><input type="checkbox" data-sqp-check="reasoning"${m.reasoning ? " checked" : ""}${lock}> Reasoning</label></div></div>
+          </div>
+          ${m.reasoning ? `<div class="sqp-row"><label for="sqpSchema">Reasoning schema</label><div class="selector-wrap"><input id="sqpSchema" type="text" readonly value="${esc(sqpSchemaLabel(m))}" placeholder="Default schema" style="cursor:pointer"${lock || !m.db ? " disabled" : ""}${!m.db ? ` title="Choose a specific database to pick one of its reasoning schemas"` : ""}><div class="selector-menu hidden" id="sqpSchemaMenu"></div></div><div class="sqp-msg is-hint" id="sqpHint_schema">${m.db ? "" : "Choose a specific database above to pick one of its reasoning schemas."}</div><div class="sqp-msg" id="sqpMsg_schema"></div></div>` : ""}
+          <div class="sqp-row"><label for="sqpDesc">Description</label><textarea id="sqpDesc" data-sqp="description" rows="2" placeholder="What this query is for"${lock}>${esc(m.description)}</textarea></div>
+          <div class="sqp-row"><label for="sqpTags">Tags (separated by commas)</label><input id="sqpTags" type="text" data-sqp="tags" value="${esc(m.tags)}" autocomplete="off"${lock}></div>
+          <div class="sqp-row"><label class="sqp-check"${dbTip}><input type="checkbox" data-sqp-check="vbOn"${m.vbOn ? " checked" : ""}${lock || noDb ? " disabled" : ""}> Use as a Voicebox training query</label>
+            ${m.vbOn ? `<div class="sqp-sub"><div class="sqp-note">Questions this query answers. Mark a question with ☆ to show it as a Voicebox Spotlight question.</div>${qRows}<div><button type="button" class="secondary" data-sqp-qadd${lock}>Add question</button></div><div class="sqp-msg" id="sqpMsg_questions"></div></div>` : ""}</div>
+          <div class="sqp-row"><label class="sqp-check"${dbTip}><input type="checkbox" data-sqp-check="trigOn"${m.trigOn ? " checked" : ""}${lock || noDb ? " disabled" : ""}> Run on a schedule (trigger)</label>
+            ${m.trigOn ? `<div class="sqp-sub"><div class="sqp-grid2"><div class="sqp-row"><label for="sqpTrigLimit">Result limit</label><input id="sqpTrigLimit" type="number" min="1" step="1" data-sqp="trigLimit" value="${esc(m.trigLimit)}"${lock}></div><div class="sqp-row"><label for="sqpTrigSchedule">Every (seconds)</label><input id="sqpTrigSchedule" type="number" min="1" step="1" data-sqp="trigSchedule" value="${esc(m.trigSchedule)}"${lock}></div></div><div class="sqp-row"><label for="sqpTrigTimeout">Time limit (seconds)</label><input id="sqpTrigTimeout" type="number" min="1" step="1" data-sqp="trigTimeout" value="${esc(m.trigTimeout)}"${lock}></div><div class="sqp-msg" id="sqpMsg_trig"></div></div>` : ""}</div>
+          <div id="sqpText"></div>
+          <div id="sqpNote"></div>
+          <div class="sqp-foot" id="sqpFoot"></div>`;
+        sqpRenderDerived();
+      }
+      // The parts that follow typing: where it will be stored, the rename choice, the text note, the footer.
+      // The address view of the name field: folder and name written as the stored query's IRI.
+      function sqpAddress(m) { const full = sqpFull(m); return `<query://${full}>`; }
+      function sqpRenderDerived() {
+        const S = _SQP, m = S.m;
+        if (!m || S.loading) return;
+        const full = sqpFull(m);
+        const nameEl = $("sqpName");
+        if (S.addrView && nameEl && nameEl.value !== sqpAddress(m)) nameEl.value = sqpAddress(m);
+        const pathEl = $("sqpPath");
+        const newFolder = sqpFolderNorm(m.folder) && !sqpFolders().includes(sqpFolderNorm(m.folder));
+        const hasName = Boolean(String(m.name || "").trim());
+        if (pathEl) pathEl.innerHTML = full ? `${hasName ? "Stored as" : "In folder"} <strong>${esc(hasName ? full : sqpFolderNorm(m.folder))}</strong>${newFolder ? ` <span class="sqp-note">· a new folder, made when the query is stored</span>` : ""}` : "";
+        const problems = sqpProblems(m, S.touched);
+        const slot = { name: "name", folder: "folder", db: "db", schema: "schema", questions: "questions", trigLimit: "trig", trigSchedule: "trig", trigTimeout: "trig" };
+        ["name", "folder", "db", "schema", "questions", "trig"].forEach((k) => { const el = $("sqpMsg_" + k); if (el) el.innerHTML = problems.filter((q) => q.show && slot[q.field] === k).map((q) => esc(q.msg)).join("<br>"); });
+        const choice = $("sqpChoice");
+        if (choice) {
+          const renamed = sqpRenamed();
+          const moved = renamed && sqpFolderNorm(m.folder) !== String((S.orig && S.orig.folder) || "");
+          choice.innerHTML = renamed ? `<div class="sqp-radio" role="radiogroup" aria-label="What the new name means">
+            <label><input type="radio" name="sqpChoice" value="new"${S.choice === "new" ? " checked" : ""}> <span><strong>Store as a new query.</strong> “${esc(S.existing)}” stays as it is.</span></label>
+            <label><input type="radio" name="sqpChoice" value="rename"${S.choice === "rename" ? " checked" : ""}> <span><strong>Rename the stored query</strong> from “${esc(S.existing)}” to “${esc(full)}”.${moved ? ` <span class="sqp-note">Stardog cannot move a query to another folder, so this stores a copy under the new name and then deletes the original. You confirm first.</span>` : ""}</span></label></div>` : "";
+        }
+        const textEl = $("sqpText");
+        if (textEl) {
+          if (S.existing) {
+            const differs = sqpNl(S.pane) !== sqpNl(S.storedText);
+            textEl.innerHTML = differs ? `<div class="sqp-note">The query in the pane differs from the stored text. Saving asks before it replaces the stored text.</div>` : "";
+          } else {
+            const lines = S.pane ? S.pane.split("\n").length : 0;
+            textEl.innerHTML = `<div class="sqp-note">Stores the query in the pane (${lines} line${lines === 1 ? "" : "s"}).</div>`;
+          }
+        }
+        sqpRenderNote();
+        const foot = $("sqpFoot");
+        if (foot) {
+          const dirty = sqpDirty(), locked = S.perm.state === "locked";
+          const renamedFlow = sqpRenamed() && S.choice === "rename";
+          const label = !S.existing ? "Store query" : renamedFlow ? "Rename and save" : sqpRenamed() ? "Store as new query" : "Save changes";
+          const can = !S.busy && !locked && !problems.length && dirty;
+          const why = problems.length ? ` title="${esc(problems[0].msg)}"` : "";
+          foot.innerHTML = `<span class="sqp-state">${S.busy ? "Saving…" : locked ? "" : problems.length ? "Fix the highlighted fields to save" : dirty ? (S.existing ? "Changes not saved yet" : "") : (S.existing ? "No changes" : "")}</span><button type="button" class="secondary" data-sqp-close>Close</button><button type="button" data-sqp-save${can ? "" : " disabled"}${why}>${esc(label)}</button>`;
+        }
+      }
+      function sqpRenderNote() {
+        const S = _SQP, el = $("sqpNote");
+        if (!el) return;
+        let html = "";
+        if (S.error) html += `<div class="sqp-note is-err">${esc(S.error)}</div>`;
+        if (S.perm.state === "locked") {
+          const who = S.who;
+          html += `<div class="sqp-note is-lock">You don't have permission to change this${S.existing ? " stored query" : ""}, so these settings can't be edited. It needs ${esc(S.perm.needText)}.${S.creator ? ` It was stored by <strong>${esc(S.creator)}</strong>; ask them, or an administrator, to make the change or to grant you permission.` : " Ask an administrator to make the change or to grant you permission."}`;
+          if (S.existing) {
+            if (!who) html += ` <button type="button" class="sqp-link" data-sqp-who>Who can change it?</button>`;
+            else if (who.busy) html += ` Checking who can change it… ${who.done} of ${who.total} <button type="button" class="sqp-link" data-sqp-who-cancel>Stop</button>`;
+            else if (who.note) html += ` ${esc(who.note)}`;
+            else {
+              const parts = [];
+              if (who.users.length) parts.push(`these users: ${who.users.map(esc).join(", ")}`);
+              if (who.roles.length) parts.push(`anyone with ${who.roles.length === 1 ? "the role" : "one of the roles"}: ${who.roles.map(esc).join(", ")}`);
+              html += parts.length ? ` Those who can change it: ${parts.join("; ")}.${who.capped ? ` Only the first ${who.checked} users were checked.` : ""}` : ` No user or role whose permissions your login may read has that permission${who.capped ? ` (only the first ${who.checked} users were checked)` : ""}.`;
+            }
+          }
+          html += `</div>`;
+        }
+        el.innerHTML = html;
+      }
+      // Reads who may change the open stored query: every role, then up to 60 users, one request at a time with a
+      // short pause, so a shared server is not hit in a burst. Stop ends it at once.
+      async function sqpScanWho() {
+        const S = _SQP, full = S.existing;
+        if (!full) return;
+        const ctl = new AbortController();
+        const w = S.who = { busy: true, ctl, done: 0, total: 0, users: [], roles: [], note: "", capped: false, checked: 0 };
+        sqpRenderNote();
+        const get = (path) => requestDetailed({ method: "GET", path, accept: "application/json", abortSignal: ctl.signal });
+        const pause = () => new Promise((r) => setTimeout(r, 120));
+        const CAP = 60;
+        try {
+          const ur = await get("/admin/users");
+          if (!ur.ok) { w.note = ur.status === 403 ? "The server does not let you list users, so the app cannot tell who can change it. Ask the person above or an administrator." : `The server could not list its users (HTTP ${ur.status}).`; return; }
+          const users = (JSON.parse(ur.text).users || []).map(String);
+          let roles = [];
+          try { const rr = await get("/admin/roles"); if (rr.ok) roles = (JSON.parse(rr.text).roles || []).map(String); } catch (e) { if (ctl.signal.aborted) throw e; }
+          const todo = users.slice(0, CAP);
+          w.capped = users.length > CAP; w.checked = todo.length; w.total = roles.length + todo.length;
+          const canWrite = (text) => _effPermParseResponse(text).some((r) => sqpRowAllows(r, "WRITE", full));
+          for (const role of roles) {
+            const r = await get("/admin/permissions/role/" + encodeURIComponent(role));
+            if (r.ok && canWrite(r.text)) w.roles.push(role);
+            w.done++; sqpRenderNote(); await pause();
+          }
+          for (const u of todo) {
+            const su = await get(`/admin/users/${encodeURIComponent(u)}/superuser`);
+            let can = false;
+            if (su.ok) { try { can = Boolean(JSON.parse(su.text).superuser); } catch (e) { /* not a superuser answer */ } }
+            if (!can) { const r = await get("/admin/permissions/effective/user/" + encodeURIComponent(u)); can = r.ok && canWrite(r.text); }
+            if (can) w.users.push(u);
+            w.done++; sqpRenderNote(); await pause();
+          }
+        } catch (e) {
+          w.note = ctl.signal.aborted ? "Stopped." : `Could not finish checking: ${String(e?.message || e)}`;
+        } finally { w.busy = false; sqpRenderNote(); }
+      }
+      // The folder list is a tree of every folder on the server (and any made in this panel but not stored yet). A
+      // row picks that folder; its caret opens or closes it; its + makes a folder inside it. A folder only exists
+      // while a stored query is in it, so a new one is made when the query is stored.
+      function sqpAncestors(path) {
+        const parts = String(path || "").split("/").filter(Boolean), out = [];
+        for (let i = 1; i <= parts.length; i++) out.push(parts.slice(0, i).join("/"));
+        return out;
+      }
+      function sqpAllFolders() {
+        const set = new Set();
+        [...sqpFolders(), ..._SQP.extraFolders].forEach((f) => sqpAncestors(f).forEach((a) => set.add(a)));
+        return Array.from(set).sort((a, b) => a.localeCompare(b));
+      }
+      function sqpNewRowHtml(parent, depth) {
+        const pad = 8 + depth * 16;
+        return `<div class="sqp-newrow" style="padding-left:${pad}px"><input type="text" class="dropdown-search" data-sqp-newname="${esc(parent)}" maxlength="${SQP_MAX_SEG}" placeholder="${parent ? `New folder in ${esc(parent)}` : "New folder name"}" autocomplete="off" spellcheck="false"><button type="button" class="secondary" data-sqp-newok="${esc(parent)}">Add</button><button type="button" class="secondary" data-sqp-newcancel>Cancel</button></div><div class="sqp-msg" id="sqpNewErr" style="padding-left:${pad}px"></div>`;
+      }
+      function sqpFolderListHtml(filter) {
+        const S = _SQP, cur = sqpFolderNorm(S.m.folder), all = sqpAllFolders(), q = String(filter || "").trim().toLowerCase();
+        const exists = new Set(all);
+        const kids = new Map();
+        all.forEach((f) => { const i = f.lastIndexOf("/"), par = i < 0 ? "" : f.slice(0, i); if (!kids.has(par)) kids.set(par, []); kids.get(par).push(f); });
+        const cls = (on) => "selector-option sqp-fr" + (on ? " current-selection" : "");
+        const row = (p, depth, flat) => {
+          const hasKids = !flat && kids.has(p), isOpen = S.fOpen.has(p) || S.folderAdd === p;
+          const label = flat ? p : p.slice(p.lastIndexOf("/") + 1);
+          return `<div class="${cls(p === cur)}" style="padding-left:${8 + (flat ? 0 : depth * 16)}px" data-sqp-folder-pick="${esc(p)}" role="option" title="${esc(p)}"><span class="sqp-caret${hasKids ? "" : " is-empty"}"${hasKids ? ` data-sqp-ftoggle="${esc(p)}" title="Show or hide the folders inside"` : ""}>${hasKids ? (isOpen ? "▾" : "▸") : ""}</span><span class="sqp-fname">${p === cur ? "✓ " : ""}${esc(label)}</span>${sqpAncestors(p).length < SQP_MAX_DEPTH ? `<span class="sqp-fadd" role="button" tabindex="0" data-sqp-newfolder="${esc(p)}" title="Make a new folder inside ${esc(p)}" aria-label="Make a new folder inside ${esc(p)}">+</span>` : ""}</div>`;
+        };
+        let h = `<div class="${cls(!cur)}" data-sqp-folder-pick="" role="option">${!cur ? "✓ " : ""}(no folder)</div>`;
+        h += S.folderAdd === "" ? sqpNewRowHtml("", 0) : `<div class="selector-create" role="button" tabindex="0" data-sqp-newfolder="" title="Make a new folder at the top level"><span class="selector-create-plus">+</span><span>New top-level folder</span></div>`;
+        if (q) {
+          const typed = sqpFolderNorm(filter);
+          if (typed && !exists.has(typed) && !sqpFolderProblem(typed)) h += `<div class="selector-create" role="button" tabindex="0" data-sqp-folder-make="${esc(typed)}" title="Use a new folder with this path; it is made when the query is stored"><span class="selector-create-plus">+</span><span>New folder “${esc(typed)}”</span></div>`;
+          const hits = all.filter((f) => f.toLowerCase().includes(q));
+          h += hits.length ? hits.map((f) => row(f, 0, true)).join("") : `<div class="muted" style="padding:6px 8px">No matching folders</div>`;
+        } else {
+          const walk = (parent, depth) => (kids.get(parent) || []).forEach((p) => {
+            h += row(p, depth, false);
+            if (S.folderAdd === p) h += sqpNewRowHtml(p, depth + 1);
+            if (kids.has(p) && S.fOpen.has(p)) walk(p, depth + 1);
+          });
+          walk("", 0);
+          if (!all.length) h += `<div class="muted" style="padding:6px 8px">No folders yet. Use “New top-level folder” to start one.</div>`;
+        }
+        return h;
+      }
+      function sqpFolderListRender() { const el = $("sqpFolderList"); if (el) el.innerHTML = sqpFolderListHtml(_SQP.fFilter); }
+      function sqpOpenFolderMenu(filter = "") {
+        const S = _SQP, menu = $("sqpFolderMenu");
+        if (!menu || !S.m || $("sqpFolder")?.disabled) return;
+        if (!menu.classList.contains("hidden")) return;
+        closeDropdownMenus("sqpFolderMenu");
+        sqpAncestors(S.m.folder).forEach((a) => S.fOpen.add(a));
+        S.fFilter = filter; S.folderAdd = null;
+        menu.innerHTML = `<input id="sqpFolderMenuFilter" class="dropdown-search" data-sqp-ffilter type="text" placeholder="Filter folders" value="${esc(filter)}" autocomplete="off" spellcheck="false"><div id="sqpFolderList"></div>`;
+        sqpFolderListRender();
+        menu.classList.remove("hidden");
+        setTimeout(() => {
+          const f = $("sqpFolderMenuFilter");
+          if (f && document.activeElement?.id !== "sqpFolder") f.focus({ preventScroll: true });
+          const cur = menu.querySelector(".current-selection");
+          if (cur) menu.scrollTop = Math.max(0, cur.offsetTop - (menu.clientHeight - cur.offsetHeight) / 2);
+        }, 0);
+      }
+      function sqpSetFolder(v) {
+        const S = _SQP;
+        S.m.folder = sqpFolderNorm(v);
+        S.touched.folder = true;
+        sqpAncestors(S.m.folder).forEach((a) => S.fOpen.add(a));
+        const input = $("sqpFolder");
+        if (input) input.value = S.m.folder;
+        $("sqpFolderMenu")?.classList.add("hidden");
+        sqpRenderDerived();
+      }
+      // Makes a folder (inside `parent`, or at the top level) and puts the query in it.
+      function sqpMakeFolder(parent, typed) {
+        const S = _SQP, err = $("sqpNewErr");
+        const full = sqpFolderNorm([parent, String(typed || "").replace(/\\/g, "/")].filter(Boolean).join("/"));
+        const problem = !String(typed || "").trim() ? "Type a name for the folder." : sqpFolderProblem(full);
+        if (problem) { if (err) err.textContent = problem; return false; }
+        sqpAncestors(full).forEach((a) => { S.extraFolders.add(a); });
+        sqpSetFolder(full);
+        return true;
+      }
+      async function sqpSave() {
+        const S = _SQP, m = S.m;
+        if (!m || S.busy) return;
+        S.error = "";
+        const problems = sqpProblems(m, { name: true, questions: true });
+        if (problems.length) { S.error = problems[0].msg; sqpRender(); return; }
+        const local = String(m.name || "").trim();
+        const full = sqpFull(m);
+        const catalog = state.ui.storedQueryCatalog || {};
+        const targetExists = Boolean(catalog[full]) && !catalog[full]._demo;
+        const renamed = sqpRenamed();
+        const mode = !S.existing ? "create" : renamed ? S.choice : "same";
+        const pane = sqpPaneQuery();
+        // Saving stores what is in the pane. When the pane has drifted from the text on the server, that is asked about
+        // below, with a way to save only the settings.
+        const drift = Boolean(S.existing) && mode !== "new" && sqpNl(pane) !== sqpNl(S.storedText);
+        let keepText = drift && !String(pane).trim();
+        if (!keepText && !String(pane).trim()) { S.error = "The query pane is empty; there is nothing to store."; sqpRender(); return; }
+        const sameFolder = !renamed || sqpFolderNorm(m.folder) === String((S.orig && S.orig.folder) || "");
+        const server = state.connection.baseUrl || "the server";
+        // Confirm anything that replaces or removes what the server holds.
+        if (mode === "same") {
+          const changed = S.orig ? sqpChangedLabels(S.orig, m) : [];
+          if (drift && !keepText) changed.push("query text, replaced by the query in the pane");
+          const driftNote = drift && !keepText ? `<p><strong>The query in the pane is different from the query text stored on the server.</strong> Overwriting replaces the stored text with what is in the pane. To change only the settings above, keep the stored text.</p>` : "";
+          const buttons = drift && !keepText ? [{ label: "Cancel", value: null }, { label: "Keep the stored text", value: "keep" }, { label: "Overwrite the text too", tone: "danger", value: "replace" }] : [{ label: "Cancel", value: null }, { label: "Overwrite on Stardog", tone: "danger", value: "replace" }];
+          const res = await seModal({ title: drift && !keepText ? "Replace the stored query text?" : "Overwrite the stored query?", bodyHtml: `<p>This replaces what <strong>${esc(server)}</strong> holds for <strong>${esc(full)}</strong>:</p><ul class="se-list">${changed.map((c) => `<li>${esc(c)}</li>`).join("") || "<li>no setting changed</li>"}</ul>${driftNote}`, buttons });
+          if (!res) return;
+          if (res === "keep") keepText = true;
+        } else if (targetExists) {
+          const res = await seModal({ title: "Replace an existing stored query?", bodyHtml: `<p>A stored query named <strong>${esc(full)}</strong> is already on <strong>${esc(server)}</strong>. Storing this replaces it.</p>`, buttons: [{ label: "Cancel", value: null }, { label: "Replace it", tone: "danger", value: true }] });
+          if (!res) return;
+        } else if (mode === "rename" && !sameFolder) {
+          const res = await seModal({ title: "Move the stored query?", bodyHtml: `<p>Stardog cannot move a stored query to another folder. This stores a copy as <strong>${esc(full)}</strong> and then deletes <strong>${esc(S.existing)}</strong>.</p><p class="se-warn-text">Anyone who runs the old name will no longer find it.</p>`, buttons: [{ label: "Cancel", value: null }, { label: "Move it", tone: "danger", value: true }] });
+          if (!res) return;
+        } else if (mode === "rename") {
+          const res = await seModal({ title: "Rename the stored query?", bodyHtml: `<p>Renames <strong>${esc(S.existing)}</strong> to <strong>${esc(full)}</strong> on <strong>${esc(server)}</strong>.</p>`, buttons: [{ label: "Cancel", value: null }, { label: "Rename", value: true }] });
+          if (!res) return;
+        }
+        if (drift && !keepText && mode === "rename") {
+          const res = await seModal({ title: "Replace the stored query text?", bodyHtml: `<p>The query in the pane is different from the query text stored on the server. Saving replaces the stored text with what is in the pane.</p>`, buttons: [{ label: "Cancel", value: null }, { label: "Keep the stored text", value: "keep" }, { label: "Replace the text", tone: "danger", value: "replace" }] });
+          if (!res) return;
+          if (res === "keep") keepText = true;
+        }
+        const text = keepText ? S.storedText : pane;
+        S.busy = true; sqpRenderDerived();
+        const write = async (method, node, ctx) => {
+          const doc = ctx ? { "@context": ctx, "@graph": [node] } : { "@graph": [node] };
+          const r = await requestDetailed({ method, path: storedQueryPaths()[0], body: JSON.stringify(doc), contentType: "application/ld+json", accept: "application/json, text/plain;q=0.9, */*;q=0.8" });
+          if (!r.ok) throw new Error(stardogErrorText(r));
+        };
+        try {
+          const user = state.connection.username || "";
+          if (mode === "same") {
+            const { doc, node } = await sqpFetchRecord(S.existing);
+            await write("PUT", sqpApplyModel(node, m, "system:", text, user), doc["@context"]);
+          } else if (mode === "rename" && sameFolder) {
+            const r = await requestDetailed({ method: "POST", path: storedQueryPaths(S.existing)[0], body: JSON.stringify({ name: local }), contentType: "application/json", accept: "application/json, text/plain;q=0.9, */*;q=0.8" });
+            if (!r.ok) throw new Error(stardogErrorText(r));
+            const { doc, node } = await sqpFetchRecord(full);
+            await write("PUT", sqpApplyModel(node, m, "system:", text, user), doc["@context"]);
+          } else if (mode === "rename") {
+            const { doc, node } = await sqpFetchRecord(S.existing);
+            node["@id"] = "system:Query-" + encodeURIComponent(local);
+            await write(targetExists ? "PUT" : "POST", sqpApplyModel(node, m, "system:", text, user), doc["@context"]);
+            const del = await requestDetailed({ method: "DELETE", path: storedQueryPaths(S.existing)[0], accept: "application/json, text/plain;q=0.9, */*;q=0.8" });
+            if (!del.ok) throw new Error(`The copy “${full}” was stored, but the original “${S.existing}” could not be deleted: ${stardogErrorText(del)}`);
+          } else if (targetExists) {
+            const { doc, node } = await sqpFetchRecord(full);
+            await write("PUT", sqpApplyModel(node, m, "system:", text, user), doc["@context"]);
+          } else {
+            const node = { "@id": SQP_NS + "Query-" + encodeURIComponent(local) };
+            await write("POST", sqpApplyModel(node, m, SQP_NS, text, user), null);
+          }
+          log("publish", "Stored query saved.", { name: full, mode, renamedFrom: renamed ? S.existing : "" });
+          await loadStoredQueryList();
+          state.live.storedQueryName = full;
+          setValue("storedQuerySelect", full);
+          setValue("storedQueryNameInput", full);
+          if (text === pane) { state.ui.lastLoadedSparqlQueryText = state.artifacts.sparqlQuery?.working ?? null; state.ui.lastLoadedSparqlQueryRaw = pane; }
+          if (typeof seRefreshSaveButtons === "function") seRefreshSaveButtons();
+          showStatusToast(`Stored query “${full}” saved.`, "success", 4200);
+          S.busy = false;
+          await sqpLoad();
+        } catch (e) {
+          S.busy = false; S.error = String(e?.message || e);
+          log("error", "Storing the query failed.", { name: full, mode, error: S.error });
+          // A copy-and-delete may have stored the copy before failing; refresh the list so the panel shows the truth.
+          loadStoredQueryList().catch(() => {});
+          sqpRender();
+        }
+      }
+      function initStoreQueryPanel() {
+        if (_SQP.wired) return;
+        const body = $("storeQueryBody");
+        if (!body) return;
+        _SQP.wired = true;
+        body.addEventListener("input", (e) => {
+          const t = e.target, S = _SQP, m = S.m;
+          if (!(t instanceof HTMLElement) || !m) return;
+          if (t.hasAttribute("data-sqp-ffilter")) { S.fFilter = t.value; sqpFolderListRender(); return; }
+          if (t.hasAttribute("data-sqp-newname")) { const err = $("sqpNewErr"); if (err) err.textContent = ""; return; }
+          const key = t.getAttribute("data-sqp");
+          if (key) {
+            m[key] = t.value;
+            S.touched[key] = true;
+            if (key === "folder") {
+              // What is typed here is the folder; the list below narrows to it and offers to make it.
+              if ($("sqpFolderMenu")?.classList.contains("hidden")) sqpOpenFolderMenu(t.value);
+              else { S.fFilter = t.value; const f = $("sqpFolderMenuFilter"); if (f) f.value = t.value; sqpFolderListRender(); }
+            }
+            sqpRenderDerived();
+            return;
+          }
+          const qi = t.getAttribute("data-sqp-q");
+          if (qi != null && m.questions[Number(qi)]) { m.questions[Number(qi)].text = t.value; S.touched.questions = true; sqpRenderDerived(); }
+        });
+        body.addEventListener("change", (e) => {
+          const t = e.target, S = _SQP, m = S.m;
+          if (!(t instanceof HTMLElement) || !m) return;
+          if (t.getAttribute("name") === "sqpChoice") { S.choice = t.value; sqpRenderDerived(); return; }
+          const check = t.getAttribute("data-sqp-check");
+          if (check) {
+            m[check] = t.checked;
+            if (check === "vbOn" && t.checked && !m.questions.length) m.questions.push({ text: "", spot: false });
+            if (check === "reasoning" && t.checked) sqpEnsureSchemas(m.db).then(() => { if (_SQP.m === m) sqpRender(); }).catch(() => {});
+            sqpRender();
+            return;
+          }
+          if (t.id === "sqpFolder") {
+            // A typed folder that is valid joins the list, so it can be chosen again from the tree.
+            const f = sqpFolderNorm(m.folder);
+            if (f && !sqpFolderProblem(f)) sqpAncestors(f).forEach((a) => S.extraFolders.add(a));
+            return;
+          }
+          if (t.getAttribute("data-sqp") === "db") {
+            m.db = t.value;
+            if (!m.db) { m.vbOn = false; m.trigOn = false; }
+            sqpRender();
+            if (m.db && m.reasoning) sqpEnsureSchemas(m.db).then(() => { if (_SQP.m === m) sqpRender(); }).catch(() => {});
+          }
+        });
+        body.addEventListener("focusout", (e) => { if (e.target?.id === "sqpName") { _SQP.touched.name = true; sqpRenderDerived(); } });
+        body.addEventListener("click", (e) => {
+          const t = e.target instanceof Element ? e.target : null, S = _SQP;
+          if (!t || !S.m) return;
+          // Folder list: caret, +, the new-folder row and a row to pick. These stop here so the page's own list-menu
+          // click handler never sees them.
+          if (t.closest("[data-sqp-addr]")) { S.addrView = !S.addrView; sqpRender(); return; }
+          const inFolder = t.closest("#sqpFolderMenu");
+          if (inFolder) {
+            e.stopPropagation();
+            const tog = t.closest("[data-sqp-ftoggle]");
+            if (tog) { const p = tog.getAttribute("data-sqp-ftoggle"); if (S.fOpen.has(p)) S.fOpen.delete(p); else S.fOpen.add(p); sqpFolderListRender(); return; }
+            const addBtn = t.closest("[data-sqp-newfolder]");
+            if (addBtn) {
+              const parent = addBtn.getAttribute("data-sqp-newfolder");
+              S.folderAdd = parent; if (parent) S.fOpen.add(parent);
+              sqpFolderListRender();
+              $("sqpFolderList")?.querySelector("[data-sqp-newname]")?.focus();
+              return;
+            }
+            const make = t.closest("[data-sqp-folder-make]");
+            if (make) { sqpMakeFolder("", make.getAttribute("data-sqp-folder-make")); return; }
+            const ok = t.closest("[data-sqp-newok]");
+            if (ok) { const inp = $("sqpFolderList")?.querySelector("[data-sqp-newname]"); sqpMakeFolder(ok.getAttribute("data-sqp-newok"), inp ? inp.value : ""); return; }
+            if (t.closest("[data-sqp-newcancel]")) { S.folderAdd = null; sqpFolderListRender(); return; }
+            const pick = t.closest("[data-sqp-folder-pick]");
+            if (pick) { sqpSetFolder(pick.getAttribute("data-sqp-folder-pick")); return; }
+            return;
+          }
+          if (t.id === "sqpFolder") { sqpOpenFolderMenu(""); return; }
+          if (t.id === "sqpSchema") {
+            const input = $("sqpSchema");
+            if (!input || input.disabled) return;
+            sqpEnsureSchemas(S.m.db).then(() => { if (_SQP.m && $("sqpSchemaMenu") && $("sqpSchemaMenu").classList.contains("hidden")) { closeDropdownMenus("sqpSchemaMenu"); openSelectorMenu("sqpSchemaMenu", sqpSchemaOptions(), "", S.m.schema || "__default__"); } }).catch(() => {});
+            return;
+          }
+          const star = t.closest("[data-sqp-star]");
+          if (star) { const q = S.m.questions[Number(star.getAttribute("data-sqp-star"))]; if (q) { q.spot = !q.spot; sqpRender(); } return; }
+          const del = t.closest("[data-sqp-qdel]");
+          if (del) { S.m.questions.splice(Number(del.getAttribute("data-sqp-qdel")), 1); sqpRender(); return; }
+          if (t.closest("[data-sqp-qadd]")) { S.m.questions.push({ text: "", spot: false }); sqpRender(); body.querySelector(`[data-sqp-q="${S.m.questions.length - 1}"]`)?.focus(); return; }
+          if (t.closest("[data-sqp-who]")) { sqpScanWho(); return; }
+          if (t.closest("[data-sqp-who-cancel]")) { S.who?.ctl?.abort(); return; }
+          if (t.closest("[data-sqp-close]")) { $("storeQueryPanel")?.classList.add("hidden"); return; }
+          if (t.closest("[data-sqp-save]")) { sqpSave().catch(handleError); return; }
+        });
+        body.addEventListener("keydown", (e) => {
+          const t = e.target, S = _SQP;
+          if (!(t instanceof HTMLElement) || !S.m) return;
+          if (t.hasAttribute("data-sqp-newname")) {
+            if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); sqpMakeFolder(t.getAttribute("data-sqp-newname"), t.value); }
+            else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); S.folderAdd = null; sqpFolderListRender(); }
+            return;
+          }
+          if (t.hasAttribute("data-sqp-ffilter") && e.key === "Enter") {
+            e.preventDefault();
+            const make = $("sqpFolderList")?.querySelector("[data-sqp-folder-make]");
+            const first = $("sqpFolderList")?.querySelectorAll("[data-sqp-folder-pick]");
+            if (make) sqpMakeFolder("", make.getAttribute("data-sqp-folder-make"));
+            else if (first && first.length === 2) sqpSetFolder(first[1].getAttribute("data-sqp-folder-pick"));
+            return;
+          }
+          if (t.id === "sqpFolder" && (e.key === "ArrowDown" || (e.key === "Enter" && $("sqpFolderMenu")?.classList.contains("hidden")))) { e.preventDefault(); sqpOpenFolderMenu(""); return; }
+          if ((t.id === "sqpSchema") && (e.key === "Enter" || e.key === " " || e.key === "ArrowDown")) { e.preventDefault(); t.click(); }
+        });
+      }
+
+      // ── Open Queries panel ─────────────────────────────────────────────────
+      // A list of query workspaces kept in memory (like the compare history, gone when the page closes). The query
+      // in the pane is always kept: a stored query gets a row of its own, an edited version of it a child row with
+      // the time it was last edited, and a query that is not stored a row of its own. Opening a row puts that query
+      // back in the pane and refreshes its mappings, keys and analysis. A note on a row is shared with the Compare
+      // bar: it is the note for the version being worked on, and it is added to any step already recorded for that
+      // exact query text that has no note yet.
+      const _OQ = { entries: [], currentId: "", curEditId: "", seq: 0, noteOpenId: "", wired: false, timer: 0, busy: false };
+
+      const oqNorm = (s) => String(s || "").replace(/\r\n?/g, "\n").trim();
+      // The stored query whose text is in the pane. This is the name it was loaded under, not the box's current
+      // value, which already shows the next query while that one is still being loaded.
+      function oqPaneName() {
+        const name = String(state.live.storedQueryName || "").trim();
+        const entry = name ? (state.ui.storedQueryCatalog || {})[name] : null;
+        return entry && !entry._demo ? name : "";
+      }
+      function oqPaneText() {
+        const ed = document.querySelector('[data-artifact-editor="sparqlQuery"]');
+        if (ed && state.artifacts.sparqlQuery) state.artifacts.sparqlQuery.working = ed.value;
+        return state.artifacts.sparqlQuery?.working || "";
+      }
+      function oqSettings() {
+        return { db: selectedDatabase() || "", reasoning: Boolean($("reasoningToggle")?.checked), schema: String($("reasoningSchemaSelect")?.value || ""), contexts: [...(state.ui.selectedContexts || [])] };
+      }
+      function oqById(id) { return _OQ.entries.find((e) => e.id === id) || null; }
+      function oqNew(fields) {
+        const e = { id: "oq" + (++_OQ.seq), note: "", noteAt: 0, createdAt: Date.now(), updatedAt: Date.now(), ...fields };
+        _OQ.entries.push(e);
+        return e;
+      }
+      function oqTitle(e) {
+        if (e.kind === "stored" || e.kind === "edit") return e.name;
+        const line = String(e.text || "").split("\n").map((l) => l.trim()).find((l) => l && !l.startsWith("#"));
+        return line ? (line.length > 56 ? line.slice(0, 56) + "…" : line) : "New query";
+      }
+      // Keeps what the pane holds: runs when the panel opens, before another query is loaded, and shortly after typing.
+      function oqSyncCurrent() {
+        if (!state.artifacts.sparqlQuery) return null;
+        const text = oqPaneText();
+        const name = oqPaneName();
+        const cfg = oqSettings();
+        const now = Date.now();
+        let cur = null;
+        if (name) {
+          let base = _OQ.entries.find((e) => e.kind === "stored" && e.name === name);
+          if (!base) base = oqNew({ kind: "stored", name });
+          const loaded = state.ui.lastLoadedSparqlQueryText;
+          const catText = (state.ui.storedQueryCatalog || {})[name]?.queryText;
+          const edited = loaded != null ? text !== loaded : oqNorm(text) !== oqNorm(catText);
+          if (!edited) {
+            base.loadedText = text;
+            _OQ.curEditId = "";
+            cur = base;
+          } else {
+            let ed = _OQ.curEditId ? oqById(_OQ.curEditId) : null;
+            if (!ed || ed.kind !== "edit" || ed.name !== name) ed = _OQ.entries.find((e) => e.kind === "edit" && e.name === name && e.text === text) || null;
+            if (!ed) ed = oqNew({ kind: "edit", name, parent: base.id, text, ...cfg });
+            if (ed.text !== text) { ed.text = text; ed.updatedAt = now; }
+            Object.assign(ed, cfg);
+            _OQ.curEditId = ed.id;
+            cur = ed;
+          }
+        } else {
+          let ad = _OQ.currentId ? oqById(_OQ.currentId) : null;
+          if (!ad || ad.kind !== "adhoc") ad = null;
+          // A query that is empty is not kept: it came from adding a query and was never typed into.
+          if (ad && !text.trim() && !ad.note) { _OQ.entries = _OQ.entries.filter((x) => x !== ad); ad = null; }
+          else if (!ad && text.trim()) ad = _OQ.entries.find((e) => e.kind === "adhoc" && e.text === text) || oqNew({ kind: "adhoc", text, ...cfg });
+          if (ad) {
+            if (ad.text !== text) { ad.text = text; ad.updatedAt = now; }
+            Object.assign(ad, cfg);
+            cur = ad;
+          }
+        }
+        if (cur) {
+          _OQ.currentId = cur.id;
+          // A note written in the Compare bar for this version since the row's own note was last set comes over.
+          const d = seDraftNote(), dt = String(d.text || "").trim();
+          if (dt && d.at > (cur.noteAt || 0) && dt !== cur.note) { cur.note = dt; cur.noteAt = d.at; }
+        } else _OQ.currentId = "";
+        return cur;
+      }
+      function oqScheduleSync() {
+        clearTimeout(_OQ.timer);
+        _OQ.timer = setTimeout(() => { try { oqSyncCurrent(); if (!$("openQueriesPanel")?.classList.contains("hidden")) oqRender(); } catch (e) { /* the list is a convenience; never block typing */ } }, 800);
+      }
+      // The query text a row stands for, as the Compare bar's steps hold it.
+      function oqEntryText(e) { return e.kind === "stored" ? (e.loadedText != null ? e.loadedText : "") : e.text || ""; }
+      // Notes: the row's note is the one kept; recorded steps in this app that hold the same query text and have no
+      // note take it, and a recorded step's note comes over to a row that has none.
+      function oqLocalSteps() { return seState().localHistory?.steps || []; }
+      function oqAdoptStepNotes() {
+        _OQ.entries.forEach((e) => {
+          if (e.note) return;
+          const key = oqNorm(oqEntryText(e));
+          if (!key) return;
+          const s = oqLocalSteps().find((x) => x.userNote && x.texts && x.texts.sparqlQuery != null && oqNorm(x.texts.sparqlQuery) === key);
+          if (s) { e.note = s.userNote; e.noteAt = s.noteAt || Date.now(); }
+        });
+      }
+      function oqSetNote(e, text) {
+        e.note = String(text || "").trim();
+        e.noteAt = Date.now();
+        const st = seState();
+        if (e.id === _OQ.currentId) {
+          st.draftNote = { text: e.note, at: e.noteAt };
+          seNoteButtonState();
+          if (st.noteTarget === "draft" && !$("versionNotePanel")?.classList.contains("hidden")) seRenderNotePanel();
+        }
+        const key = oqNorm(oqEntryText(e));
+        if (e.note && key) {
+          oqLocalSteps().forEach((s) => {
+            if (s.userNote || !s.texts || s.texts.sparqlQuery == null || oqNorm(s.texts.sparqlQuery) !== key) return;
+            s.userNote = e.note; s.noteAt = e.noteAt;
+            const ts = st.timeline?.steps?.find((x) => x.iri === s.iri);
+            if (ts) ts.userNote = e.note;
+          });
+          if (st.drawer?.view === "timeline" && st.drawer.size !== "collapsed") { try { seRenderDrawer(); } catch (err) { /* drawer not drawn */ } }
+        }
+      }
+      function oqTime(ts) {
+        if (!ts) return "";
+        const d = new Date(ts), n = new Date();
+        const t = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        if (d.toDateString() === n.toDateString()) return `today ${t}`;
+        const y = new Date(n); y.setDate(n.getDate() - 1);
+        if (d.toDateString() === y.toDateString()) return `yesterday ${t}`;
+        return `${d.toLocaleDateString([], { month: "short", day: "numeric" })} ${t}`;
+      }
+      const OQ_NOTE_SVG = `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h10v8.5l-3 3H3z"/><path d="M10 14v-3h3"/><path d="M5.5 6h5M5.5 8.5h3"/></svg>`;
+      function oqRowHtml(e, { child = false, openNow = false, top = false } = {}) {
+        const title = oqTitle(e);
+        const bits = [];
+        if (e.kind === "edit") bits.push(`edited ${oqTime(e.updatedAt)}`);
+        else if (e.kind === "adhoc") bits.push(`last edited ${oqTime(e.updatedAt)}`);
+        if (e.db) bits.push(e.db);
+        const noteLine = e.note ? `<div class="oq-notetext" title="${esc(e.note)}">${esc(e.note.split("\n")[0])}</div>` : "";
+        const badge = e.kind === "edit" ? `<span class="oq-badge">edited</span>` : e.kind === "stored" ? `<span class="oq-badge oq-stored">stored</span>` : "";
+        const remove = top ? "" : `<button type="button" class="oq-x" data-oq-remove="${esc(e.id)}" title="${e.kind === "stored" ? "Take this stored query and its edited versions off this list" : "Take this off the list"}" aria-label="Remove from the list">×</button>`;
+        const editor = _OQ.noteOpenId === e.id ? `<div class="oq-noteedit"><textarea data-oq-note-text="${esc(e.id)}" rows="3" placeholder="A nickname, or what you are trying to find out with this version">${esc(e.note)}</textarea><div class="oq-noteactions"><span class="oq-hint">Also the note for this version in the Compare bar.</span><button type="button" class="secondary" data-oq-note-cancel>Cancel</button>${e.note ? `<button type="button" class="secondary" data-oq-note-clear="${esc(e.id)}">Clear</button>` : ""}<button type="button" data-oq-note-save="${esc(e.id)}">Save note</button></div></div>` : "";
+        return `<div class="oq-item${child ? " oq-child" : ""}${top ? " oq-top" : ""}"><div class="oq-row${openNow ? " is-open" : ""}" data-oq-open="${esc(e.id)}" role="button" tabindex="0" title="${top ? "Open in the query pane now" : "Put this query in the query pane"}"><div class="oq-main"><div class="oq-title">${esc(title)}${badge}${openNow && !top ? `<span class="oq-badge oq-now">open now</span>` : ""}</div>${bits.length ? `<div class="oq-sub">${esc(bits.join(" · "))}</div>` : ""}${noteLine}</div><button type="button" class="secondary icon-btn oq-notebtn${e.note ? " is-on" : ""}" data-oq-note="${esc(e.id)}" title="${e.note ? "Edit the note on this query" : "Add a note to this query"}" aria-label="Note">${OQ_NOTE_SVG}</button>${remove}</div>${editor}</div>`;
+      }
+      function oqRender() {
+        const cur = $("oqCurrent"), list = $("oqList");
+        if (!cur || !list) return;
+        const current = oqById(_OQ.currentId);
+        cur.innerHTML = current ? oqRowHtml(current, { top: true }) : `<div class="oq-empty">The query pane is empty.</div>`;
+        const parentOf = (e) => (e.kind === "edit" ? oqById(e.parent) : null);
+        const rows = [];
+        _OQ.entries.forEach((e) => {
+          if (e.kind === "edit") return;
+          const kids = _OQ.entries.filter((k) => k.kind === "edit" && k.parent === e.id && k.id !== _OQ.currentId).sort((a, b) => b.updatedAt - a.updatedAt);
+          const isCurrentParent = (current && (current.id === e.id || (parentOf(current) && parentOf(current).id === e.id)));
+          if (e.id === _OQ.currentId && !kids.length) return;
+          rows.push(oqRowHtml(e, { openNow: Boolean(isCurrentParent) }));
+          kids.forEach((k) => rows.push(oqRowHtml(k, { child: true })));
+        });
+        list.innerHTML = rows.length ? rows.join("") : `<div class="oq-empty">Nothing else yet. Queries you open, and versions you edit, are kept here.</div>`;
+        const ta = document.querySelector("[data-oq-note-text]");
+        if (ta && !ta._oqFocused) { ta._oqFocused = true; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+      }
+      async function oqFreshStored(name) {
+        // Read the stored query as it is on the server now, so opening it shows the server's version.
+        try {
+          const { node } = await sqpFetchRecord(name);
+          const cat = state.ui.storedQueryCatalog || {};
+          const entry = cat[name];
+          if (entry) {
+            const m = sqpModelFromNode(node);
+            entry.queryText = String(sqpGet(node, "queryString")[0] ?? entry.queryText ?? "");
+            entry.database = m.db; entry.reasoning = m.reasoning; entry.description = m.description;
+            entry.metadata = { ...(entry.metadata || {}), database: m.db, reasoning: m.reasoning, schema: m.schema };
+          }
+        } catch (e) { log("retrieve", "Open queries: the stored query could not be re-read; the listed copy is used.", { name, message: String(e?.message || e) }); }
+      }
+      async function oqApplySettings(e) {
+        if (e.db != null && e.db !== (selectedDatabase() || "")) { setValue("queryDatabaseSelect", e.db); syncConnection(); await refreshDatabaseContext(); }
+        if ($("reasoningToggle") && e.reasoning != null) $("reasoningToggle").checked = Boolean(e.reasoning);
+        if (e.schema != null && e.schema !== "") setValue("reasoningSchemaSelect", e.schema);
+        if (Array.isArray(e.contexts)) { state.ui.selectedContexts = [...e.contexts]; renderContextMenu(Array.from(new Set([...(state.ui.availableContexts || []), ...e.contexts]))); }
+      }
+      async function oqOpen(id) {
+        const e = oqById(id);
+        if (!e || _OQ.busy) return;
+        oqSyncCurrent();
+        $("openQueriesPanel")?.classList.add("hidden");
+        _OQ.busy = true;
+        try {
+          if (e.kind === "stored" || e.kind === "edit") {
+            const name = e.name;
+            if (!(state.ui.storedQueryCatalog || {})[name]) throw new Error(`The stored query “${name}” is no longer on this server's list.`);
+            await oqFreshStored(name);
+            setValue("storedQuerySelect", name);
+            await loadSelectedStoredQuery();
+            _OQ.curEditId = e.kind === "edit" ? e.id : "";
+            if (e.kind === "edit") {
+              await oqApplySettings(e);
+              seSetEditorText("sparqlQuery", e.text);
+              await refreshQueryAsWritten();
+            }
+          } else {
+            setValue("storedQuerySelect", ""); state.live.storedQueryName = ""; setValue("storedQueryNameInput", "");
+            state.ui.lastLoadedSparqlQueryText = null; state.ui.lastLoadedSparqlQueryRaw = null;
+            _OQ.curEditId = "";
+            clearDerivedArtifacts();
+            await oqApplySettings(e);
+            seSetEditorText("sparqlQuery", e.text);
+            await refreshQueryAsWritten();
+          }
+          _OQ.currentId = e.id;
+          if (e.note) { const st = seState(); st.draftNote = { text: e.note, at: e.noteAt || Date.now() }; seNoteButtonState(); }
+        } catch (err) { handleError(err); }
+        finally { _OQ.busy = false; }
+      }
+      function oqAdd() {
+        if (_OQ.busy) return;
+        oqSyncCurrent();
+        $("openQueriesPanel")?.classList.add("hidden");
+        // A blank pane is already a new query tab: adding another changes nothing and leaves nothing in the list.
+        const blank = !oqPaneName() && !oqPaneText().trim();
+        if (!blank) {
+          setValue("storedQuerySelect", ""); state.live.storedQueryName = ""; setValue("storedQueryNameInput", "");
+          state.ui.lastLoadedSparqlQueryText = null; state.ui.lastLoadedSparqlQueryRaw = null;
+          _OQ.curEditId = ""; _OQ.currentId = "";
+          seSetEditorText("sparqlQuery", "");
+          clearDerivedArtifacts();
+          seState().draftNote = { text: "", at: 0 }; seNoteButtonState();
+        }
+        document.querySelector('[data-artifact-editor="sparqlQuery"]')?.focus();
+      }
+      function toggleOpenQueriesPanel(forceOpen) {
+        const panel = $("openQueriesPanel");
+        if (!panel) return;
+        const opening = forceOpen === true ? true : panel.classList.contains("hidden");
+        if (!opening) { panel.classList.add("hidden"); return; }
+        oqSyncCurrent();
+        oqAdoptStepNotes();
+        _OQ.noteOpenId = "";
+        oqRender();
+        panel.classList.remove("hidden");
+        if (!applyStoredPanelPosition("openQueriesPanel")) positionPanelNearCenter("openQueriesPanel", "openQueriesBtn");
+      }
+      function initOpenQueriesPanel() {
+        if (_OQ.wired) return;
+        const panel = $("openQueriesPanel");
+        if (!panel) return;
+        _OQ.wired = true;
+        // A pane edit keeps its row up to date; this listens for the same input events the editor already raises.
+        document.addEventListener("input", (e) => { if (e.target instanceof HTMLTextAreaElement && e.target.getAttribute("data-artifact-editor") === "sparqlQuery") oqScheduleSync(); });
+        panel.addEventListener("click", (e) => {
+          const t = e.target instanceof Element ? e.target : null;
+          if (!t) return;
+          if (t.closest("#oqAddBtn")) { oqAdd(); return; }
+          const noteSave = t.closest("[data-oq-note-save]");
+          if (noteSave) { const ent = oqById(noteSave.getAttribute("data-oq-note-save")); const ta = panel.querySelector("[data-oq-note-text]"); if (ent && ta) oqSetNote(ent, ta.value); _OQ.noteOpenId = ""; oqRender(); return; }
+          const noteClear = t.closest("[data-oq-note-clear]");
+          if (noteClear) { const ent = oqById(noteClear.getAttribute("data-oq-note-clear")); if (ent) oqSetNote(ent, ""); _OQ.noteOpenId = ""; oqRender(); return; }
+          if (t.closest("[data-oq-note-cancel]")) { _OQ.noteOpenId = ""; oqRender(); return; }
+          const noteBtn = t.closest("[data-oq-note]");
+          if (noteBtn) { const id = noteBtn.getAttribute("data-oq-note"); _OQ.noteOpenId = _OQ.noteOpenId === id ? "" : id; oqRender(); return; }
+          const rm = t.closest("[data-oq-remove]");
+          if (rm) {
+            const id = rm.getAttribute("data-oq-remove"), ent = oqById(id);
+            if (ent) _OQ.entries = _OQ.entries.filter((x) => x.id !== id && x.parent !== id);
+            if (_OQ.noteOpenId === id) _OQ.noteOpenId = "";
+            oqRender();
+            return;
+          }
+          if (t.closest(".oq-noteedit")) return;
+          const row = t.closest("[data-oq-open]");
+          if (row) { const id = row.getAttribute("data-oq-open"); if (row.closest(".oq-top")) panel.classList.add("hidden"); else oqOpen(id); }
+        });
+        panel.addEventListener("keydown", (e) => {
+          const row = e.target instanceof Element ? e.target.closest("[data-oq-open]") : null;
+          if (row && e.target === row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); row.click(); }
+        });
+      }
+
+      // ── Save and load a session ────────────────────────────────────────────
+      // A session file holds the work in progress: the query as edited, every pane, the Open queries list with its
+      // notes, and which server, database, contexts and reasoning it was using. It never holds a password or token.
+      // Loading puts it all back in this page; the plan and analysis shown are the saved ones until a refresh, so it
+      // works without a connection.
+      const SESSION_FORMAT = "qpide-session", SESSION_VERSION = 1;
+      function sessionBuild() {
+        const ed = document.querySelector('[data-artifact-editor="sparqlQuery"]');
+        if (ed && state.artifacts.sparqlQuery) state.artifacts.sparqlQuery.working = ed.value;
+        try { oqSyncCurrent(); } catch (e) { /* the list is a convenience */ }
+        const artifacts = {};
+        Object.keys(META).forEach((k) => { const a = state.artifacts[k]; artifacts[k] = { name: a.name, original: a.original, working: a.working, candidate: a.candidate, notes: (a.notes || []).slice(-20) }; });
+        const note = seDraftNote();
+        return {
+          format: SESSION_FORMAT, version: SESSION_VERSION, appVersion: APP_VERSION, savedAt: new Date().toISOString(),
+          server: { baseUrl: state.connection.baseUrl || "", authMode: state.connection.authMode || "basic", username: state.connection.authMode === "basic" ? state.connection.username || "" : "", database: selectedDatabase() || "" },
+          query: { storedName: state.live.storedQueryName || "", loadedText: state.ui.lastLoadedSparqlQueryText ?? null, loadedRaw: state.ui.lastLoadedSparqlQueryRaw ?? null, reasoning: Boolean($("reasoningToggle")?.checked), schema: String($("reasoningSchemaSelect")?.value || ""), contexts: [...(state.ui.selectedContexts || [])] },
+          live: { virtualGraphName: state.live.virtualGraphName || "", dataSourceName: state.live.dataSourceName || "", selectedDataSources: [...(state.live.selectedDataSources || [])], graphIri: state.live.graphIri || "" },
+          artifacts,
+          panes: { current: state.currentArtifact, mappingTextsByVg: clone(state.ui.mappingTextsByVg || {}), selectedMappingVgs: [...(state.ui.selectedMappingVgs || [])], lastPlanWasProfile: Boolean(state.ui.lastPlanWasProfile) },
+          openQueries: { entries: clone(_OQ.entries), currentId: _OQ.currentId, curEditId: _OQ.curEditId, seq: _OQ.seq },
+          note: { text: note.text || "", at: note.at || 0 }
+        };
+      }
+      // Reads a session file's text. Returns { session } or { error } in words for the person.
+      function sessionParse(text) {
+        let s;
+        try { s = JSON.parse(String(text)); } catch (e) { return { error: "That file is not a saved session (it could not be read as JSON)." }; }
+        if (!s || s.format !== SESSION_FORMAT) return { error: "That file is not a saved session. Use a file made by Save session." };
+        if (!(Number(s.version) >= 1) || Number(s.version) > SESSION_VERSION) return { error: "That session was saved by a newer version of this app than this one, so it cannot be loaded here." };
+        if (!s.artifacts || typeof s.artifacts !== "object") return { error: "That session file has no panes in it." };
+        return { session: s };
+      }
+      function sessionDefaultName() { return `query-plan-session-${timestampSlug()}.json`; }
+      function saveSession() {
+        const t0 = performance.now();
+        const session = sessionBuild();
+        const text = JSON.stringify(session);
+        const name = sessionDefaultName();
+        download(new Blob([text], { type: "application/json" }), name);
+        const ms = Math.round(performance.now() - t0);
+        log("export", "Session saved.", { fileName: name, bytes: text.length, ms, openQueries: session.openQueries.entries.length });
+        showStatusToast(`Session saved as ${name} (${text.length > 1048576 ? (text.length / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(text.length / 1024)) + " KB"}). Load session puts it all back.`, "success", 5200);
+        return { name, bytes: text.length, ms };
+      }
+      async function sessionApply(s) {
+        // Panes
+        Object.keys(META).forEach((k) => {
+          const src = s.artifacts[k], a = state.artifacts[k];
+          if (src && typeof src === "object") { a.name = src.name || a.name; a.original = String(src.original ?? ""); a.working = String(src.working ?? ""); a.candidate = String(src.candidate ?? ""); a.notes = Array.isArray(src.notes) ? src.notes.map(String) : []; }
+          else clearArtifact(k);
+        });
+        const q = s.query || {}, live = s.live || {}, panes = s.panes || {};
+        state.live = { ...state.live, virtualGraphName: String(live.virtualGraphName || ""), dataSourceName: String(live.dataSourceName || ""), selectedDataSources: Array.isArray(live.selectedDataSources) ? live.selectedDataSources.map(String) : [], graphIri: String(live.graphIri || ""), storedQueryName: String(q.storedName || "") };
+        state.ui.mappingTextsByVg = panes.mappingTextsByVg && typeof panes.mappingTextsByVg === "object" ? panes.mappingTextsByVg : {};
+        state.ui.selectedMappingVgs = Array.isArray(panes.selectedMappingVgs) ? panes.selectedMappingVgs.map(String) : [];
+        state.ui.lastPlanWasProfile = Boolean(panes.lastPlanWasProfile);
+        state.ui.lastLoadedSparqlQueryText = typeof q.loadedText === "string" ? q.loadedText : null;
+        state.ui.lastLoadedSparqlQueryRaw = typeof q.loadedRaw === "string" ? q.loadedRaw : null;
+        state.ui.selectedContexts = Array.isArray(q.contexts) ? q.contexts.map(String) : [];
+        state.ui.fromLockedContexts = [];
+        state.currentArtifact = META[panes.current] ? panes.current : "sparqlQuery";
+        resetAnalysisFindingState();
+        // Open queries list and the note being written for this version
+        const oq = s.openQueries || {};
+        // Only well-formed rows are taken in, so a damaged or hand-edited file cannot break the list.
+        _OQ.entries = (Array.isArray(oq.entries) ? oq.entries : []).filter((e) => e && typeof e === "object" && e.id && ["stored", "edit", "adhoc"].includes(e.kind)).map((e) => ({ ...e, id: String(e.id), text: e.text == null ? "" : String(e.text), note: e.note == null ? "" : String(e.note) }));
+        _OQ.currentId = String(oq.currentId || ""); _OQ.curEditId = String(oq.curEditId || ""); _OQ.seq = Math.max(Number(oq.seq) || 0, ..._OQ.entries.map((e) => Number(String(e.id).replace(/\D/g, "")) || 0));
+        _OQ.noteOpenId = "";
+        seState().draftNote = { text: String(s.note?.text || ""), at: Number(s.note?.at) || 0 };
+        seNoteButtonState();
+        // Widgets
+        setValue("storedQuerySelect", state.live.storedQueryName);
+        setValue("storedQueryNameInput", state.live.storedQueryName);
+        if ($("reasoningToggle")) $("reasoningToggle").checked = Boolean(q.reasoning);
+        const server = s.server || {};
+        if (!state.connection.baseUrl && server.baseUrl) {
+          setValue("baseUrlInput", server.baseUrl);
+          if (server.authMode && $("authModeInput")) setValue("authModeInput", server.authMode);
+          if (server.username) setValue("usernameInput", server.username);
+        }
+        syncConnection();
+        if (server.database) setValue("queryDatabaseSelect", server.database);
+        const connected = Boolean(state.connection.baseUrl) && Boolean(server.database) && (state.ui.availableDatabases || []).includes(server.database);
+        renderEditor(); renderArtifacts(); renderAfterArtifactReset();
+        if ((state.artifacts.queryPlan.working || "").trim()) refreshPlanEditorFromInput();
+        renderProvenance();
+        renderContextMenu(Array.from(new Set([...(state.ui.availableContexts || []), ...state.ui.selectedContexts])));
+        if (connected) {
+          try {
+            await refreshDatabaseContext();
+            await fetchAvailableContexts();
+            if (q.schema) setValue("reasoningSchemaSelect", q.schema);
+            state.ui.selectedContexts = Array.isArray(q.contexts) ? q.contexts.map(String) : [];
+            renderContextMenu(Array.from(new Set([...(state.ui.availableContexts || []), ...state.ui.selectedContexts])));
+          } catch (e) { log("retrieve", "Session: the database's settings could not be refreshed.", { message: String(e?.message || e) }); }
+        }
+        refreshQueryControls();
+        updateConnectionUi();
+        try { await runStaticAnalysis({ initiatedBy: "session-load" }); } catch (e) { /* analysis reruns on the next edit */ }
+        return { connected };
+      }
+      async function loadSessionFile(file) {
+        const parsed = sessionParse(await file.text());
+        if (parsed.error) { showStatusToast(parsed.error, "error", 6000); return null; }
+        const s = parsed.session;
+        const hasWork = Boolean(oqPaneText().trim()) || _OQ.entries.length > 0;
+        if (hasWork) {
+          const when = s.savedAt ? new Date(s.savedAt).toLocaleString() : "an earlier time";
+          const res = await seModal({ title: "Load this session?", bodyHtml: `<p>This replaces the query, the panes and the Open queries list in this page with what was saved in <strong>${esc(file.name)}</strong> (saved ${esc(when)}).</p><p class="se-warn-text">Anything here that you have not saved as a session will be lost.</p>`, buttons: [{ label: "Cancel", value: null }, { label: "Load session", value: true }] });
+          if (!res) return null;
+        }
+        showStatusToast("Loading the session…", "info", 3000);
+        const t0 = performance.now();
+        const r = await sessionApply(s);
+        log("import", "Session loaded.", { fileName: file.name, ms: Math.round(performance.now() - t0), openQueries: _OQ.entries.length });
+        const server = s.server || {};
+        const other = server.baseUrl && state.connection.baseUrl && server.baseUrl !== state.connection.baseUrl;
+        showStatusToast(`Session loaded. ${!state.connection.baseUrl ? `It was saved against ${server.baseUrl || "a server"}; connect to continue with fresh plans.` : other ? `It was saved against ${server.baseUrl}; you are connected to another server.` : r.connected ? "" : server.database ? `Its database, ${server.database}, is not available on this connection.` : ""}`.trim(), "success", 6500);
+        return s;
       }
 
       // ── Demo mode ──────────────────────────────────────────────────────────
@@ -43494,7 +45008,10 @@ acme:temperature rdfs:range xsd:string .`
           $("connection").classList.add("hidden");
           return;
         }
-        clearPlanOutput();
+        // Keep what the pane holds (with any edits) in the Open queries list before another query replaces it.
+        try { oqSyncCurrent(); } catch (e) { /* the list never blocks loading */ }
+        // Another query: nothing of the previous one (plan, mappings, keys, model, findings, contexts) stays on screen.
+        clearDerivedArtifacts({ keepContexts: value === state.live.storedQueryName });
         setValue("storedQueryNameInput", value);
         syncConnection();
         // A plan fetch is coming (when a DB is selected). Mark it expected *before* the awaited
@@ -43853,6 +45370,7 @@ acme:temperature rdfs:range xsd:string .`
           state.ui.connectionRetryReady = true;
           state.ui.availableDatabases = [];
           state.ui.availableContexts = [];
+          state.ui.graphAliases = {};
           setValue("storedQuerySelect", "");
           refreshQueryControls();
           updateConnectionUi();
@@ -43929,6 +45447,7 @@ acme:temperature rdfs:range xsd:string .`
         state.ui.oidcProviders = normalizeOidcProviders({});
         state.ui.availableDatabases = [];
         state.ui.availableContexts = [];
+        state.ui.graphAliases = {};
         clearConnectionFieldAttention();
         updateConnectionProfileUi();
         setValue("usernameInput", "");
@@ -44855,6 +46374,8 @@ acme:temperature rdfs:range xsd:string .`
           ["restorePanel", "Restore Earlier State"],
           ["debugAnalyticsPanel", "Debug Analytics"],
           ["versionNotePanel", "Version note"],
+          ["storeQueryPanel", "Store query"],
+          ["openQueriesPanel", "Open queries"],
           ["logPanel", "Log"],
           ["apiPanel", "API"],
           ["validationSqlPanel", "Validation SQL"],
@@ -47261,6 +48782,260 @@ functional.dependency.sets|m|none|||Functional dependencies between columns (Sta
       document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeMappingToMenu(); });
       document.addEventListener("scroll", (ev) => { if (!(ev.target instanceof Element && ev.target.closest("#mappingToCtxMenu"))) closeMappingToMenu(); }, true);
       // ── End copy TO as SELECT ────────────────────────────────────────────────────
+
+      // ── Query pane right-click: Stored Query Service call, Make OPTIONAL ─────────────
+      // Everything below reads the query text with comments, strings and IRIs blanked out (same length, so an index in
+      // the blanked text is an index in the real text).
+      function sparqlMask(text) {
+        let out = "", i = 0;
+        while (i < text.length) {
+          const ch = text[i];
+          if (ch === "#") { let j = i; while (j < text.length && text[j] !== "\n") j++; out += " ".repeat(j - i); i = j; continue; }
+          if ((ch === "<" && _looksLikeIriRefStart(text, i)) || ch === "\"" || ch === "'") {
+            const end = Math.max(i + 1, _sqPrettyScanTerm(text, i).end);
+            out += ch + "_".repeat(end - i - 1); i = end; continue;
+          }
+          out += ch; i++;
+        }
+        return out;
+      }
+      // Every variable the query mentions, in order of first appearance.
+      function sparqlAllVariables(text) {
+        const seen = new Set(), out = [];
+        for (const mt of sparqlMask(text).matchAll(/(?<![\w:?$])[?$]([A-Za-z0-9_]+)/g)) if (!seen.has(mt[1])) { seen.add(mt[1]); out.push(mt[1]); }
+        return out;
+      }
+      // The variables a SELECT query returns (SELECT * returns all of them); every variable when it is not a SELECT.
+      function sparqlProjectedVariables(text) {
+        const m = sparqlMask(text), all = sparqlAllVariables(text);
+        let depth = 0, at = -1;
+        for (let i = 0; i < m.length && at < 0; i++) {
+          if (m[i] === "{") depth++; else if (m[i] === "}") depth--;
+          else if (depth === 0 && /^select\b/i.test(m.slice(i, i + 7)) && !/[\w]/.test(m[i - 1] || " ")) at = i + 6;
+        }
+        if (at < 0) return all;
+        let par = 0, end = m.length;
+        const names = [];
+        for (let i = at; i < m.length; i++) {
+          const ch = m[i];
+          if (ch === "(") par++; else if (ch === ")") par--;
+          else if (par === 0 && ch === "{") { end = i; break; }
+          else if (par === 0 && /^(where|from)\b/i.test(m.slice(i, i + 6)) && !/[\w]/.test(m[i - 1] || " ")) { end = i; break; }
+        }
+        const clause = m.slice(at, end);
+        if (/(^|[\s,)])\*(\s|$)/.test(clause.replace(/\([^()]*(\([^()]*\)[^()]*)*\)/g, " "))) return all;
+        let depthPar = 0;
+        for (let i = 0; i < clause.length; i++) {
+          const ch = clause[i];
+          if (ch === "(") { depthPar++; if (depthPar === 1) { let j = i, d = 0; for (; j < clause.length; j++) { if (clause[j] === "(") d++; else if (clause[j] === ")" && --d === 0) break; } const asv = /\bAS\s+[?$]([A-Za-z0-9_]+)\s*\)?\s*$/i.exec(clause.slice(i, j + 1)); if (asv) names.push(asv[1]); i = j; depthPar = 0; } continue; }
+          const v = /^[?$]([A-Za-z0-9_]+)/.exec(clause.slice(i));
+          if (v && !/[\w:]/.test(clause[i - 1] || " ")) { names.push(v[1]); i += v[0].length - 1; }
+        }
+        return names.length ? Array.from(new Set(names)) : all;
+      }
+      const SQS_PREFIX_IRI = "tag:stardog:api:sqs:";
+      // The service call for one stored query. The inputs list holds every variable the query uses and the vars list
+      // every variable it returns; the comments say what to trim.
+      function sqsCallText(full, queryText) {
+        const inputs = sparqlAllVariables(queryText), vars = sparqlProjectedVariables(queryText);
+        const lines = [`SERVICE <query://${full}> {`,
+          `  # sqs:vars lists what this stored query returns to the outer query. Remove from it every variable that is also in sqs:inputs.`,
+          `  # To run the stored query once instead of once for each row of the outer query (a correlated subquery), delete the sqs:inputs part entirely.`];
+        const list = (arr) => arr.map((v) => `?${v}`).join(", ");
+        if (inputs.length && vars.length) lines.push(`  [] sqs:inputs ${list(inputs)} ;`, `     sqs:vars ${list(vars)}`);
+        else if (vars.length) lines.push(`  [] sqs:vars ${list(vars)}`);
+        else lines.push(`  []`);
+        lines.push("}");
+        return lines.join("\n");
+      }
+      // Insert or replace text in a plain text box the way typing would, so Undo steps back over it.
+      function editorReplaceRange(ed, from, to, text) {
+        ed.focus();
+        ed.setSelectionRange(from, to);
+        const before = ed.value;
+        let ok = false;
+        try { ok = document.execCommand("insertText", false, text); } catch { ok = false; }
+        if (!ok || ed.value === before) { ed.setRangeText(text, from, to, "end"); ed.dispatchEvent(new Event("input", { bubbles: true })); }
+      }
+      // Where in the query text a service call can go: inside a { } group.
+      function sparqlBraceDepthAt(text, offset) {
+        const m = sparqlMask(text); let d = 0;
+        for (let i = 0; i < Math.min(offset, m.length); i++) { if (m[i] === "{") d++; else if (m[i] === "}") d--; }
+        return d;
+      }
+      // A call can't go in the middle of a pattern: a point inside one moves to the end of the innermost statement around it.
+      function sparqlSnapToBoundary(text, offset) {
+        let best = null;
+        sparqlStatements(text).forEach((e) => { if (e.depth >= 1 && e.start < offset && offset < e.end && (!best || e.depth >= best.depth)) best = e; });
+        return best ? best.end : offset;
+      }
+      function sqsInsertEdit(text, offset, full, queryText) {
+        const ls = text.lastIndexOf("\n", offset - 1) + 1, before = text.slice(ls, offset);
+        const indent = /^[ \t]*/.exec(before)[0], blank = !before.trim();
+        const rest = text.slice(offset, (text.indexOf("\n", offset) + 1 || text.length + 1) - 1);
+        const body = sqsCallText(full, queryText).split("\n").map((l, i) => (i === 0 && blank ? l : indent + l)).join("\n");
+        const insert = (blank ? "" : "\n" + indent) + body + (rest.trim() ? "\n" + indent : "");
+        const mask = sparqlMask(text);
+        const hasPrefix = /\bPREFIX\s+sqs\s*:/i.test(mask);
+        const otherIri = hasPrefix && !new RegExp("PREFIX\\s+sqs\\s*:\\s*<" + SQS_PREFIX_IRI.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ">", "i").test(text);
+        return { insert, pos: offset, prefixLine: hasPrefix ? "" : `PREFIX sqs: <${SQS_PREFIX_IRI}>\n`, otherIri };
+      }
+      async function pickStoredQuery(title) {
+        const names = (state.ui.availableStoredQueries || []).slice();
+        if (!names.length) { showStatusToast("There are no stored queries to choose from. Connect to Stardog first.", "warn", 3800); return null; }
+        const open = new Set(sqRevealPaths(state.live.storedQueryName || ""));
+        let filter = "";
+        const attrs = { query: "data-sqpick-value", folder: "data-sqpick-folder" };
+        const listHtml = () => storedQueryTreeHtml(filter ? names.filter((n) => n.toLowerCase().includes(filter.toLowerCase())) : names, { open, current: state.live.storedQueryName || "", filter, attrs });
+        return seModal({
+          title,
+          bodyHtml: `<div class="sq-pick"><input type="text" class="dropdown-search" data-sqpick-filter placeholder="Filter queries" autocomplete="off" spellcheck="false"><div class="sq-pick-list" data-sqpick-list role="tree">${listHtml()}</div></div>`,
+          buttons: [{ label: "Cancel", value: null }],
+          onMount: (back, finish) => {
+            const list = back.querySelector("[data-sqpick-list]"), inp = back.querySelector("[data-sqpick-filter]");
+            const redraw = () => { const top = list.scrollTop; list.innerHTML = listHtml(); list.scrollTop = top; };
+            list.addEventListener("click", (e) => {
+              const q = e.target.closest("[data-sqpick-value]");
+              if (q) { finish(q.getAttribute("data-sqpick-value")); return; }
+              const f = e.target.closest("[data-sqpick-folder]");
+              if (f) { const p = f.getAttribute("data-sqpick-folder"); if (open.has(p)) open.delete(p); else open.add(p); redraw(); }
+            });
+            inp.addEventListener("input", () => { filter = inp.value.trim(); redraw(); });
+            inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { const first = list.querySelector("[data-sqpick-value]"); if (first) finish(first.getAttribute("data-sqpick-value")); } });
+            setTimeout(() => inp.focus(), 0);
+          }
+        });
+      }
+      async function insertStoredQueryServiceCall(ed, offset) {
+        const full = await pickStoredQuery("Insert a Stored Query Service call");
+        if (!full) return;
+        let queryText = String(state.ui.storedQueryCatalog?.[full]?.queryText || "");
+        if (!queryText.trim()) {
+          try { const { node } = await sqpFetchRecord(full); queryText = String(sqpGet(node, "queryString")[0] || ""); }
+          catch (e) { log("retrieve", "The stored query's text could not be read for a service call.", { name: full, message: String(e?.message || e) }); }
+        }
+        if (!queryText.trim()) { showStatusToast(`The text of “${full}” could not be read, so no call was inserted.`, "error", 4200); return; }
+        const text = ed.value;
+        const at = sparqlSnapToBoundary(text, Math.min(offset, text.length));
+        const plan = sqsInsertEdit(text, at, full, queryText);
+        editorReplaceRange(ed, plan.pos, plan.pos, plan.insert);
+        const caret = plan.pos + plan.insert.length;
+        if (plan.prefixLine) { editorReplaceRange(ed, 0, 0, plan.prefixLine); ed.setSelectionRange(caret + plan.prefixLine.length, caret + plan.prefixLine.length); }
+        else ed.setSelectionRange(caret, caret);
+        if (plan.otherIri) showStatusToast("The query already defines the sqs: prefix as something else. Change it to <tag:stardog:api:sqs:> for the call to work.", "warn", 6500);
+        else showStatusToast(`Inserted a call to “${full}”. Read the comments in it before you run the query.`, "success", 4200);
+      }
+      // The statements of every { } group in a query: triple patterns and everything else, each with where it starts and
+      // ends. A triple pattern statement ends at its dot, a keyword statement (FILTER, OPTIONAL, ...) at its ) or }.
+      function sparqlStatements(text) {
+        const m = sparqlMask(text), els = [];
+        const root = { id: 0, depth: 0, cur: -1, par: 0, group: false, ord: 0, noTriples: false };
+        const stack = [root];
+        let gid = 0;
+        const finish = (g, endIdx) => {
+          if (g.cur < 0) return;
+          let e = endIdx; while (e > g.cur && /\s/.test(m[e - 1])) e--;
+          const body = m.slice(g.cur, e);
+          if (e > g.cur && body !== ".") {
+            const triple = !g.noTriples && !g.group && g.depth >= 1 && /^([?$<_\[(]|[A-Za-z][\w.-]*:|:)/.test(body) && !/^(FILTER|BIND|OPTIONAL|MINUS|UNION|GRAPH|SERVICE|VALUES|SELECT|WHERE|LATERAL)\b/i.test(body);
+            els.push({ start: g.cur, end: e, group: g.id, depth: g.depth, ord: g.ord++, triple });
+          }
+          g.cur = -1; g.group = false; g.par = 0;
+        };
+        for (let i = 0; i < m.length; i++) {
+          const ch = m[i], g = stack[stack.length - 1];
+          if (ch === "{") {
+            if (g.cur < 0) g.cur = i;
+            g.group = true;
+            const head = m.slice(g.cur, i);
+            stack.push({ id: ++gid, depth: stack.length, cur: -1, par: 0, group: false, ord: 0, noTriples: g.noTriples || /^\s*(VALUES|CONSTRUCT|INSERT|DELETE|DATA)\b/i.test(head) || /\b(INSERT|DELETE)\s+DATA\s*$/i.test(head) });
+            continue;
+          }
+          if (ch === "}") {
+            if (stack.length > 1) { finish(g, i); stack.pop(); const pg = stack[stack.length - 1]; if (pg.par === 0) finish(pg, i + 1); }
+            continue;
+          }
+          if (/\s/.test(ch)) continue;
+          if (g.cur < 0) g.cur = i;
+          if (ch === "(" || ch === "[") g.par++;
+          else if (ch === ")" || ch === "]") { g.par = Math.max(0, g.par - 1); if (ch === ")" && g.par === 0 && /^(FILTER|BIND)\b/i.test(m.slice(g.cur, i))) finish(g, i + 1); }
+          else if (ch === "." && g.par === 0 && !/[A-Za-z0-9_]/.test(m[i + 1] || " ")) finish(g, i + 1);
+        }
+        return els;
+      }
+      // The runs of triple patterns a selection touches, fully or partly: [{start, end}] in the group the selection is in.
+      function sparqlOptionalRuns(text, selStart, selEnd) {
+        if (!(selEnd > selStart)) return [];
+        const hit = sparqlStatements(text).filter((e) => e.triple && e.start < selEnd && e.end > selStart);
+        if (!hit.length) return [];
+        const minDepth = Math.min(...hit.map((e) => e.depth));
+        const first = hit.find((e) => e.depth === minDepth);
+        const mine = hit.filter((e) => e.group === first.group).sort((a, b) => a.ord - b.ord);
+        const runs = [];
+        mine.forEach((e) => {
+          const last = runs[runs.length - 1];
+          if (last && e.ord === last.ord + 1) { last.end = e.end; last.ord = e.ord; } else runs.push({ start: e.start, end: e.end, ord: e.ord });
+        });
+        return runs.map(({ start, end }) => ({ start, end }));
+      }
+      // The text after wrapping each run in OPTIONAL { }, and where the wrapped part now starts and ends.
+      function sparqlWrapOptional(text, runs) {
+        let out = text, shift = 0, from = null, to = null;
+        runs.slice().sort((a, b) => a.start - b.start).forEach(({ start, end }) => {
+          const s = start + shift, e = end + shift;
+          const ls = out.lastIndexOf("\n", s - 1) + 1, lead = out.slice(ls, s), block = out.slice(s, e);
+          let rep;
+          if (!lead.trim() && block.includes("\n")) {
+            rep = "OPTIONAL {\n" + block.split("\n").map((l, i) => (i === 0 ? lead + "  " + l : (l.trim() ? "  " + l : l))).join("\n") + "\n" + lead + "}";
+          } else if (!lead.trim()) {
+            rep = "OPTIONAL {\n" + lead + "  " + block + "\n" + lead + "}";
+          } else rep = "OPTIONAL { " + block + " }";
+          out = out.slice(0, s) + rep + out.slice(e);
+          if (from === null) from = s;
+          to = s + rep.length;
+          shift += rep.length - (e - s);
+        });
+        return { text: out, from, to };
+      }
+      function makeSelectionOptional(ed) {
+        const runs = sparqlOptionalRuns(ed.value, ed.selectionStart, ed.selectionEnd);
+        if (!runs.length) { showStatusToast("Select one or more triple patterns first.", "info", 2800); return; }
+        const { text, from, to } = sparqlWrapOptional(ed.value, runs);
+        const spanStart = runs[0].start, spanEnd = runs[runs.length - 1].end;
+        const newChunk = text.slice(spanStart, to);
+        editorReplaceRange(ed, spanStart, spanEnd, newChunk);
+        ed.setSelectionRange(from, to);
+      }
+      document.addEventListener("contextmenu", (ev) => {
+        if (ev.shiftKey) return;
+        // The query text lives in a textarea; while it is not being typed in, a folded view of it is drawn over it and
+        // takes the pointer. Either one is the query pane.
+        const qc = qfCtx("sparqlQuery"), tgt = ev.target instanceof Element ? ev.target : null;
+        const inFlow = Boolean(tgt && qc.flow && qc.flow.contains(tgt));
+        const ed = qc.editor instanceof HTMLTextAreaElement && tgt && (tgt === qc.editor || inFlow) ? qc.editor : null;
+        if (!ed || ed.readOnly || ed.disabled) return;
+        ev.preventDefault();
+        const hasSel = ed.selectionEnd > ed.selectionStart;
+        const mouse = hasSel ? (inFlow ? qfOffsetAtPoint(qc, ev.clientX, ev.clientY) : textareaOffsetAtPoint(ed, ev.clientX, ev.clientY)) : null;
+        const offset = hasSel ? (mouse ?? ed.selectionEnd) : ed.selectionStart;
+        const selStart = ed.selectionStart, selEnd = ed.selectionEnd;
+        const items = [];
+        if (sparqlOptionalRuns(ed.value, selStart, selEnd).length) {
+          items.push({ label: "Make OPTIONAL", title: "Wrap the selected triple patterns, even the ones only partly selected, in OPTIONAL { }", run: () => { ed.focus(); ed.setSelectionRange(selStart, selEnd); makeSelectionOptional(ed); } });
+        }
+        const inGroup = sparqlBraceDepthAt(ed.value, offset) > 0;
+        items.push({ label: "Insert Stored Query Service call…", disabled: !inGroup, title: inGroup ? "Choose a stored query and insert a SERVICE call to it here, with its variables filled in" : "Put the caret inside the WHERE { } block first: a SERVICE call is a pattern of the query", run: () => insertStoredQueryServiceCall(ed, offset) });
+        items.push({ sep: true });
+        items.push({ label: "Cut", disabled: !hasSel, run: () => { ed.focus(); ed.setSelectionRange(selStart, selEnd); document.execCommand("cut"); } });
+        items.push({ label: "Copy", disabled: !hasSel, run: () => { ed.focus(); ed.setSelectionRange(selStart, selEnd); document.execCommand("copy"); } });
+        items.push({ label: "Paste", run: async () => {
+          let clip = "";
+          try { clip = await navigator.clipboard.readText(); } catch { showStatusToast("The browser did not allow reading the clipboard. Press Ctrl+V to paste.", "info", 4200); return; }
+          editorReplaceRange(ed, selStart, selEnd, clip);
+        } });
+        openAppCtxMenu(ev, items, "Shift + right-click opens the browser's own menu.");
+      }, true);
+      // ── End query pane right-click ────────────────────────────────────────────────
 
       async function runSqlQuery() {
         if (_sqlQryRunning) return;
@@ -64237,7 +66012,7 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
       document.addEventListener("mousedown", (e) => { _ptrDownTarget = e.target; }, true);
 
       function closeDropdownMenus(exceptId = "") {
-        ["showPlanMenu", "planToolsMenu", "inferenceToolsMenu", "queryVarToolsMenu", "uploadMenu", "storedQueryMenu", "projectMenu", "queryDatabaseMenu", "queryContextsMenu", "connectionProfileMenu", "mappingVgMenu", "keyDataSourceMenu", "rulesModelMenu", "ontologyModelMenu", "ogDbMenu", "ogModelMenu", "valSqlMenu", "effPermUser1Menu", "effPermUser2Menu", "effPermMenu", "qlMenu", "effPermFilterMenuA", "effPermFilterMenuB", "publishMenu", "schemaDriftVgMenu"].forEach((id) => {
+        ["showPlanMenu", "apiCurlMenu", "planToolsMenu", "inferenceToolsMenu", "queryVarToolsMenu", "uploadMenu", "storedQueryMenu", "projectMenu", "queryDatabaseMenu", "queryContextsMenu", "connectionProfileMenu", "mappingVgMenu", "keyDataSourceMenu", "rulesModelMenu", "ontologyModelMenu", "ogDbMenu", "ogModelMenu", "valSqlMenu", "effPermUser1Menu", "effPermUser2Menu", "effPermMenu", "qlMenu", "effPermFilterMenuA", "effPermFilterMenuB", "publishMenu", "schemaDriftVgMenu", "sqpFolderMenu", "sqpSchemaMenu"].forEach((id) => {
           if (id === exceptId) return;
           const element = $(id);
           if (element) {
@@ -66022,6 +67797,135 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
         matches[_apiSearchIndex].classList.add("pane-search-match-current");
         matches[_apiSearchIndex].scrollIntoView({ block: "nearest" });
         updateApiSearchCountDisplay();
+      }
+
+      // ── Copy an API call as curl (API panel) ─────────────────────────────────────────────
+      // Every call the app sends is remembered (this page only, newest first) so any of them can be
+      // copied as a curl command. Credentials never go into the command: a Basic login becomes
+      // `-u user` (curl asks for the password), a token becomes $STARDOG_TOKEN, and secret-looking
+      // keys in a JSON body are replaced. The menu's "Include my login" switch (on by default) puts the real login
+      // in instead: it is the same call the page sends, whose headers anyone at this browser can read in its network panel.
+      const API_CALL_LOG_MAX = 40;
+      const API_CALL_BODY_MAX = 1000000;
+      function recordApiCall(method, url, requestHeaders, payload) {
+        try {
+          const headers = {};
+          let auth = null;
+          Object.entries(requestHeaders || {}).forEach(([k, v]) => {
+            if (/^authorization$/i.test(k)) { auth = /^basic/i.test(String(v)) ? { kind: "basic", user: state.connection.username || "", header: String(v) } : { kind: "bearer", header: String(v) }; return; }
+            if (/^(cookie|proxy-authorization)$/i.test(k) || /token|secret|api[-_]?key/i.test(k)) return;
+            headers[k] = v;
+          });
+          const text = payload == null ? "" : String(payload);
+          const list = state.ui.recentApiCalls || (state.ui.recentApiCalls = []);
+          list.unshift({ at: Date.now(), method: String(method || "GET").toUpperCase(), url: String(url), headers, auth, body: text.length > API_CALL_BODY_MAX ? "" : text, bodyOmitted: text.length > API_CALL_BODY_MAX });
+          if (list.length > API_CALL_LOG_MAX) list.length = API_CALL_LOG_MAX;
+        } catch (e) { /* recording a call must never break the call */ }
+      }
+      function _curlRedactBody(body) {
+        const secret = /password|passwd|secret|token|credential|private|api[-_]?key/i;
+        let changed = false;
+        const walk = (v) => {
+          if (Array.isArray(v)) return v.map(walk);
+          if (v && typeof v === "object") {
+            const out = {};
+            Object.keys(v).forEach((k) => {
+              if (secret.test(k) && typeof v[k] === "string" && v[k]) { out[k] = "REDACTED"; changed = true; } else out[k] = walk(v[k]);
+            });
+            return out;
+          }
+          return v;
+        };
+        try {
+          const parsed = JSON.parse(body);
+          if (parsed && typeof parsed === "object") { const next = walk(parsed); if (changed) return { body: JSON.stringify(next), redacted: true }; }
+        } catch (e) { /* not JSON: sent as it is */ }
+        return { body, redacted: false };
+      }
+      // call = { method, url, headers, auth, body, bodyOmitted }; shell = "bash" | "powershell".
+      // Pure: used by the API panel and checked by the harness.
+      // opts.withCreds: the login the call was sent with goes into the command, and body values are left as sent.
+      function buildCurlCommand(call, shell = "bash", opts = {}) {
+        const withCreds = Boolean(opts.withCreds);
+        const ps = shell === "powershell";
+        const q = (t) => ps ? "'" + String(t).replace(/'/g, "''") + "'" : "'" + String(t).replace(/'/g, "'\\''") + "'";
+        const cont = ps ? " `" : " \\";
+        const method = String(call.method || "GET").toUpperCase();
+        const notes = [];
+        const parts = [];
+        if (method === "HEAD") parts.push("-I");
+        else if (method !== "GET" && !(method === "POST" && call.body)) parts.push("-X " + method);
+        parts.push(q(call.url));
+        const hasLogin = Boolean(call.auth && call.auth.header);
+        if (call.auth?.kind === "basic" && withCreds && hasLogin) {
+          let pair = "";
+          try { pair = atob(String(call.auth.header).replace(/^basic\s+/i, "")); } catch (e) { /* sent as a header below */ }
+          if (pair) parts.push("-u " + q(pair)); else parts.push("-H " + q("Authorization: " + call.auth.header));
+          notes.push("This command contains your login. Keep it out of tickets, chats and shared files.");
+        } else if (call.auth?.kind === "bearer" && withCreds && hasLogin) {
+          parts.push("-H " + q("Authorization: " + call.auth.header));
+          notes.push("This command contains your login token. Keep it out of tickets, chats and shared files.");
+        } else if (call.auth?.kind === "basic") { parts.push("-u " + q(call.auth.user || "user")); notes.push("curl asks for the password, so it is not in this command."); }
+        else if (call.auth?.kind === "bearer") { parts.push(ps ? '-H "Authorization: Bearer $env:STARDOG_TOKEN"' : '-H "Authorization: Bearer $STARDOG_TOKEN"'); notes.push(ps ? "Set $env:STARDOG_TOKEN to your token first." : "Set STARDOG_TOKEN to your token first."); }
+        Object.entries(call.headers || {}).forEach(([k, v]) => parts.push("-H " + q(`${k}: ${v}`)));
+        let hereBody = null;
+        if (call.body && !/^(GET|HEAD)$/i.test(method)) {
+          const r = withCreds ? { body: call.body, redacted: false } : _curlRedactBody(call.body);
+          if (r.redacted) notes.push("Secret values in the body were replaced with REDACTED.");
+          if (ps && /["\r\n]/.test(r.body) && !/\n'@/.test(r.body)) { hereBody = r.body; parts.push("--data-binary '@-'"); }
+          else parts.push("--data-raw " + q(r.body));
+        } else if (call.bodyOmitted) notes.push("The request body was too large to keep, so it is not in this command.");
+        const head = notes.map((n) => "# " + n).join("\n");
+        const cmd = (ps ? "curl.exe " : "curl ") + parts.join(cont + "\n  ");
+        const withBody = hereBody != null ? "@'\n" + hereBody + "\n'@ | " + cmd : cmd;
+        return (head ? head + "\n" : "") + withBody;
+      }
+      // What "Run" in the API panel would send right now, from the form fields.
+      function currentLabCall() {
+        const method = $("labMethodInput").value;
+        const path = $("labPathInput").value.trim();
+        if (!path) throw new Error("Choose an API call first: the path is empty.");
+        const params = parseJson($("labParamsInput").value, {});
+        const headers = parseJson($("labHeadersInput").value, {});
+        const accept = $("labAcceptInput").value.trim() || "text/plain, application/json;q=0.9, */*;q=0.8";
+        const contentType = $("labContentTypeInput").value.trim() || null;
+        const body = /^(GET|HEAD)$/i.test(method) ? null : ($("labBodyInput").value.trim() ? parseJson($("labBodyInput").value, $("labBodyInput").value) : null);
+        syncConnection();
+        if (!state.connection.baseUrl) throw new Error("Endpoint is required.");
+        const { url, requestHeaders, payload } = buildWireRequest({ method, path, params, headers, body, contentType, accept });
+        const call = { method: method.toUpperCase(), url: url.toString(), headers: {}, auth: null, body: payload == null ? "" : String(payload) };
+        Object.entries(requestHeaders).forEach(([k, v]) => {
+          if (/^authorization$/i.test(k)) call.auth = /^basic/i.test(String(v)) ? { kind: "basic", user: state.connection.username || "", header: String(v) } : { kind: "bearer", header: String(v) };
+          else if (!/^(cookie|proxy-authorization)$/i.test(k)) call.headers[k] = v;
+        });
+        return call;
+      }
+      async function copyApiCallAsCurl(call, label) {
+        const shell = state.ui.curlShell === "powershell" ? "powershell" : "bash";
+        const withCreds = state.ui.curlCreds !== false;
+        const text = buildCurlCommand(call, shell, { withCreds });
+        let copied = false;
+        try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); copied = true; } } catch (e) { /* falls back below */ }
+        if (!copied) copied = _clipboardFallback(text);
+        showStatusToast(copied ? `${label} copied as a curl command (${shell === "powershell" ? "PowerShell" : "bash"})${withCreds && call.auth ? ", with your login in it" : ""}.` : "Unable to copy the curl command.", copied ? "success" : "error", copied ? 2600 : 3200);
+      }
+      function renderApiCurlMenu() {
+        const menu = $("apiCurlMenu");
+        if (!menu) return;
+        const shell = state.ui.curlShell === "powershell" ? "powershell" : "bash";
+        const recent = (state.ui.recentApiCalls || []).slice(0, 12);
+        const time = (t) => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        const short = (c) => { try { const u = new URL(c.url); return c.method + " " + u.pathname + u.search; } catch (e) { return c.method + " " + c.url; } };
+        const creds = state.ui.curlCreds !== false;
+        menu.innerHTML = `
+          <div class="api-curl-head">Login</div>
+          <button type="button" class="secondary api-curl-shell${creds ? " is-on" : ""}" data-api-curl-creds="${creds ? "off" : "on"}" role="switch" aria-checked="${creds ? "true" : "false"}" title="${creds ? "The command carries the same login this page sends. Click to leave it out" : "Click to put the login in the command"}">${creds ? "&#10003; " : ""}Include my login in the command</button>
+          <div class="muted api-curl-empty">${creds ? "The copied command works as it is, and it holds your password or token." : "The command asks for the password, or reads it from STARDOG_TOKEN."}</div>
+          <div class="api-curl-head">Shell for the command</div>
+          <button type="button" class="secondary api-curl-shell${shell === "bash" ? " is-on" : ""}" data-api-curl-shell="bash" title="Quotes the command for bash, zsh and Git Bash">${shell === "bash" ? "&#10003; " : ""}bash / zsh / Git Bash</button>
+          <button type="button" class="secondary api-curl-shell${shell === "powershell" ? " is-on" : ""}" data-api-curl-shell="powershell" title="Uses curl.exe and PowerShell quoting">${shell === "powershell" ? "&#10003; " : ""}PowerShell (curl.exe)</button>
+          <div class="api-curl-head">Copy a recent call the app made</div>
+          ${recent.length ? recent.map((c, i) => `<button type="button" class="secondary api-curl-recent" data-api-curl-recent="${i}" title="${esc(c.method + " " + c.url)}"><span class="api-curl-time">${esc(time(c.at))}</span> ${esc(short(c))}</button>`).join("") : `<div class="muted api-curl-empty">No calls yet in this session.</div>`}`;
       }
 
       async function copyApiResponseToClipboard() {
@@ -68763,6 +70667,16 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
             renderAttributionPanel();
             return;
           }
+          const sqFolderRow = target.closest("[data-sq-folder]");
+          if (sqFolderRow && target.closest("#storedQueryMenu")) {
+            const path = sqFolderRow.getAttribute("data-sq-folder") || "";
+            const open = state.ui.sqTreeOpen instanceof Set ? state.ui.sqTreeOpen : (state.ui.sqTreeOpen = new Set());
+            if (open.has(path)) open.delete(path); else open.add(path);
+            const menuEl = $("storedQueryMenu"), top = menuEl ? menuEl.scrollTop : 0;
+            renderStoredQueryMenu();
+            if (menuEl) menuEl.scrollTop = top;
+            return;
+          }
           const sqfTokenClear = target.getAttribute("data-sqfilter-token-clear") ?? target.closest("[data-sqfilter-token-clear]")?.getAttribute("data-sqfilter-token-clear");
           if (sqfTokenClear !== null && sqfTokenClear !== undefined) {
             state.ui.sqFilter = state.ui.sqFilter || {};
@@ -69513,6 +71427,7 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
             }
             if (target.closest("#storedQueryMenu")) {
               $("storedQuerySelect").value = selectorValue;
+              updateHoverCopyButtons();
               $("storedQueryMenu").classList.add("hidden");
               $("sqFilterStrip")?.classList.add("hidden");
               state.ui.sqFilterPanelOpen = false;
@@ -69575,6 +71490,7 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
             // keyDataSourceMenu: handled by change event on checkboxes below
             // The visualization has its own model choice: it loads that model for the diagram only
             // and leaves the Rules and Structural Model panes as they are.
+            if (target.closest("#sqpSchemaMenu")) sqpPickSchema(selectorValue);
             if (target.closest("#ogDbMenu")) {
               $("ogDbMenu")?.classList.add("hidden");
               ogChooseDb(selectorValue).catch(handleError);
@@ -69878,7 +71794,7 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
             event.preventDefault();
             return;
           }
-          const openMenuIds = ["showPlanMenu", "planToolsMenu", "inferenceToolsMenu", "queryVarToolsMenu", "uploadMenu", "storedQueryMenu", "queryDatabaseMenu", "queryContextsMenu", "connectionProfileMenu", "mappingVgMenu", "keyDataSourceMenu", "rulesModelMenu", "ontologyModelMenu", "ogDbMenu", "ogModelMenu", "valSqlMenu", "effPermUser1Menu", "effPermUser2Menu", "effPermMenu", "qlMenu", "effPermFilterMenuA", "effPermFilterMenuB", "publishMenu", "schemaDriftVgMenu"];
+          const openMenuIds = ["showPlanMenu", "apiCurlMenu", "planToolsMenu", "inferenceToolsMenu", "queryVarToolsMenu", "uploadMenu", "storedQueryMenu", "queryDatabaseMenu", "queryContextsMenu", "connectionProfileMenu", "mappingVgMenu", "keyDataSourceMenu", "rulesModelMenu", "ontologyModelMenu", "ogDbMenu", "ogModelMenu", "valSqlMenu", "effPermUser1Menu", "effPermUser2Menu", "effPermMenu", "qlMenu", "effPermFilterMenuA", "effPermFilterMenuB", "publishMenu", "schemaDriftVgMenu", "sqpFolderMenu", "sqpSchemaMenu"];
           const openMenu = openMenuIds.map($).find((el) => el && !el.classList.contains("hidden"))
             || Array.from(document.querySelectorAll("[id^='labPathVarMenu_']")).find((el) => !el.classList.contains("hidden"));
           if (openMenu) {
@@ -70403,14 +72319,28 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
               });
           }
         });
+        on("queryContextsMenu", "click", (event) => {
+          const btn = event.target instanceof Element ? event.target.closest("[data-context-clear-all]") : null;
+          if (!btn) return;
+          event.stopPropagation();
+          if (btn.disabled) return;
+          // Clears what was ticked in this list. Contexts written as FROM clauses in the query stay.
+          state.ui.selectedContexts = (state.ui.selectedContexts || []).filter((c) => c === "(Pasted SMS)");
+          const m = $("queryContextsMenu"), top = m ? m.scrollTop : 0;
+          renderContextMenu(Array.from(new Set([...availableContextOptions(), ...state.ui.selectedContexts])));
+          if (m) m.scrollTop = top;
+          updateHoverCopyButtons();
+          maybeRetestFromControls();
+        });
         document.addEventListener("change", (event) => {
           const target = event.target;
           if (!(target instanceof HTMLElement)) return;
           if (target.matches("[data-context-choice]")) {
-            // Exclude disabled (FROM-locked and implicit-default) checkboxes — they are not user-selected
-            state.ui.selectedContexts = Array.from(document.querySelectorAll("[data-context-choice]:checked"))
-              .filter((input) => !input.disabled)
-              .map((input) => input.getAttribute("data-context-choice"));
+            // Add or remove only the context that was ticked or unticked. The list on screen holds just the
+            // rows that match the filter, so rebuilding the selection from it dropped every other choice.
+            const changed = target.getAttribute("data-context-choice");
+            const kept = (state.ui.selectedContexts || []).filter((c) => c !== changed);
+            state.ui.selectedContexts = target.checked ? [...kept, changed] : kept;
             // The implicit default and what local covers depend on the selection: draw the list again.
             { const m = $("queryContextsMenu"), top = m ? m.scrollTop : 0;
               renderContextMenu(Array.from(new Set([...availableContextOptions(), ...state.ui.selectedContexts])));
@@ -70658,6 +72588,8 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
               // character is inserted before the rest instead of after it (typing "abc"
               // renders as "cba"). Every other branch above already falls through to this
               // same restore; this was the one branch that skipped it.
+            } else if (menuId === "sqpSchemaMenu") {
+              renderSelectorMenu(menuId, sqpSchemaOptions(), value, _SQP.m?.schema || "__default__");
             } else if (menuId === "ogDbMenu") {
               renderSelectorMenu(menuId, state.ui.availableDatabases || [], value, _ogDb());
             } else if (menuId === "ogModelMenu") {
@@ -70677,6 +72609,8 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
           setStoredQueryAttention(false);
           state.ui.storedQueryFilterActive = false;
           state.ui.selectorFilters.storedQueryMenu = "";
+          if (!(state.ui.sqTreeOpen instanceof Set)) state.ui.sqTreeOpen = new Set();
+          sqRevealPaths($("storedQuerySelect")?.value || "").forEach((path) => state.ui.sqTreeOpen.add(path));
           closeDropdownMenus("storedQueryMenu");
           renderStoredQueryMenu();
           $("storedQueryMenu")?.classList.remove("hidden");
@@ -70847,6 +72781,29 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
         });
         on("apiResponseSearch", "keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); doApiResponseSearch(event.shiftKey ? -1 : 1); } });
         on("apiResponseCopyBtn", "click", () => copyApiResponseToClipboard().catch(handleError));
+        on("apiCurlBtn", "click", () => { try { copyApiCallAsCurl(currentLabCall(), "The call in this panel").catch(handleError); } catch (e) { handleError(e); } });
+        on("apiCurlMenuBtn", "click", () => {
+          const menu = $("apiCurlMenu");
+          if (!menu) return;
+          const open = menu.classList.contains("hidden");
+          closeDropdownMenus(open ? "apiCurlMenu" : "");
+          if (open) renderApiCurlMenu();
+          menu.classList.toggle("hidden", !open);
+        });
+        on("apiCurlMenu", "click", (event) => {
+          const el = event.target instanceof Element ? event.target.closest("[data-api-curl-shell], [data-api-curl-recent], [data-api-curl-creds]") : null;
+          if (!el) return;
+          event.stopPropagation();
+          if (el.hasAttribute("data-api-curl-creds")) { state.ui.curlCreds = el.getAttribute("data-api-curl-creds") === "on"; renderApiCurlMenu(); return; }
+          if (el.hasAttribute("data-api-curl-shell")) { state.ui.curlShell = el.getAttribute("data-api-curl-shell"); renderApiCurlMenu(); return; }
+          const call = (state.ui.recentApiCalls || [])[Number(el.getAttribute("data-api-curl-recent"))];
+          $("apiCurlMenu").classList.add("hidden");
+          if (call) copyApiCallAsCurl(call, "That call").catch(handleError);
+        });
+        document.addEventListener("click", (event) => {
+          const menu = $("apiCurlMenu");
+          if (menu && !menu.classList.contains("hidden") && !(event.target instanceof Element && event.target.closest("#apiCurlMenu, #apiCurlMenuBtn"))) menu.classList.add("hidden");
+        });
         on("organizeQueryMenuItem", "click", () => { closeDropdownMenus(); $("queryVarToolsMenu")?.classList.add("hidden"); organizeQueryByDataSource(); });
         on("queryPopoutMenuItem", "click", () => { closeDropdownMenus(); $("queryVarToolsMenu")?.classList.add("hidden"); if (_queryPopped) queryPopIn(); else queryPopOut(); });
         on("sqlQueryMenuItem", "click", () => { closeDropdownMenus(); toggleSqlQueryPanel(); });
@@ -70871,6 +72828,13 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
         });
         on("effPermShowAllToggle", "click", () => _toggleEffPermShowAll());
         initQueryLogPanel();
+        initStoreQueryPanel();
+        initOpenQueriesPanel();
+        on("openQueriesBtn", "click", () => toggleOpenQueriesPanel());
+        on("storeQueryMenuItem", "click", () => { closeDropdownMenus(); toggleStoreQueryPanel(true).catch(handleError); });
+        on("saveSessionMenuItem", "click", () => { $("hamburgerDropdown")?.classList.add("hidden"); try { saveSession(); } catch (e) { handleError(e); } });
+        on("loadSessionMenuItem", "click", () => { $("hamburgerDropdown")?.classList.add("hidden"); const inp = $("sessionFileInput"); if (inp) { inp.value = ""; inp.click(); } });
+        on("sessionFileInput", "change", (event) => { const f = event.target.files?.[0]; if (f) loadSessionFile(f).catch(handleError); });
         on("effPermOpenReport", "click", () => { $("effPermMenu")?.classList.add("hidden"); openUsersRolesPanel(); });
         on("urRefreshBtn", "click", () => { loadUsersRolesReport(true).catch(handleError); });
         on("urDownloadBtn", "click", () => { try { downloadUsersRolesReportCsv(); } catch (error) { handleError(error); } });
@@ -72657,6 +74621,11 @@ SELECT CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS validation_test_7_1
           detectGraphScopeFindings, parseScopedQueryPatterns, parseRichMappingBlocks, matchQueryTripleToMappings, // graph-scope findings fixtures
           seWatchSave, seWatchCancel, // background check after a save (fixture: stub server)
           seStoredQueryRecord,   // stored-query update body (null fields left out)
+          buildCurlCommand, recordApiCall, currentLabCall, renderApiCurlMenu, // API panel: copy a call as curl (regression net)
+          parseGraphAliasRows, aliasMembersInScope, fetchGraphAliases, extractVirtualGraphsFromText, // named graph aliases in contexts
+          storedQueryTreeHtml, sqSplitName, sqIri, syncStoredQueryLabel, renderStoredQueryMenu, sqpAddress, sparqlAllVariables, sparqlProjectedVariables, sqsCallText, sqsInsertEdit, sparqlBraceDepthAt, sparqlStatements, sparqlOptionalRuns, sparqlWrapOptional, sparqlSnapToBoundary, // Stored query tree and query pane right-click
+          sessionBuild, sessionParse, sessionApply, saveSession, SESSION_FORMAT, _OQ, oqSyncCurrent, oqSetNote, oqRender, oqOpen, oqAdd, oqAdoptStepNotes, toggleOpenQueriesPanel, // Open queries panel
+          parseStoredQueryNames, sqpModelFromNode, sqpApplyModel, sqpFull, sqpSnap, sqpProblems, sqpFolderProblem, sqpAllFolders, sqpSchemaOptions, sqpRowAllows, sqpPermission, sqpFolders, sqpRender, sqpLoad, sqpSave, toggleStoreQueryPanel, _SQP, // Store query panel
           renderSqlQueryError,   // SQL query-panel error path must also write to state.logs (regression net)
           renderSparqlExecError, // SPARQL query-panel error path must also write to state.logs (regression net)
           renderSchemaDriftResults, // Schema drift results renderer (regression net)
