@@ -4418,7 +4418,7 @@ function _ogWorkMs() { let s = 0; for (let i = 0; i < 7; i++) s += _ogWorkN[i] *
 function _ogSetTimeLimit(ms) { const prev = 1500 * _ogClk.scale; _ogClk.scale = Math.max(0.05, (+ms || 1000) / 1500); return prev; }
 function _ogNow() {
   const v = _ogWorkMs(); if (!_ogClk.depth || _OG_TUNE.noWall) return v; // noWall: experiments only, drawings independent of this computer's load
-  const w = _ogClk.v0 + (performance.now() - _ogClk.w0) / (_OG_WALL_CAP * _ogClk.scale); return w > v ? w : v;
+  const w = _ogClk.v0 + (performance.now() - _ogClk.w0) / ((_OG_TUNE.wallCap || _OG_WALL_CAP) * _ogClk.scale); return w > v ? w : v;
 }
 // Runs fn as one timed run (nested calls join the outer run); afterwards the clock never runs backwards.
 function _ogClocked(fn) {
@@ -7069,7 +7069,8 @@ const OntologyLayouts = {
   metrics: _ogPlacementMetrics,  // (pos, boxes, links as [{s, t}]) -> straight-line measures with a 3 px margin, as ranked
   score: _ogPlacementScore,      // (metrics) -> number, lower is more readable
   setTimeLimit: _ogSetTimeLimit, // (ms) -> previous limit; default 1000 (the routing keeps at least its time at 1500), on the work clock
-  now: _ogNow                    // () -> ms on the work clock
+  now: _ogNow,                   // () -> ms on the work clock
+  tune: _OG_TUNE                 // settings for experiments and tests (wallCap: a larger wall-clock allowance, so a drawing is the same whatever this computer's load)
 };
 return OntologyLayouts;
 });
@@ -17326,7 +17327,13 @@ return OntologyLayouts;
                 const ov = document.querySelector(`[data-syntax-overlay="${CSS.escape(key)}"]`);
                 if (!ov || !ov.isConnected) continue;
                 const w = `${editorWrapWidth(ed)}px`;
-                if (ov.style.width !== w) ov.style.width = w;
+                if (ov.style.width !== w) {
+                  ov.style.width = w;
+                  // The text re-wrapped, so every row below the first changed line moved: the margin numbers
+                  // must be placed again against the new wrap, whatever order the size notifications arrived in
+                  // (a margin placed against the old wrap sat whole text lines off at the end of a long pane).
+                  queueGutterResync(key);
+                }
                 // The search and selection layers wrap the same text, so they follow the same
                 // width (a margin that changes width without a full sync left them stale).
                 const shell = ed.closest(".code-editor-shell");
@@ -31979,7 +31986,7 @@ ORDER BY ?table ?ordinal`;
       // "+<branch-id>" (e.g. "1.27.0+about-app"); the bump happens when the branch merges.
       // RELEASE_NOTES: newest first, a few plain lines per significant version, written for a reader new to the app, about what it can do or what changed.
       // An entry with pending:true belongs to a branch that has not merged; it is listed only while APP_VERSION carries a "+".
-      const APP_VERSION = "1.67.0";
+      const APP_VERSION = "1.67.1";
       const RELEASE_NOTES = [
         { version: "1.67.0", date: "2026-12-15", title: "Start editing from the lock button", items: [
           "The app opens read-only, shown by a red lock beside the {*?*} button. Click it and choose {*Start editing*} to turn [[editing|aa-tool-editing]] on at once; the lock becomes a green pencil for as long as editing is on.",
@@ -55758,6 +55765,7 @@ functional.dependency.sets|m|none|||Functional dependencies between columns (Sta
       // route the links for positions as they are, moving no class. Returns positions and, per link, its path as points from
       // the border of its source class to the border of its target.
       function _ogLayoutJobRun(L, m) {
+        if (m.tune && m.tune !== L.tune) { Object.keys(L.tune).forEach((k) => { delete L.tune[k]; }); Object.assign(L.tune, m.tune); } // the page's experiment/test settings, for the worker's own copy of the library
         const route = (pos) => { const r = L.routeLinks(pos, m.boxes, m.links, { settle: false }); return { pos: r.pos, paths: L.routePaths(r.pos, m.boxes, m.links, r.routes, {}).map((p) => p.points) }; };
         if (m.op === "route") return route(m.pos);
         if (m.layoutBoxes) { const d = L.draw(m.layoutBoxes, m.links, { ...m.opts, route: { straight: true } }); return { ...route(d.pos), algo: d.algo }; }
@@ -55815,7 +55823,7 @@ functional.dependency.sets|m|none|||Functional dependencies between columns (Sta
           if (w) {
             w.onmessage = (ev) => { if (ev.data && ev.data.id === id) finish(ev.data.ok ? { res: ev.data.res } : { error: ev.data.err }); };
             w.onerror = (ev) => { ev.preventDefault(); if (_ogLayoutWorker === w) _ogLayoutWorker = null; w = null; finish({ error: ev.message || "layout worker error" }); };
-            w.postMessage({ ...msg, id });
+            w.postMessage({ ...msg, id, tune: window.OntologyLayouts.tune });
           } else {
             // let the page paint first; the page cannot update while this runs
             setTimeout(() => { if (done) return; let out; try { out = { res: _ogLayoutJobRun(window.OntologyLayouts, msg) }; } catch (err) { out = { error: String((err && err.message) || err) }; } finish(out); }, 30);
